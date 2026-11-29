@@ -1952,6 +1952,129 @@ h1{max-width:16.5ch!important;font-size:clamp(40px,4.7vw,64px)!important;line-he
   body.chat-active .fab{opacity:0!important;pointer-events:none!important;transform:translateY(12px)!important}
 }
 </style>
+
+<style id="galk-premium-overhaul">
+:root{--bg:#090611;--s1:#110B20;--s2:#1B1230;--line:#3A285F;--tx:#F5F0FF;--mu:#B6A9D1;--amber:#8D5CF6;--atx:#C6ADFF;--sky:#AA92FF;--ok:#57DCA9;--bad:#FF7D91;--hole:var(--s1);color-scheme:dark}
+html,html[data-theme="light"]{color-scheme:dark!important;background:#090611!important}
+html[data-theme="light"] body{background-image:linear-gradient(rgba(183,156,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(183,156,255,.045) 1px,transparent 1px)!important}
+[data-theme="light"]{--bg:#090611!important;--s1:#110B20!important;--s2:#1B1230!important;--line:#3A285F!important;--tx:#F5F0FF!important;--mu:#B6A9D1!important;--amber:#8D5CF6!important;--atx:#C6ADFF!important;--sky:#AA92FF!important;color-scheme:dark!important}
+body{background-color:var(--bg)!important;background-image:linear-gradient(rgba(183,156,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(183,156,255,.045) 1px,transparent 1px)!important;background-size:58px 58px!important}
+.hdr{background:rgba(9,6,17,.84)!important;border-bottom-color:rgba(183,156,255,.16)!important}
+/* Persistent contact title: reveal animation must never hide it again. */
+#contact .ct-l,#contact .ct-l h2,#contact .ct-l .lede,#contact .ct-l a,#contact .ct-l .pill{opacity:1!important;visibility:visible!important;transform:none!important;filter:none!important}
+#contact .ct-l h2{display:block!important;max-width:14ch!important;font-size:clamp(29px,4vw,48px)!important;line-height:1.08!important}
+#contact .ct-l .pill{background:linear-gradient(135deg,rgba(141,92,246,.13),rgba(141,92,246,.04))!important;border-color:rgba(183,156,255,.22)!important}
+/* Pricing */
+#ledger.ledger{display:grid;gap:42px;border:0}
+.price-group{display:grid;gap:18px;min-width:0}
+.price-group-head{display:flex;justify-content:space-between;align-items:end;gap:20px;padding-bottom:14px;border-bottom:1px solid rgba(183,156,255,.18)}
+.price-kicker{display:inline-block;color:#BCA6F7;font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;margin-bottom:8px}
+.price-group-head h3{font:600 clamp(22px,2.6vw,30px)/1.12 var(--fh);letter-spacing:-.04em}
+.price-group-head p{margin-top:7px;color:var(--mu);font-size:14px}
+.price-group-count{flex:none;padding:7px 11px;border:1px solid rgba(183,156,255,.17);border-radius:999px;background:rgba(141,92,246,.08);font-size:12px;color:#D6C7FF}
+.price-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;align-items:stretch}
+.price-group.site .price-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.price-group.addon .price-grid{grid-template-columns:minmax(0,1fr);max-width:calc(33.333% - 9px)}
+.price-card{min-width:0;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px;padding:20px;border:1px solid rgba(183,156,255,.18);border-radius:19px;background:linear-gradient(145deg,rgba(42,28,72,.88),rgba(17,11,32,.98) 58%);box-shadow:0 16px 44px -36px rgba(0,0,0,.9);transition:transform .25s,border-color .25s,box-shadow .25s}
+.price-card:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#8D5CF6,#C9B5FF,transparent);opacity:.5}
+.price-card:hover{transform:translateY(-4px);border-color:rgba(192,164,255,.55);box-shadow:0 22px 52px -34px rgba(141,92,246,.6)}
+.price-card.featured{border-color:rgba(177,139,255,.62);background:radial-gradient(440px 180px at 100% 0,rgba(141,92,246,.2),transparent 68%),linear-gradient(145deg,#241540,#120C23 64%);box-shadow:0 20px 52px -34px rgba(141,92,246,.8)}
+.price-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:24px}
+.price-plan-index{font:600 12px var(--fh);color:#8874AE;letter-spacing:.12em}
+.price-featured-pill{padding:5px 8px;border-radius:999px;background:linear-gradient(135deg,#8D5CF6,#6840D5);color:#fff;font-size:10px;font-weight:700}
+.price-card h4{font:600 20px/1.2 var(--fh);letter-spacing:-.035em}
+.price-desc{color:#BDB2D5;font-size:13px;line-height:1.6;min-height:82px}
+.price-note{display:flex;gap:7px;align-items:flex-start;color:#D6C6FF;font-size:12px;line-height:1.45;padding:8px 10px;border:1px solid rgba(183,156,255,.16);border-radius:10px;background:rgba(141,92,246,.07)}
+.price-card-bottom{margin-top:auto;display:grid;gap:13px;padding-top:13px;border-top:1px solid rgba(183,156,255,.14)}
+.price-amount{display:grid;gap:2px}.price-amount>b{font:600 clamp(25px,2.7vw,34px)/1.1 var(--fh);letter-spacing:-.045em;background:linear-gradient(90deg,#fff,#C9B4FF);color:transparent;background-clip:text}.price-amount small{color:#998AB9;font-size:11px}
+.price-card .btn{width:100%;min-height:44px;font-size:13px;justify-content:space-between}
+.subscription-card{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid rgba(183,156,255,.2);border-radius:15px;background:linear-gradient(100deg,rgba(141,92,246,.14),rgba(141,92,246,.035));min-width:0}
+.subscription-icon{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:12px;background:rgba(141,92,246,.22);color:#D7C6FF;font-size:22px}
+.subscription-card>div{display:grid;gap:2px;min-width:0}.subscription-card b{font-size:14px}.subscription-card small{display:block;color:var(--mu);font-size:11px;line-height:1.4}.subscription-card>strong{margin-left:auto;white-space:nowrap;font:600 20px var(--fh);color:#E8DDFF}.subscription-card>strong small{display:inline;font:500 11px var(--fb)}
+.mx-wrap{margin-top:8px;border-color:rgba(183,156,255,.23);border-radius:18px;box-shadow:0 14px 40px -36px rgba(141,92,246,.8)}
+table.mx{min-width:680px} .mx thead th{background:#211536;color:#F2EAFF}.mx .pick{background:rgba(141,92,246,.12)}
+/* Demo product visuals and roomier cards */
+.stage{border-radius:22px;border-color:rgba(183,156,255,.25);box-shadow:0 22px 70px -45px rgba(0,0,0,.9)}
+.pane{padding:clamp(14px,2vw,22px)}
+.items{max-height:520px;gap:10px;padding:2px 3px 6px 0}
+.item{display:grid;grid-template-columns:74px minmax(0,1fr) auto auto;gap:12px;align-items:center;min-width:0;padding:10px;border:1px solid rgba(183,156,255,.17);border-radius:15px;background:linear-gradient(115deg,rgba(141,92,246,.07),transparent 60%),#120D21}
+.item-art{height:96px;width:92px;position:relative;overflow:hidden;display:grid;place-items:center;border-radius:14px;background:radial-gradient(circle at 50% 10%,rgba(193,165,255,.36),transparent 55%),linear-gradient(145deg,#30204D,#171024);border:1px solid rgba(197,171,255,.2)}
+.item-art:before{content:"";position:absolute;width:62px;height:62px;border-radius:50%;background:rgba(153,111,255,.19);filter:blur(14px)}
+.item-art span{position:relative;z-index:1;font:500 43px/1 var(--fb);color:#F1E9FF;text-shadow:0 4px 18px rgba(0,0,0,.4)}
+.item-art i{position:absolute;right:-15px;bottom:-24px;width:56px;height:56px;border:1px solid rgba(205,184,255,.32);border-radius:14px;transform:rotate(32deg)}
+.item-art.audio{background:radial-gradient(circle at 40% 20%,rgba(117,197,255,.25),transparent 55%),linear-gradient(145deg,#20304A,#141024)}
+.item-art.watch{background:radial-gradient(circle at 45% 20%,rgba(255,190,112,.22),transparent 55%),linear-gradient(145deg,#46304A,#171024)}
+.item-art.beauty{background:radial-gradient(circle at 45% 20%,rgba(252,151,202,.24),transparent 55%),linear-gradient(145deg,#4A2949,#171024)}
+.item-art.game{background:radial-gradient(circle at 45% 20%,rgba(106,224,196,.2),transparent 55%),linear-gradient(145deg,#214044,#141024)}
+.item-copy{min-width:0;display:grid;gap:5px}.item-n{font-weight:650;line-height:1.3;overflow-wrap:anywhere}.item-copy small{font-size:10px;line-height:1.35;color:#8F83A8}
+.item .tag{font-size:13px;white-space:nowrap}.item .step{display:flex;align-items:center;gap:5px}.item .step button{width:29px;height:29px;border-radius:9px;background:#342153;color:#fff;border:1px solid rgba(183,156,255,.22)}
+.item .step output{min-width:15px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+/* Case in-page catalog preview */
+.case-store{margin-top:18px;padding:clamp(15px,2.5vw,24px);border:1px solid rgba(183,156,255,.24);border-radius:21px;background:radial-gradient(680px 220px at 100% 0,rgba(141,92,246,.15),transparent 70%),linear-gradient(150deg,#18102B,#100A1E);display:grid;gap:15px;min-width:0}
+.case-store-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}.case-store-head h3{font:600 clamp(18px,2vw,23px) var(--fh);letter-spacing:-.035em}.case-store-head p{max-width:60ch;margin-top:6px;color:var(--mu);font-size:12px;line-height:1.5}
+.store-live{display:flex;align-items:center;gap:7px;padding:7px 10px;white-space:nowrap;border-radius:999px;background:rgba(87,220,169,.09);border:1px solid rgba(87,220,169,.22);color:#91E9C6;font-size:9px;font-weight:800;letter-spacing:.08em}.store-live i{width:6px;height:6px;border-radius:50%;background:#57DCA9;box-shadow:0 0 10px #57DCA9}
+.store-toolbar{display:grid;gap:10px}.store-cats{display:flex;gap:7px;flex-wrap:wrap}.store-cats button,.store-modes button{min-height:34px;padding:6px 11px;border:1px solid rgba(183,156,255,.17);border-radius:999px;background:rgba(255,255,255,.025);color:#B8AACF;font-size:11px}.store-cats button[aria-pressed=true],.store-modes button[aria-pressed=true]{background:linear-gradient(135deg,#8D5CF6,#6338C7);border-color:transparent;color:#fff;box-shadow:0 6px 20px -12px #8D5CF6}
+.store-controls{display:flex;align-items:center;gap:10px;min-width:0}.store-modes{display:flex;gap:5px;flex:none}.store-controls input{min-width:0;max-width:220px;min-height:36px;margin-left:auto;padding:7px 10px;font-size:12px}
+.store-products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.store-product{min-width:0;overflow:hidden;border:1px solid rgba(183,156,255,.15);border-radius:14px;background:rgba(8,5,16,.48);transition:transform .22s,border-color .22s}.store-product[hidden]{display:none!important}.store-product:hover,.store-product.added{transform:translateY(-2px);border-color:rgba(190,159,255,.52)}
+.store-art{height:136px;position:relative;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 52% 18%,rgba(179,146,255,.4),transparent 53%),linear-gradient(145deg,#31204F,#150E23)}
+.store-art:before{content:"";position:absolute;inset:auto -10% -58% -10%;height:100%;border-radius:50%;background:rgba(155,111,255,.17);filter:blur(15px)}
+.store-art>span{position:relative;z-index:1;font:500 56px/1 var(--fb);color:#F4EFFF;text-shadow:0 8px 22px rgba(0,0,0,.6)}.store-art>small{position:absolute;left:9px;bottom:8px;z-index:2;color:#C9B6EF;font-size:8px;font-weight:800;letter-spacing:.13em}.store-art.audio{background:radial-gradient(circle at 52% 15%,rgba(110,193,255,.32),transparent 50%),linear-gradient(145deg,#20314B,#160D24)}.store-art.watch{background:radial-gradient(circle at 52% 15%,rgba(255,187,110,.25),transparent 50%),linear-gradient(145deg,#433047,#160D24)}.store-art.beauty{background:radial-gradient(circle at 52% 15%,rgba(253,152,206,.26),transparent 50%),linear-gradient(145deg,#482844,#160D24)}.store-art.game{background:radial-gradient(circle at 52% 15%,rgba(92,228,195,.25),transparent 50%),linear-gradient(145deg,#20413F,#160D24)}.store-art.laptop{background:radial-gradient(circle at 52% 15%,rgba(145,194,255,.26),transparent 50%),linear-gradient(145deg,#263A52,#160D24)}.store-art.accessory{background:radial-gradient(circle at 52% 15%,rgba(255,195,113,.22),transparent 50%),linear-gradient(145deg,#44344A,#160D24)}
+.store-product-body{padding:10px;display:grid;gap:6px}.store-product-meta{display:flex;justify-content:space-between;align-items:center;gap:5px;color:#9C8BB8;font-size:9px}.store-product-meta b{color:#7DE2B8;font-size:8px;white-space:nowrap}.store-product h4{font-size:12px;line-height:1.35;min-height:32px}.store-product p{color:#9C90AF;font-size:10px;line-height:1.35;min-height:26px}.store-product-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;padding-top:6px;border-top:1px solid rgba(183,156,255,.12)}.store-product-foot strong{font-size:12px;white-space:nowrap}.store-product-foot button{width:30px;height:30px;flex:none;border-radius:9px;background:linear-gradient(135deg,#8D5CF6,#6338C7);color:#fff;font-size:19px}
+.store-cart{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:13px;background:linear-gradient(100deg,rgba(141,92,246,.2),rgba(141,92,246,.07));border:1px solid rgba(183,156,255,.22)}.store-cart>div{display:grid;gap:2px;min-width:0}.store-cart small{font-size:9px;color:#9F8FC0}.store-cart b{font-size:11px}.store-cart>span{font:600 18px var(--fh);margin-left:auto;white-space:nowrap}.store-cart .btn{white-space:nowrap}.store-disclaimer{color:#8F83A8;font-size:10px;line-height:1.4}
+/* Reviews cards */
+#reviews .sec-head{gap:18px}.rv{grid-auto-columns:min(500px,88%);gap:14px;padding:3px 2px 18px;scroll-padding-left:2px;scrollbar-width:none}.rv::-webkit-scrollbar{display:none}
+.rv-c{position:relative;overflow:hidden;min-height:300px;padding:22px!important;gap:17px!important;border:1px solid rgba(183,156,255,.22)!important;border-radius:20px!important;background:radial-gradient(450px 190px at 95% -2%,rgba(141,92,246,.2),transparent 68%),linear-gradient(155deg,#1C1230,#100A1E 76%)!important;box-shadow:0 18px 48px -38px rgba(141,92,246,.65)!important}
+.review-topline{display:flex;justify-content:space-between;align-items:center;gap:8px}.review-counter{font-size:9px;font-weight:800;letter-spacing:.14em;color:#9B89BD}.review-mark{font:600 10px var(--fh);letter-spacing:.08em;color:#C7B2FF}
+.review-result{display:grid;gap:7px;padding:14px;border-radius:14px;background:linear-gradient(115deg,rgba(141,92,246,.17),rgba(141,92,246,.04));border:1px solid rgba(183,156,255,.17)}.review-result>span{font-size:8px;letter-spacing:.14em;font-weight:800;color:#9D8DBB}.review-result>b{font:600 clamp(17px,2vw,22px)/1.25 var(--fh);color:#D9C9FF;letter-spacing:-.03em}
+.rv-c blockquote{position:relative;color:#F1EAFB;font-size:14px;line-height:1.75;padding-left:16px;border-left:2px solid #8D5CF6}
+.review-person{display:flex;align-items:center;gap:10px;padding-top:12px;border-top:1px solid rgba(183,156,255,.14);margin-top:auto;min-width:0}.review-avatar{width:38px;height:38px;flex:none;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#9463F6,#4B2A83);font:600 12px var(--fh);color:#fff}.review-person-info{display:grid;gap:2px;min-width:0;flex:1}.review-person-info b{font-size:12px}.review-person-info small,.review-person-info span{color:#988BAE;font-size:9px;line-height:1.35}.review-person .btn{min-height:34px;padding:0 9px;font-size:10px;flex:none}
+.review-track-meta{display:flex;align-items:center;gap:10px;color:#A99ABC;font:600 10px var(--fh);letter-spacing:.1em}.review-track-meta>i{height:2px;width:70px;background:linear-gradient(90deg,#8D5CF6,rgba(141,92,246,.1));border-radius:4px}.review-track-meta small{font:500 11px var(--fb);letter-spacing:0;margin-left:4px;color:#8F83A8}
+/* Sticky story phone follows scroll and changes with active chapter */
+.story{align-items:start}.story-ph{position:sticky!important;top:92px!important;align-self:start!important;height:calc(100svh - 112px)!important;min-height:520px!important;z-index:4!important;overflow:visible!important}.story-ph .phone{max-height:calc(100svh - 140px)!important}
+/* Faster, calmer transitions */
+.ph-cat.sw::after{animation-duration:.55s!important}
+.hs-halo,.hs-orb{animation-duration:22s!important}
+.pl .pvw{transition:opacity .32s,transform .4s cubic-bezier(.2,.8,.2,1),filter .32s!important}
+.hw,.lw{white-space:normal!important}.hw i,.lw i{visibility:visible!important}
+#hsPause{touch-action:manipulation}
+/* Calculator */
+.roi-big{display:grid;gap:3px}.roi-big>span{font-size:11px;color:var(--mu)}.roi-big>b{font:600 29px var(--fh);color:#D4BEFF}.roi-big>b small{font:500 12px var(--fb);color:#A99ABD}
+.roi-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0}.roi-metrics>div{display:grid;gap:5px;padding:9px;border-radius:10px;background:rgba(141,92,246,.08);border:1px solid rgba(183,156,255,.13);min-width:0}.roi-metrics small{font-size:9px;line-height:1.35;color:#A99ABD}.roi-metrics b{font-size:12px;overflow-wrap:anywhere}.roi-payback{padding:11px;border-radius:10px;background:rgba(141,92,246,.1);font-size:12px;line-height:1.5;color:#D7C9EB}.roi-payback b{color:#fff}.roi-reset{justify-self:start}
+/* Tablet and mobile */
+@media(max-width:980px){.price-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.price-group.addon .price-grid{max-width:calc(50% - 6px)}.store-products{grid-template-columns:repeat(2,minmax(0,1fr))}.story-ph{min-height:430px!important}}
+@media(max-width:700px){
+  .sec{padding:54px 0!important}
+  .price-group-head{align-items:flex-start}.price-group-count{font-size:10px}.price-grid,.price-group.site .price-grid,.price-group.addon .price-grid{grid-template-columns:1fr;max-width:none}.price-card{padding:17px;border-radius:16px}.price-desc{min-height:0}.subscription-card{align-items:flex-start;flex-wrap:wrap}.subscription-card>strong{margin-left:52px;font-size:18px}
+  .item{grid-template-columns:82px minmax(0,1fr) auto;gap:9px;padding:9px}.item-art{width:82px;height:88px;border-radius:13px}.item-copy small{font-size:9px}.item .tag{grid-column:2;grid-row:2;justify-self:start}.item .step{grid-column:3;grid-row:1/3;gap:4px}.item .step button{width:32px;height:34px}.item-n{grid-column:auto}
+  .case-store{padding:13px;border-radius:16px}.case-store-head{display:grid}.store-live{justify-self:start}.store-controls{display:grid;gap:8px}.store-controls input{max-width:none;width:100%;margin:0}.store-modes{width:100%}.store-modes button{flex:1;padding-inline:5px}.store-products{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.store-art{height:120px}.store-cart{flex-wrap:wrap;gap:8px}.store-cart>span{margin-left:auto}.store-cart .btn{width:100%;justify-content:center}
+  #reviews .sec-head{grid-template-columns:1fr!important;align-items:start!important}.rv-nav{justify-self:end}.rv{grid-auto-columns:88%;gap:10px}.rv-c{min-height:330px;padding:16px!important}.rv-c blockquote{font-size:13px;line-height:1.65}.review-person{gap:7px}.review-person .btn{font-size:9px;padding:0 7px}.review-avatar{width:34px;height:34px}.review-person-info span{font-size:8px}.review-track-meta{margin-top:2px}
+  .story{display:grid!important;grid-template-columns:1fr!important;gap:12px!important}.story-ph{position:sticky!important;top:66px!important;order:-1!important;height:252px!important;min-height:252px!important;margin:0 -12px!important;padding:6px 0!important;display:grid!important;place-items:center!important;z-index:28!important;background:linear-gradient(180deg,rgba(9,6,17,.98),rgba(9,6,17,.9) 78%,rgba(9,6,17,0))!important;backdrop-filter:blur(12px)!important}.story-ph .phone{width:min(132px,37vw)!important;height:auto!important;max-height:none!important;aspect-ratio:9/18.4!important;transform:none!important;margin:0!important}.story-ph .ph-screen{border-radius:21px!important}.story-ph .ph-notch{width:48px!important;height:13px!important;top:6px!important}.chap{min-height:0!important;padding:13px 13px!important;gap:8px!important}.chap h3{font-size:17px!important}.chap p{font-size:12px!important;line-height:1.52!important}
+  #contact .ct-l h2{font-size:29px!important;max-width:14ch!important}.roi-metrics{grid-template-columns:1fr 1fr}.roi-metrics>div:last-child{grid-column:1/-1}
+}
+@media(max-width:380px){.item{grid-template-columns:74px minmax(0,1fr) auto}.item-art{width:74px;height:82px}.price-group-head h3{font-size:21px}.price-card h4{font-size:18px}.store-products{gap:6px}.store-product-body{padding:8px}.store-product h4{font-size:11px}.review-person-info span{display:none}}
+@media(prefers-reduced-motion:reduce){.price-card,.store-product,.pl .pvw,.ph-cat.sw::after{transition:none!important;animation:none!important}}
+</style>
+
+<style id="galk-sticky-and-art-fix">
+/* Desktop scroll-story: the mock phone must be shorter than the chapter column to stick alongside it. */
+@media(min-width:701px){
+  .story{align-items:stretch!important}
+  .story-ph{position:sticky!important;top:92px!important;height:auto!important;min-height:0!important;max-height:none!important;align-self:start!important;overflow:visible!important}
+  .story-ph .phone{width:min(248px,80%)!important;height:auto!important;aspect-ratio:9/18.4!important;max-height:calc(100svh - 150px)!important;transform:perspective(1200px) rotateY(6deg)!important;margin:0!important}
+}
+/* Large, recognizable product illustrations instead of tiny glyphs inside a restrictive thumbnail. */
+.item-art,.store-art{isolation:isolate}
+.item-art span,.store-art>span{display:grid;place-items:center;max-width:100%;max-height:100%;line-height:1;filter:drop-shadow(0 9px 14px rgba(0,0,0,.34));transform:translateY(-2px)}
+.item-art.device span,.store-art.device>span{font-size:clamp(42px,4vw,58px)}
+.item-art.audio span,.store-art.audio>span{font-size:clamp(40px,4vw,54px)}
+.item-art.watch span,.store-art.watch>span{font-size:clamp(42px,4vw,56px)}
+.item-art.beauty span,.store-art.beauty>span{font-size:clamp(40px,4vw,54px)}
+.item-art.game span,.store-art.game>span{font-size:clamp(42px,4vw,56px)}
+.item-art.laptop span,.store-art.laptop>span{font-size:clamp(42px,4vw,56px)}
+.item-art{min-height:88px}
+.store-art{min-height:116px;background-size:cover}
+@media(max-width:700px){.store-art{min-height:108px}.item-art{min-height:82px}}
+</style>
 </head>
 <body>
 
@@ -1964,7 +2087,6 @@ h1{max-width:16.5ch!important;font-size:clamp(40px,4.7vw,64px)!important;line-he
     </nav>
     <div class="hdr-r">
       <button class="kbd-btn" id="palBtn" aria-label="Быстрый поиск"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Поиск</span><kbd>Ctrl K</kbd></button>
-      <button class="ib" id="themeBtn" aria-label="Сменить тему"><svg class="icon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
       <a class="btn btn-main btn-sm cta-h" href="#contact">Получить расчёт</a>
       <button class="ib burger" id="burger" aria-label="Меню" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
@@ -2190,7 +2312,7 @@ h1{max-width:16.5ch!important;font-size:clamp(40px,4.7vw,64px)!important;line-he
       <div style="display:grid;gap:14px"><h2>Что говорят владельцы каналов и оптовые команды</h2></div>
       <div class="rv-nav"><button class="ib" id="rvP" aria-label="Назад"><svg class="icon" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><button class="ib" id="rvN" aria-label="Вперёд"><svg class="icon" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div>
     </div>
-    <div class="rv" id="rv" tabindex="0" aria-label="Отзывы клиентов"></div>
+    <div class="rv" id="rv" tabindex="0" aria-label="Отзывы клиентов"></div><div class="review-track-meta" role="status" aria-live="polite"><span id="rvCurrent">01</span><i></i><span>06</span><small>Листайте отзывы</small></div>
   </div>
 </section>
 
@@ -2348,7 +2470,7 @@ h1{max-width:16.5ch!important;font-size:clamp(40px,4.7vw,64px)!important;line-he
         <div class="rng"><div class="rng-t"><span>Час работы менеджера, ₽</span><b id="r3v"></b></div><input id="r3" type="range" min="200" max="1500" step="50" value="400"></div>
         <div class="rng"><div class="rng-t"><span>Какую долю снимет витрина</span><b id="r4v"></b></div><input id="r4" type="range" min="10" max="90" step="5" value="50"></div>
         <div class="res" id="roi"></div>
-        <p class="note">Доля, которую снимет витрина, — ваше допущение, а не гарантия. Считаем 22 рабочих дня в месяц.</p>
+        <p class="note">Доля, которую снимет витрина, — ваше допущение, а не гарантия. Считаем 22 рабочих дня в месяц.</p><button class="btn btn-sm roi-reset" id="roiReset" type="button">Сбросить параметры</button>
       </div>
     </div>
   </div>
@@ -2372,21 +2494,12 @@ const CHEV=ico('<path d="m6 9 6 6 6-6"/>');
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
 async function copy(t){try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}toast('Скопировано')}
 
-/* ---------- theme ---------- */
-(function(){let t;try{t=localStorage.getItem('galk-theme')}catch{}
-  if(!t)t='dark';
-  const set=v=>{
-    document.documentElement.dataset.theme=v;
-    document.querySelector('meta[name=theme-color]').content=v==='dark'?'#080B13':'#F5F7FC';
-    const tb=$('#themeBtn'),ic=$('.icon',tb);
-    tb.setAttribute('aria-label',v==='dark'?'Переключить на светлую тему':'Переключить на тёмную тему');
-    ic.innerHTML=v==='dark'
-      ? '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'
-      : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/>';
-    try{localStorage.setItem('galk-theme',v)}catch{}
-  };
-  set(t);$('#themeBtn').onclick=()=>set(document.documentElement.dataset.theme==='dark'?'light':'dark');
-  window.toggleTheme=()=>$('#themeBtn').click();
+/* ---------- fixed violet theme ---------- */
+(function(){
+  document.documentElement.dataset.theme='dark';
+  const meta=document.querySelector('meta[name="theme-color"]');
+  if(meta)meta.content='#090611';
+  window.toggleTheme=()=>{};
 })();
 
 /* ---------- header ---------- */
@@ -2419,17 +2532,25 @@ PlayStation 5 Slim 1TB — 520$`;
 var FLASH=true;const S={mode:'opt',cur:'rub',rate:92.5,mk:6,bd:2,uzs:12700,q:'',rows:[],cart:new Map()};
 const MODES={retail:'Розница',opt:'Опт',bulk:'От 5 шт.'};
 function parsePost(txt){
-  const out=[];
-  txt.split('\n').forEach(raw=>{
-    const line=raw.trim();if(!line||/курс/i.test(line))return;
-    const m=line.match(/^(.+?)(?:\s+[—–-]+\s+|\s*[:=|]\s*|\s+(?=\d[\d.,]*\s*(?:\$|usd|₽|руб|р)\.?\s*$))(\d[\d\s.,]*)\s*(\$|usd|₽|руб\.?|р\.?)?\s*$/i);
+  const out=[],seen=new Set();
+  String(txt||'').split(/\r?\n/).forEach(raw=>{
+    const line=raw.trim();if(!line||/^(?:курс|прайс|цены|электроника|товары|каталог)/i.test(line))return;
+    let m=line.match(/^(.+?)\s*(?:[—–:|=]|\s-\s)\s*(?:(\$|usd|₽|руб\.?|р\.?)\s*)?(\d[\d\s.,]*)(?:\s*(\$|usd|₽|руб\.?|р\.?))?\s*$/i);
+    if(!m){
+      m=line.match(/^(.+?)\s+(?:(\$|usd|₽|руб\.?|р\.?)\s*)?(\d[\d\s.,]*)(\s*(?:\$|usd|₽|руб\.?|р\.?))\s*$/i);
+    }
     if(!m)return;
-    let n=m[2].replace(/\s/g,'');
-    if(/^\d{1,3}(\.\d{3})+$/.test(n))n=n.replace(/\./g,'');
-    n=parseFloat(n.replace(',','.'));
-    if(!isFinite(n)||n<=0)return;
-    const isRub=/₽|р/i.test(m[3]||'');
-    out.push({name:m[1].replace(/\s+/g,' ').trim(),usd:isRub?n/S.rate:n});
+    const name=m[1].replace(/\s+/g,' ').trim();
+    let rawPrice=(m[3]||'').replace(/\s/g,'');
+    if(!name||!rawPrice)return;
+    if(/^\d{1,3}(?:\.\d{3})+$/.test(rawPrice))rawPrice=rawPrice.replace(/\./g,'');
+    else if(/^\d{1,3}(?:,\d{3})+$/.test(rawPrice))rawPrice=rawPrice.replace(/,/g,'');
+    else rawPrice=rawPrice.replace(',','.');
+    const value=Number(rawPrice);if(!Number.isFinite(value)||value<=0) return;
+    const unit=(m[2]||m[4]||'').toLowerCase();
+    const isRub=/₽|р|rub|руб/.test(unit);
+    const key=name.toLowerCase();if(seen.has(key))return;seen.add(key);
+    out.push({name,usd:isRub?value/Math.max(1,S.rate):value});
   });
   return out;
 }
@@ -2448,7 +2569,7 @@ function renderItems(){
   const ex=[...box.children];
   const same=ex.length===list.length&&ex.every((el,i)=>el.dataset.n===list[i].name);
   if(!same){
-    box.innerHTML=list.map(r=>`<div class="item" data-n="${esc(r.name)}"><div class="item-n">${esc(r.name)}</div><span class="tag"></span><div class="step"><button type="button" data-d="-1" aria-label="Убрать">−</button><output></output><button type="button" data-d="1" aria-label="Добавить">+</button></div></div>`).join('');
+    box.innerHTML=list.map(r=>{const n=r.name.toLowerCase();const art=/airpods|науш/.test(n)?'🎧':/watch|часы/.test(n)?'⌚':/dyson|airwrap/.test(n)?'✦':/playstation|ps5|плейстейшн|консол/.test(n)?'🎮':/samsung|iphone|телефон/.test(n)?'📱':'◈';const kind=/airpods|науш/.test(n)?'audio':/watch|часы/.test(n)?'watch':/dyson|airwrap/.test(n)?'beauty':/playstation|ps5|плейстейшн|консол/.test(n)?'game':'device';return `<div class="item" data-n="${esc(r.name)}"><div class="item-art ${kind}" role="img" aria-label="Иллюстрация категории товара: ${esc(r.name)}"><span aria-hidden="true">${art}</span><i></i></div><div class="item-copy"><div class="item-n">${esc(r.name)}</div><small>Демо-позиция · цена пересчитывается автоматически</small></div><span class="tag"></span><div class="step"><button type="button" data-d="-1" aria-label="Убрать">−</button><output></output><button type="button" data-d="1" aria-label="Добавить">+</button></div></div>`}).join('');
   }
   [...box.children].forEach((el,i)=>{
     const r=list[i],t=$('.tag',el),txt=fmtCur(priceRub(r)),qn=S.cart.get(r.name)||0;
@@ -2471,10 +2592,10 @@ function reparse(){
 (function(){
   $('#post').value=DEMO_POST;
   let t;$('#post').addEventListener('input',()=>{clearTimeout(t);t=setTimeout(reparse,160)});
-  const setRate=v=>{v=parseFloat(v);if(!isFinite(v)||v<=0)return;S.rate=v;refresh()};
+  const setRate=v=>{v=parseFloat(v);if(!isFinite(v))return;v=Math.min(500,Math.max(1,v));S.rate=v;$('#rate').value=v;$('#rateR').value=Math.min(130,Math.max(60,v));refresh()};
   $('#rate').addEventListener('input',e=>{$('#rateR').value=e.target.value;setRate(e.target.value)});
   $('#rateR').addEventListener('input',e=>{$('#rate').value=(+e.target.value).toFixed(1);setRate(e.target.value)});
-  $('#mk').addEventListener('input',e=>{S.mk=Math.max(0,+e.target.value||0);refresh()});
+  $('#mk').addEventListener('input',e=>{S.mk=Math.min(100,Math.max(0,+e.target.value||0));refresh()});
   $('#bd').addEventListener('input',e=>{S.bd=Math.min(50,Math.max(0,+e.target.value||0));refresh()});
   $('#q').addEventListener('input',e=>{S.q=e.target.value;renderItems()});
   const seg=(id,key,attr)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S[key]=b.dataset[attr];$$('button',$(id)).forEach(x=>x.setAttribute('aria-pressed',x===b));refresh()});
@@ -2528,7 +2649,7 @@ function aiRun(){}
 (function(){
   const feed=$('#aiFeed'),inp=$('#aiIn');let ord=new Map(),n=1,chain=Promise.resolve(),started=false;
   const EX=['5 айфонов 15 и 2 аирподс про','три самсунг ультра, 1 дайсон','Сколько стоит пс5?','Привет! Нужны 10 apple watch и 2 пс5'];
-  const wait=ms=>new Promise(r=>setTimeout(r,REDUCE?0:ms));
+  const wait=ms=>new Promise(r=>setTimeout(r,REDUCE?0:Math.min(ms,180)));
   const bot=()=>feed.scrollTo({top:feed.scrollHeight,behavior:REDUCE?'auto':'smooth'});
   function bub(w,h,wide){const d=document.createElement('div');d.className='cm '+w+(wide?' wide':'');d.innerHTML=h;feed.append(d);bot();return d}
   async function say(h,wide,ms){const t=bub('a typ','<i></i><i></i><i></i>');await wait(ms||650);t.remove();return bub('a',h,wide)}
@@ -2544,7 +2665,7 @@ function aiRun(){}
     if(/(очист|отмен|сначала)/.test(low)&&ord.size){ord.clear();await say('Хорошо, накладную очистил. Что заказываем?');return}
     if(/^(да|ок|окей|верно|подтвержда|оформ|отправ|беру)/.test(low)&&ord.size){
       const c=card(),url=tgUrl(orderText()),no=String(n++).padStart(4,'0');
-      await say(`Готово! Заказ №${no} на <b>${rub(c.sum)}</b> передан менеджеру. В Telegram он придёт списком с итоговой суммой.<div class="acts"><a class="btn btn-main btn-sm" href="${url}" target="_blank" rel="noopener">Открыть в Telegram</a></div>`,false,800);
+      await say(`Накладная собрана! Заказ №${no} на <b>${rub(c.sum)}</b> подготовлен к отправке. Откройте Telegram и подтвердите отправку менеджеру.<div class="acts"><a class="btn btn-main btn-sm" href="${url}" target="_blank" rel="noopener">Открыть Telegram и отправить</a></div>`,false,800);
       ord.clear();return}
     if(/(налич|остат|есть ли)/.test(low)&&!aiParse(text).found.length){await say('Остатки подтягиваются из вашего канала или таблицы. В демо все позиции считаются в наличии.');return}
     if(/(убери|удали|без )/.test(low)){
@@ -2560,15 +2681,14 @@ function aiRun(){}
     const c=card();
     await say(`Понял, добавил ${found.length} ${found.length===1?'позицию':found.length<5?'позиции':'позиций'}. Текущая накладная:${c.html}${miss.length?`<p class="warn" style="margin-top:8px">Не смог сопоставить: ${miss.map(esc).join('; ')}. Эти строки уйдут менеджеру как есть.</p>`:''}<div class="acts"><button class="btn btn-main btn-sm" data-ai="ok">Подтвердить заказ</button><button class="btn btn-sm" data-ai="more">Добавить ещё</button></div>`,true,900);
   }
-  function send(text){text=(text||'').trim();if(!text)return;inp.value='';bub('u',esc(text));chain=chain.then(()=>handle(text))}
+  function send(text){text=(text||'').trim();if(!text)return;inp.value='';bub('u',esc(text));chain=chain.then(()=>handle(text)).catch(err=>{console.error('AI demo:',err);say('Не получилось разобрать сообщение. Попробуйте упростить формулировку или выбрать пример.',false,100)});}
   async function start(){
+    if(started&&feed.children.length)return;
     feed.innerHTML='';ord.clear();started=true;
-    await say('Здравствуйте! Я ИИ-помощник менеджера GALK. Разбираю заказы текстом и голосом, считаю суммы по вашему прайсу и собираю накладную.',false,500);
-    await say('Напишите заказ как в мессенджере или нажмите на пример ниже.',false,600);
-    if(!started)return;
-    await wait(900);send(EX[0]);
+    await say('Здравствуйте! Я ИИ-помощник GALK. Напишите заказ обычным сообщением — я попробую сопоставить позиции с демо-прайсом и собрать накладную.',false,120);
+    await say('Для проверки нажмите на один из примеров ниже или введите свой запрос.',false,120);
   }
-  window.aiChatStart=()=>{chain=chain.then(start)};
+  window.aiChatStart=()=>{chain=chain.then(start).catch(err=>{console.error(err);toast('Чат не удалось запустить')})};
   $('#aiEx').innerHTML=EX.map(e=>`<button class="chip" type="button">${esc(e)}</button>`).join('');
   $('#aiEx').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)send(b.textContent)});
   $('#aiForm').addEventListener('submit',e=>{e.preventDefault();send(inp.value)});
@@ -2594,9 +2714,9 @@ function selectTariff(label,note){
   setTimeout(()=>$('#fName').focus({preventScroll:true}),500);
 }
 (function(){
-  const g=(title,sub,rows,extra='')=>`<div class="lg-h"><h3>${title}</h3><span class="mu">${sub}</span></div>${extra}`+rows.map(r=>`<div class="lg-row"><div class="lg-n">${esc(r.name)}${r.badge?'<span class="hit">Хит</span>':''}</div><div class="lg-d">${esc(r.description)}${r.note?`<em>${esc(r.note)}</em>`:''}</div><span class="tag" style="--hole:var(--bg)">${esc(r.price)}</span><button class="btn btn-sm" data-t="${esc(r.tariffOptionValue)}">Запросить расчёт</button></div>`).join('');
+  const g=(title,sub,rows,extra='',kind='')=>`<section class="price-group ${kind}"><header class="price-group-head"><div><span class="price-kicker">GALK B2B · ${kind==='mini'?'TELEGRAM MINI APP':kind==='site'?'WEB DEVELOPMENT':'MODULES'}</span><h3>${title}</h3><p>${sub}</p></div><span class="price-group-count">${rows.length} ${rows.length===1?'решение':'решения'}</span></header><div class="price-grid">${rows.map((r,i)=>`<article class="price-card ${r.badge?'featured':''}"><div class="price-card-top"><span class="price-plan-index">${String(i+1).padStart(2,'0')}</span>${r.badge?'<span class="price-featured-pill">Популярный выбор</span>':''}</div><h4>${esc(r.name)}</h4><p class="price-desc">${esc(r.description)}</p>${r.note?`<div class="price-note"><span>✦</span>${esc(r.note)}</div>`:''}<div class="price-card-bottom"><div class="price-amount"><b>${esc(r.price)}</b><small>разовая стоимость разработки</small></div><button class="btn btn-main" data-t="${esc(r.tariffOptionValue)}">Обсудить этот вариант <span aria-hidden="true">↗</span></button></div></article>`).join('')}</div>${extra}</section>`;
   D.mini.forEach(r=>{if(r.id==='miniapp-opt-retail')r.badge=1});
-  $('#ledger').innerHTML=g('Telegram Mini App витрины','Запуск за 1–4 рабочих дня',D.mini,`<div class="sub"><span>Сервер и обслуживание:</span><b class="num">3 500 ₽/мес</b><span>для любого тарифа</span></div>`)+g('Сайты под ключ','Запуск за 4–7 рабочих дней',D.sites)+g('Дополнительно','Модуль подключается к любому тарифу',D.addons);
+  $('#ledger').innerHTML=g('Telegram Mini App','Готовая витрина в Telegram за 1–4 рабочих дня',D.mini,`<div class="subscription-card"><span class="subscription-icon">↻</span><div><b>Сервер и техническое сопровождение</b><small>Для любого тарифа Mini App · поддержка и стабильная работа</small></div><strong>3 500 ₽<small>/ месяц</small></strong></div>`,'mini')+g('Сайты под ключ','От адаптивной витрины до полноценного B2B-кабинета',D.sites,'','site')+g('Дополнительный модуль','Подключается к совместимому проекту по задаче бизнеса',D.addons,'','addon');
   $('#ledger').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b)selectTariff(b.dataset.t)});
   const cols=[['Базовый',9900],['Опт & Ритейл',19900],['B2B Комбайн',35000]];
   const feats=[['Витрина, прайс, категории, корзина, заказ менеджеру',[1,1,1]],['Режимы Опт / Розница / От 5 шт.',[0,1,1]],['Автопересчёт валют USD, RUB, UZS',[0,1,1]],['Калькулятор маржи для WB и Ozon',[0,1,1]],['Облачная админка и автопарсинг постов из канала',[0,0,1]],['Рассылка привозов и база клиентов',[0,0,1]],['Индивидуальный дизайн',[0,0,1]],['Оплата 50/50',[0,0,1]]];
@@ -2623,13 +2743,14 @@ function renderRoi(){
   $('#r1v').textContent=v('r1');$('#r2v').textContent=v('r2');$('#r3v').textContent=rub(v('r3'));$('#r4v').textContent=v('r4')+'%';
   const hours=v('r1')*v('r2')/60*22*v('r4')/100,save=hours*v('r3'),net=save-c.sub;
   const pay=net>0?c.one/net:null;
-  $('#roi').innerHTML=`<span class="mu">Освободится времени в месяц</span><b>${Math.round(hours)} ч</b><span>Это ${rub(save)} в месяц${c.sub?`, за вычетом обслуживания ${rub(net)}`:''}.</span><span>${pay?`Выбранное решение окупится примерно за <b style="font-size:inherit;color:var(--tx)">${pay<1?'меньше месяца':pay.toFixed(1).replace('.',',')+' мес.'}</b>`:'При таких цифрах решение не окупится: увеличьте число вопросов или долю.'}</span>`;
+  $('#roi').innerHTML=`<div class="roi-big"><span>Потенциально освобождается</span><b>${Math.round(hours)} ч <small>/ месяц</small></b></div><div class="roi-metrics"><div><small>Экономия времени в деньгах</small><b>${rub(save)}</b></div><div><small>Обслуживание</small><b>${rub(c.sub)}${c.sub?'/мес':'/мес — нет'}</b></div><div><small>Ориентир чистого эффекта</small><b class="${net>0?'good':'warn'}">${rub(net)}</b></div></div><div class="roi-payback">${pay?`При этих допущениях разовая стоимость вернётся примерно за <b>${pay<1?'менее месяца':pay.toFixed(1).replace('.',',')+' мес.'}</b>.`:'При этих вводных расчёт не показывает окупаемость: чистый ежемесячный эффект не положительный.'}</div>`;
 }
 (function(){
   $('#cfgOpts').addEventListener('change',e=>{if(e.target.name==='base')CFG.base=e.target.value;if(e.target.id==='cfgAi')CFG.ai=e.target.checked;renderCfg()});
   $$('#m-calc input[type=range]').forEach(i=>i.addEventListener('input',renderRoi));
   $('#cfgSend').onclick=()=>{const c=cfgCalc();const lab=D.options.find(o=>o.includes(c.b.name))||D.options[6];
     selectTariff(lab,`Расчёт с сайта: ${c.b.name}${CFG.ai?' + ИИ-помощник':''}, разово ${rub(c.one)}${c.sub?', обслуживание 3 500 ₽/мес':''}.`)};
+  $('#roiReset').addEventListener('click',()=>{[['r1',40],['r2',5],['r3',400],['r4',50]].forEach(([id,v])=>$('#'+id).value=v);renderRoi()});
   renderCfg();
 })();
 
@@ -2639,11 +2760,56 @@ let fcat='all';
 function caseHtml(p){
   return `<div class="case" id="case-${p.id}" data-id="${p.id}" data-open="false" data-cat="${p.category}"><button class="case-h" aria-expanded="false" aria-controls="cb-${p.id}"><span class="case-t">${esc(p.title)}</span><span class="case-m">${esc(p.metrics)}</span><span class="case-tar">${esc(p.tariff)}</span><span class="chev">${CHEV}</span></button><div class="case-b" id="cb-${p.id}"><div><div class="case-in"></div></div></div></div>`;
 }
+function projectArt(p){
+  const q=(p.name+' '+p.category+' '+p.spec).toLowerCase();
+  if(/iphone|samsung|pixel|смартфон|телефон|диспле/.test(q))return ['device','📱','ЭЛЕКТРОНИКА'];
+  if(/airpods|науш|аудио|колонк/.test(q))return ['audio','🎧','АУДИО'];
+  if(/watch|часы/.test(q))return ['watch','⌚','АКСЕССУАРЫ'];
+  if(/dyson|airwrap|стайлер/.test(q))return ['beauty','✦','ТЕХНИКА'];
+  if(/playstation|ps5|консол/.test(q))return ['game','🎮','GAMING'];
+  if(/macbook|ноутбук|laptop/.test(q))return ['laptop','💻','КОМПЬЮТЕРЫ'];
+  if(/кабел|заряд|чех|стекл|адаптер|аккум|корпус|шлейф/.test(q))return ['accessory','◇','АКСЕССУАРЫ'];
+  return ['general','✧','КАТАЛОГ'];
+}
+function projectStoreHTML(p){
+  const cats=[...new Set(p.products.map(x=>x.category))];
+  return `<section class="case-store" data-project-store="${esc(p.id)}" data-mode="wholesaleRub"><div class="case-store-head"><div><span class="price-kicker">INTERACTIVE STORE PREVIEW</span><h3>Посмотрите, как устроена витрина</h3><p>Интерактивный пример на данных этого проекта. Реальная Mini App открывается по кнопке Telegram.</p></div><span class="store-live"><i></i> ДЕМО-КАТАЛОГ</span></div><div class="store-toolbar"><div class="store-cats"><button type="button" data-store-cat="all" aria-pressed="true">Все товары</button>${cats.map(c=>`<button type="button" data-store-cat="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join('')}</div><div class="store-controls"><div class="store-modes" role="group" aria-label="Режим цены"><button type="button" data-store-mode="retailRub">Розница</button><button type="button" data-store-mode="wholesaleRub" aria-pressed="true">Опт</button><button type="button" data-store-mode="bulk5Rub">От 5 шт.</button></div><input type="search" class="in" data-store-search placeholder="Найти товар…" aria-label="Поиск по витрине"></div></div><div class="store-products">${p.products.map((x,i)=>{const [kind,mark,label]=projectArt(x);return `<article class="store-product" data-product="${esc(x.id)}" data-category="${esc(x.category)}" data-name="${esc((x.name+' '+x.spec).toLowerCase())}"><div class="store-art ${kind}"><span>${mark}</span><small>${label}</small><i class="art-glow"></i></div><div class="store-product-body"><div class="store-product-meta"><span>${esc(x.category)}</span><b>${esc(x.stock)}</b></div><h4>${esc(x.name)}</h4><p>${esc(x.spec)}</p><div class="store-product-foot"><strong data-product-price>${rub(x.wholesaleRub)}</strong><button type="button" data-store-add="${esc(x.id)}" aria-label="Добавить ${esc(x.name)}">＋</button></div></div></article>`}).join('')}</div><div class="store-cart"><div><small>Тестовая корзина</small><b data-store-cart-text>Пока пусто</b></div><span data-store-cart-total>0 ₽</span><a class="btn btn-main btn-sm" href="${esc(p.url)}" target="_blank" rel="noopener">Открыть в Telegram ↗</a></div><p class="store-disclaimer">Предпросмотр работает прямо на странице и не отправляет заказ. Внешняя кнопка открывает действующую витрину в Telegram.</p></section>`;
+}
+function mountProjectStore(box,p){
+  box.insertAdjacentHTML('beforeend',projectStoreHTML(p));
+  const root=box.querySelector('[data-project-store]');if(!root)return;
+  const cart=new Map();let mode='wholesaleRub',category='all',query='';
+  const money=n=>new Intl.NumberFormat('ru-RU').format(Math.round(n))+' ₽';
+  const draw=()=>{
+    let visible=0;
+    root.querySelectorAll('.store-product').forEach(card=>{
+      const x=p.products.find(v=>v.id===card.dataset.product);if(!x)return;
+      const show=(category==='all'||x.category===category)&&(!query||card.dataset.name.includes(query));
+      card.hidden=!show;if(show)visible++;
+      card.querySelector('[data-product-price]').textContent=money(x[mode]);
+      card.classList.toggle('added',(cart.get(x.id)||0)>0);
+      const add=card.querySelector('[data-store-add]');add.textContent=cart.get(x.id)?`✓ ${cart.get(x.id)}`:'＋';
+    });
+    let count=0,total=0;cart.forEach((qty,id)=>{const x=p.products.find(v=>v.id===id);if(x){count+=qty;total+=qty*x[mode]}});
+    root.querySelector('[data-store-cart-text]').textContent=count?`${count} шт. · ${new Intl.NumberFormat('ru-RU').format(count)} поз.`:'Пока пусто';
+    root.querySelector('[data-store-cart-total]').textContent=money(total);
+    root.querySelector('.store-disclaimer').dataset.visible=visible;
+  };
+  root.addEventListener('click',e=>{
+    const m=e.target.closest('[data-store-mode]');if(m){mode=m.dataset.storeMode;root.querySelectorAll('[data-store-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b===m)));draw();return}
+    const c=e.target.closest('[data-store-cat]');if(c){category=c.dataset.storeCat;root.querySelectorAll('[data-store-cat]').forEach(b=>b.setAttribute('aria-pressed',String(b===c)));draw();return}
+    const a=e.target.closest('[data-store-add]');if(a){const id=a.dataset.storeAdd;cart.set(id,(cart.get(id)||0)+1);draw()}
+  });
+  root.querySelector('[data-store-search]').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();draw()});
+  draw();
+}
+
 function fillCase(el){
   const p=D.projects.find(x=>x.id===el.dataset.id),box=$('.case-in',el);if(box.dataset.f)return;box.dataset.f=1;
   const rv=D.reviews.find(r=>r.projectId===p.id);
   box.innerHTML=`<div class="blk"><p>${esc(p.summary)}</p><div><h4>Задача</h4><p>${esc(p.challenge)}</p></div><div><h4>Решение</h4><p>${esc(p.solution)}</p></div><div><h4>Что внутри</h4><ul>${p.features.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div><div class="mu">Запуск: ${esc(p.launchTime)}</div>${rv?`<q style="quotes:none" class="mu">${esc(rv.quote)}</q>`:''}<div class="cta-row"><a class="btn btn-main btn-sm" href="${esc(p.url)}" target="_blank" rel="noopener">Открыть в Telegram</a><button class="btn btn-sm" data-act="qr">QR для телефона</button><button class="btn btn-sm" data-act="same">Хочу такую же</button></div><div data-qr></div></div>
   <div class="blk"><div class="mini-row"><div class="seg" data-seg role="group" aria-label="Режим цены"><button type="button" data-m="retailRub" aria-pressed="false">Розница</button><button type="button" data-m="wholesaleRub" aria-pressed="true">Опт</button><button type="button" data-m="bulk5Rub" aria-pressed="false">От 5 шт.</button></div><label class="lbl">Комиссия площадки, % <input class="in" data-com type="number" min="0" max="60" value="15" style="width:76px;height:34px;margin-left:6px"></label></div><div class="tw"><table><thead><tr><th>Позиция</th><th>Наличие</th><th class="r">Цена</th><th class="r">Продажа на WB/Ozon</th><th class="r">Маржа</th></tr></thead><tbody data-body></tbody></table></div><p class="note">Маржа считается как цена продажи на маркетплейсе минус комиссия и минус ваша закупка. Это калькулятор, который клиент получает в Mini App.</p></div>`;
+  mountProjectStore(box,p);
   const draw=()=>{
     const m=$('[data-seg] [aria-pressed=true]',box).dataset.m,c=(+$('[data-com]',box).value||0)/100;
     $('[data-body]',box).innerHTML=p.products.map(x=>{const buy=x[m],net=x.wbSellRub*(1-c)-buy,pc=net/buy*100;return`<tr><td>${esc(x.name)}<div class="note">${esc(x.spec)}</div></td><td>${esc(x.stock)}</td><td class="r">${rub(buy)}</td><td class="r">${rub(x.wbSellRub)}</td><td class="r ${net>0?'good':'warn'}">${net>0?'+':''}${rub(net)}<div class="note">${pc.toFixed(0)}%</div></td></tr>`}).join('');
@@ -2690,10 +2856,11 @@ function filterCases(){$$('.case').forEach(c=>c.hidden=!(fcat==='all'||c.dataset
 
 /* ---------- process / reviews / faq ---------- */
 $('#tl').innerHTML=D.stages.map((s,i)=>`<div class="st"><div class="st-i">${i+1}</div><div><div class="st-d">${esc(s.days)}</div><h3>${esc(s.title)}</h3><p>${esc(s.description)}</p></div></div>`).join('');
-$('#rv').innerHTML=D.reviews.map(r=>`<article class="rv-c"><div class="m">${esc(r.metric)}</div><q>${esc(r.quote)}</q><div class="who"><b>${esc(r.author)}</b><span>${esc(r.role)}, ${esc(r.company)}</span><span>${esc(r.serviceUsed)}</span><button class="btn btn-sm" style="margin-top:8px;width:fit-content" data-p="${r.projectId}">Открыть кейс</button></div></article>`).join('');
+$('#rv').innerHTML=D.reviews.map((r,i)=>{const initials=r.author.split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase();return `<article class="rv-c"><div class="review-topline"><span class="review-counter">ОТЗЫВ / ${String(i+1).padStart(2,'0')}</span><span class="review-mark">GALK B2B</span></div><div class="review-result"><span>РЕЗУЛЬТАТ ПРОЕКТА</span><b>${esc(r.metric)}</b></div><blockquote>${esc(r.quote)}</blockquote><div class="review-person"><span class="review-avatar">${esc(initials)}</span><div class="review-person-info"><b>${esc(r.author)}</b><small>${esc(r.role)}</small><span>${esc(r.company)} · ${esc(r.serviceUsed)}</span></div><button class="btn btn-sm" data-p="${esc(r.projectId)}">Кейс проекта ↗</button></div></article>`}).join('');
 $('#rv').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){openCase(b.dataset.p,true)}});
 $('#rvN').onclick=()=>$('#rv').scrollBy({left:$('#rv').clientWidth*.8,behavior:'smooth'});
 $('#rvP').onclick=()=>$('#rv').scrollBy({left:-$('#rv').clientWidth*.8,behavior:'smooth'});
+$('#rv').addEventListener('scroll',()=>{const cards=$$('#rv .rv-c'),rv=$('#rv');let best=0,dist=Infinity;cards.forEach((c,i)=>{const d=Math.abs(c.getBoundingClientRect().left-rv.getBoundingClientRect().left);if(d<dist){dist=d;best=i}});$('#rvCurrent').textContent=String(best+1).padStart(2,'0')},{passive:true});
 const FAQ=[
  ['Сколько стоит запуск и что платить потом?','Mini App стоит от 9 900 ₽, сайт под ключ от 35 000 ₽, ИИ-помощник 20 000 ₽. Для любого тарифа Mini App дальше идёт подписка на сервер и обслуживание: 3 500 ₽ в месяц.'],
  ['За какое время запустите?','Витрина Mini App готова за 1–4 рабочих дня, сайт за 4–7. Срок зависит от тарифа и состояния вашего прайса.'],
@@ -2731,8 +2898,7 @@ $('#faqL').innerHTML=FAQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</
     ...[['story','Как это работает'],['features','Функции витрины'],['tariffs','Тарифы и цены'],['cases','Примеры работ'],['about','О компании'],['reviews','Отзывы'],['faq','Частые вопросы'],['contact','Оставить заявку']].map(([id,t])=>({t,s:'Раздел',f:()=>document.getElementById(id).scrollIntoView({behavior:'smooth'})})),
     {t:'Тест витрины',s:'Открыть тест',f:()=>openModal('m-demo')},{t:'Тест ИИ-помощника',s:'Открыть тест',f:()=>openModal('m-ai')},{t:'Расчёт и окупаемость',s:'Открыть расчёт',f:()=>openModal('m-calc')},
     ...D.projects.map(p=>({t:p.title,s:'Пример: '+p.categoryLabel,f:()=>openCase(p.id,true)})),
-    {t:'Написать в Telegram @'+TG,s:'Действие',f:()=>open('https://t.me/'+TG,'_blank')},
-    {t:'Сменить тему',s:'Действие',f:()=>toggleTheme()}
+    {t:'Написать в Telegram @'+TG,s:'Действие',f:()=>open('https://t.me/'+TG,'_blank')}
   ];
   let sel=0,list=acts;const ov=$('#ov'),inp=$('#palI'),ul=$('#palL');
   const draw=()=>{ul.innerHTML=list.map((a,i)=>`<li role="option" data-i="${i}" aria-selected="${i===sel}"><span>${esc(a.t)}</span><small>${esc(a.s)}</small></li>`).join('')||'<li><span class="mu">Ничего не найдено</span></li>'};
@@ -2797,7 +2963,7 @@ $$('h2').forEach(h=>{splitWords(h);h.classList.add('split')});
   $$(RV).filter(e=>!e.closest('.modal')).forEach(e=>{e.classList.add('rv-in');e.style.setProperty('--d',Math.min([...e.parentNode.children].indexOf(e),6)*80+'ms')});
   const io=new IntersectionObserver(es=>es.forEach(e=>{
     if(!e.isIntersecting)return;io.unobserve(e.target);e.target.classList.add('shown');
-    if(e.target.classList.contains('rv-in'))setTimeout(()=>e.target.classList.remove('rv-in','shown'),1400);
+    if(e.target.classList.contains('rv-in'))setTimeout(()=>e.target.classList.remove('rv-in'),1400);
   }),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
   $$('.rv-in,h2.split').forEach(e=>io.observe(e));
 })();
@@ -2937,15 +3103,13 @@ document.addEventListener('keydown',e=>{
   let cur=-1,tok=0,el=0,started=false,vis=true,hov=false,holdUntil=0,last=performance.now(),dragging=false;
   const plain=t=>t.replace(/[\^*]/g,'');
   function build(box,text,hl){
-    box.textContent='';const chars=[];let on=false;
+    box.textContent='';const words=[];let on=false;
     text.split(' ').forEach(w=>{
       let brk=0,en=0;
       if(hl){if(w[0]==='^'){brk=1;w=w.slice(1)}if(w[0]==='*'){on=true;w=w.slice(1)}if(w.endsWith('*')){en=1;w=w.slice(0,-1)}}
-      const s=document.createElement('span');s.className=(hl?'hw':'lw')+(hl&&on?' hl':'')+(brk?' brk':'');
-      for(const ch of w){const i=document.createElement('i');i.textContent=ch;s.append(i);chars.push(i)}
-      box.append(s,' ');if(en)on=false;
+      const s=document.createElement('span');s.className=(hl?'hw':'lw')+(hl&&on?' hl':'')+(brk?' brk':'');s.textContent=w;words.push(s);box.append(s,' ');if(en)on=false;
     });
-    return chars;
+    return words;
   }
   function fit(){
     h1.style.minHeight='';lede.style.minHeight='';let a=0,b=0;
@@ -2962,40 +3126,14 @@ document.addEventListener('keydown',e=>{
     $$('.plp').forEach((e,k)=>{const t=hpPrice(HP.rows[k][1],r);if(e.textContent!==t){e.textContent=t;if(flash){e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash')}}});
     $('#plRate').textContent=r.toFixed(1);$('#fcRate').textContent=r.toFixed(1);$('#plRange').value=r;
   }
-  async function scene(i,my){
-    const w=async ms=>{await sleep(ms);while(my===tok&&(!vis||document.hidden))await sleep(250);return my===tok};
-    const tp=async(el,txt,ms)=>{el.classList.add('t');for(let k=1;k<=txt.length;k++){el.textContent=txt.slice(0,k);if(!await w(ms))return false}el.classList.remove('t');return true};
-    pl.dataset.v=i;pl.classList.remove('sw');void pl.offsetWidth;pl.classList.add('sw');
-    if(i===0){
-      const s=$('#plSearch');s.className='pc-s';s.textContent='Поиск товаров…';$$('.v0 .pc-c').forEach(c=>c.classList.remove('in'));
-      if(!await w(900))return;s.classList.add('typed');if(!await tp(s,'iPhone 16',95))return;
-      for(const c of $$('.v0 .pc-c')){if(!await w(380))return;c.classList.add('in')}
-    }
-    if(i===1){
-      const b=$('#plB1');b.textContent='';setRate(92.5,false);
-      if(!await w(700))return;if(!await tp(b,'Курс обновлён: 92.5 → 96',55))return;
-      if(!await w(500))return;
-      await tween(92.5,96,1200,v=>{if(my===tok&&!dragging)setRate(Math.round(v*10)/10,false)});
-      if(my===tok&&!dragging)setRate(96,true);
-    }
-    if(i===2){
-      const b=$('#plB2');b.textContent='';$$('.pq').forEach(q=>q.classList.remove('on'));$$('.v2 .prw').forEach(r=>r.classList.remove('in'));$('#plCart').classList.remove('on');
-      if(!await w(700))return;if(!await tp(b,'Мне 2 айфона 15, аирподс и вотч',50))return;
-      const qty=[2,1,1];let n=0,t=0;
-      for(let k=0;k<3;k++){
-        if(!await w(550))return;
-        $$('.v2 .prw')[k].classList.add('in');$$('.pq')[k].classList.add('on');n+=qty[k];t+=pn(HP.rows[k][1],95)*qty[k];
-        $('#plCartT').textContent='В корзине '+n+' шт.';$('#plCartS').textContent=rub(t);$('#plCart').classList.add('on');
-      }
-    }
-    if(i===3){
-      const o=$('#plOrd');$('#plOk').classList.remove('on');o.textContent='';
-      const t=pn(HP.rows[0][1],95)*2+pn(HP.rows[1][1],95)+pn(HP.rows[2][1],95);
-      const txt=['Новый заказ из витрины','Режим цены: Опт','','1. '+HP.rows[0][0]+' × 2','2. '+HP.rows[1][0]+' × 1','3. '+HP.rows[2][0]+' × 1','','Итого: '+rub(t)].join('\n');
-      if(!await w(700))return;o.classList.add('t');
-      for(let k=1;k<=txt.length;k++){o.textContent=txt.slice(0,k);if(!await w(22))return}
-      o.classList.remove('t');if(!await w(450))return;$('#plOk').classList.add('on');
-    }
+  function scene(i){
+    pl.dataset.v=i;
+    pl.classList.remove('sw');if(!REDUCE)requestAnimationFrame(()=>pl.classList.add('sw'));
+    const search=$('#plSearch');
+    if(i===0){search.className='pc-s typed';search.textContent='iPhone 16';$$('.v0 .pc-c').forEach(c=>c.classList.add('in'));}
+    if(i===1){setRate(96,false);$('#plB1').textContent='Курс обновлён: 92.5 → 96';}
+    if(i===2){$('#plB2').textContent='Мне 2 айфона 15, аирподс и вотч';$$('.pq').forEach(q=>q.classList.add('on'));$$('.v2 .prw').forEach(r=>r.classList.add('in'));const qty=[2,1,1],sum=qty.reduce((a,q,k)=>a+(HP.rows[k]?pn(HP.rows[k][1],95)*q:0),0);$('#plCartT').textContent='В корзине 4 шт.';$('#plCartS').textContent=rub(sum);$('#plCart').classList.add('on');}
+    if(i===3){const total=pn(HP.rows[0][1],95)*2+pn(HP.rows[1][1],95)+pn(HP.rows[2][1],95);$('#plOrd').textContent=['Новый заказ из витрины','Режим цены: Опт','','1. '+HP.rows[0][0]+' × 2','2. '+HP.rows[1][0]+' × 1','3. '+HP.rows[2][0]+' × 1','','Итого: '+rub(total)].join('\n');$('#plOk').classList.add('on');}
   }
   /* ---- slides ---- */
   const seg=$('#hsSeg');
@@ -3005,18 +3143,17 @@ document.addEventListener('keydown',e=>{
     [...seg.children].forEach((b,k)=>{b.style.setProperty('--p',k<cur?1:0);b.firstChild.style.setProperty('--p',k<cur?1:k===cur?Math.min(1,el/DUR):0);b.toggleAttribute('aria-current',k===cur)});
   }
   async function show(i,instant){
-    const my=++tok,first=cur<0;cur=i;el=0;const s=S[i];ctl();
-    if(!instant&&!first){h1.classList.add('out');lede.classList.add('out');await sleep(330);if(my!==tok)return}
+    const my=++tok;cur=i;el=0;const s=S[i];ctl();
+    h1.classList.add('out');lede.classList.add('out');
+    if(!instant&&!REDUCE)await sleep(120);
+    if(my!==tok)return;
     const hc=build(h1,s.h,1),lc=build(lede,s.l,0);h1.setAttribute('aria-label',plain(s.h));
-    h1.classList.remove('out');lede.classList.remove('out');
-    scene(i,my);
-    if(instant||REDUCE){hc.concat(lc).forEach(c=>c.classList.add('on'));return}
-    for(const c of hc){if(my!==tok)return;c.classList.add('on');c.parentNode.insertBefore(car,c.nextSibling);await sleep(c.textContent===' '?0:19)}
-    await sleep(120);
-    for(let k=0;k<lc.length;k++){if(my!==tok)return;lc[k].classList.add('on');if(k%2)await sleep(9)}
-    if(my===tok)car.remove();
+    h1.classList.remove('out');lede.classList.remove('out');scene(i);
+    if(instant||REDUCE){hc.concat(lc).forEach(x=>x.classList.add('on'));return}
+    hc.forEach((x,k)=>setTimeout(()=>{if(my===tok)x.classList.add('on')},k*28));
+    lc.forEach((x,k)=>setTimeout(()=>{if(my===tok)x.classList.add('on')},180+k*12));
   }
-  function go(n,manual){n=(n+S.length)%S.length;holdUntil=0;show(n,!!manual)}
+  function go(n,manual){n=(n+S.length)%S.length;holdUntil=manual?Date.now()+8500:0;show(n,!!manual)}
   $('#hsPrev').onclick=()=>go(cur-1,true);$('#hsNext').onclick=()=>go(cur+1,true);
   let paused=false;
   const pauseBtn=$('#hsPause');
@@ -3027,12 +3164,14 @@ document.addEventListener('keydown',e=>{
     pauseBtn.classList.toggle('is-paused',paused);
   }
   pauseBtn.addEventListener('click',()=>{paused=!paused;holdUntil=0;syncPause()});
-  function tick(n){
-    const dt=Math.min(100,n-last);last=n;
-    if(started&&!paused&&!REDUCE&&!hov&&vis&&!document.hidden&&n>holdUntil){el+=dt;if(el>=DUR)go(cur+1)}
-    if(started&&cur>=0){const b=seg.children[cur];if(b)b.firstChild.style.setProperty('--p',Math.min(1,el/DUR))}
-    requestAnimationFrame(tick);
+  let clock=null;
+  function tick(){
+    if(!started||paused||REDUCE||hov||!vis||document.hidden)return;
+    if(Date.now()>holdUntil){el+=500;if(el>=DUR){go(cur+1);return}}
+    if(cur>=0){const b=seg.children[cur];if(b)b.firstChild.style.setProperty('--p',Math.min(1,el/DUR))}
   }
+  function startClock(){if(clock)return;clock=setInterval(tick,500)}
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&started)startClock()});
   /* ---- interaction ---- */
   new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(hero);
   [$('#pw'),$('.hs-ctl')].forEach(e=>{e.addEventListener('pointerenter',ev=>{if(ev.pointerType==='mouse')hov=true});e.addEventListener('pointerleave',()=>hov=false)});
@@ -3048,7 +3187,7 @@ document.addEventListener('keydown',e=>{
   });
   let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!started)return;fit();const my=++tok;const hc=build(h1,S[cur].h,1),lc=build(lede,S[cur].l,0);hc.concat(lc).forEach(c=>c.classList.add('on'))},250)});
   hpLoop=function(){
-    if(started)return;started=true;hpRun++;mkRows();fit();show(0,false);last=performance.now();requestAnimationFrame(tick);
+    if(started)return;started=true;hpRun++;mkRows();fit();show(0,false);last=performance.now();startClock();
   };
 })();
 
@@ -3065,5 +3204,53 @@ document.addEventListener('keydown',e=>{
 
 (function(){const a=document.querySelector('.ph-cat img'),b=document.querySelector('.brand img');if(a&&b)a.src=b.src})();
 </script>
+
+<script id="galk-interaction-finish">
+(function(){
+  // Keep the theme fixed to the purple dark palette, including for older saved browser settings.
+  document.documentElement.dataset.theme='dark';
+  try{localStorage.removeItem('galk-theme')}catch{}
+  // Price demo controls: restore the sample with one tap, clear old output, announce parsed rows.
+  const post=document.getElementById('post');
+  if(post){
+    const tools=document.createElement('div');tools.className='demo-tools';tools.innerHTML='<span class="demo-status" id="demoStatus">Демо-прайс готов к редактированию</span><button type="button" class="btn btn-sm" id="demoRestore">Вернуть пример</button><button type="button" class="btn btn-sm" id="demoClearCart">Очистить корзину</button>';
+    post.insertAdjacentElement('afterend',tools);
+    const status=document.getElementById('demoStatus');
+    const update=()=>{const count=document.querySelectorAll('#items .item').length;status.textContent=count?`Распознано позиций: ${count}`:'Добавьте строки с ценами в прайс';status.classList.toggle('ready',count>0)};
+    post.addEventListener('input',()=>setTimeout(update,250));
+    document.getElementById('demoRestore').addEventListener('click',()=>{post.value=DEMO_POST;post.dispatchEvent(new Event('input',{bubbles:true}));setTimeout(update,260)});
+    document.getElementById('demoClearCart').addEventListener('click',()=>{S.cart.clear();renderItems();renderCart();toast('Корзина очищена')});
+    setTimeout(update,350);
+  }
+  // Calculator's reset stays available on every screen size.
+  const roiReset=document.getElementById('roiReset');
+  if(roiReset)roiReset.setAttribute('aria-label','Вернуть стандартные параметры расчёта');
+  // Review controls: make arrows cycle and keep current indicator accurate after manual swipes.
+  const rv=document.getElementById('rv');
+  if(rv){
+    const cards=[...rv.querySelectorAll('.rv-c')];
+    const scrollToIndex=i=>cards[(i+cards.length)%cards.length]?.scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'});
+    const next=document.getElementById('rvN'),prev=document.getElementById('rvP');
+    if(next)next.onclick=()=>{const current=Number(document.getElementById('rvCurrent')?.textContent||1)-1;scrollToIndex(current+1)};
+    if(prev)prev.onclick=()=>{const current=Number(document.getElementById('rvCurrent')?.textContent||1)-1;scrollToIndex(current-1)};
+  }
+  // Make the scroll-following story phone feel intentional: keep the current chapter visible while it is active.
+  const phone=document.getElementById('sp');
+  if(phone){phone.setAttribute('aria-label','Пример витрины в Telegram, меняется по мере прокрутки этапов');}
+  // Avoid animation residue when a tab is restored from background.
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){document.querySelectorAll('.ph-cat.sw').forEach(x=>x.classList.remove('sw'))}});
+})();
+</script>
+
+
+<style id="galk-final-touches">
+.demo-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.demo-status{margin-right:auto;color:#9487AA;font-size:10px}.demo-status.ready{color:#75DAB0}.demo-tools .btn{font-size:10px;min-height:32px;padding-inline:10px}
+#contact .ct-l h2{opacity:1!important;transform:none!important;visibility:visible!important}
+#contact .ct-l h2 .w{overflow:visible!important;padding:0!important;margin:0!important}
+#contact .ct-l h2 .w>span,#contact .ct-l h2 .hw,#contact .ct-l h2 .lw{transform:none!important;visibility:visible!important;opacity:1!important}
+#contact .ct-l h2 .w>span{display:inline!important}
+@media(max-width:700px){.demo-tools .btn{flex:1}.demo-status{width:100%;margin:0 0 3px}.store-product-foot strong{font-size:11px}.case-store-head p{font-size:11px}}
+</style>
+
 </body>
 </html>
