@@ -2075,6 +2075,52 @@ table.mx{min-width:680px} .mx thead th{background:#211536;color:#F2EAFF}.mx .pic
 .store-art{min-height:116px;background-size:cover}
 @media(max-width:700px){.store-art{min-height:108px}.item-art{min-height:82px}}
 </style>
+
+
+<style id="galk-static-mobile-bottom-nav">
+/* Persistent four-action mobile navigation: fixed to the viewport, never follows page scroll. */
+@media (max-width:700px){
+  body{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}
+  .mobile-dock{
+    position:fixed!important;
+    left:50%!important;right:auto!important;top:auto!important;
+    bottom:calc(8px + env(safe-area-inset-bottom))!important;
+    transform:translateX(-50%)!important;
+    display:grid!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    width:min(520px,calc(100% - 18px))!important;
+    min-height:64px!important;
+    z-index:92!important;
+    opacity:1!important;visibility:visible!important;
+    pointer-events:auto!important;
+    transition:none!important;
+    will-change:auto!important;
+  }
+  /* Do not hide or slide the navigation when the help chat is open. */
+  body.chat-active .mobile-dock{
+    position:fixed!important;left:50%!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;
+    transform:translateX(-50%)!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;
+  }
+  .mobile-dock button,.mobile-dock a{
+    min-height:52px!important;height:52px!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    flex-direction:column!important;gap:4px!important;
+    touch-action:manipulation!important;
+  }
+  .mobile-dock svg{width:19px!important;height:19px!important}
+  /* Keep the chat composer above the fixed four-button bar. */
+  body.chat-active .chat{
+    bottom:calc(82px + env(safe-area-inset-bottom))!important;
+    height:min(560px,calc(100dvh - 96px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))!important;
+    max-height:calc(100dvh - 96px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;
+  }
+}
+@media(max-width:390px){
+  .mobile-dock{width:calc(100% - 14px)!important;padding:5px!important;gap:3px!important}
+  .mobile-dock button,.mobile-dock a{min-height:50px!important;height:50px!important;font-size:9px!important}
+}
+</style>
+
 </head>
 <body>
 
