@@ -1291,6 +1291,36 @@ footer{margin-top:10px;padding:42px 0 52px;background:color-mix(in srgb,var(--s1
 }
 
 
+
+/* Live project modal: scoped styles only */
+#m-app .modal-p{width:min(1320px,100%);height:min(92dvh,920px);max-height:92dvh;display:flex;flex-direction:column;overflow:hidden}
+#m-app [hidden]{display:none!important}
+#m-app #appFrame[hidden],#m-app #appExternal[hidden]{display:none!important}
+#m-app .modal-h{flex:0 0 auto}
+#m-app .modal-b{flex:1 1 auto;min-height:0;display:block;overflow:hidden;padding:0}
+#m-app .app-viewer{position:relative;width:100%;height:100%;min-height:360px;overflow:hidden;background:#0b0718}
+#m-app #appFrame{display:block;width:100%;height:100%;min-height:360px;border:0;background:#fff}
+#m-app .app-loading{position:absolute;inset:0;z-index:3;display:grid;align-content:center;justify-items:center;gap:12px;background:radial-gradient(ellipse at 50% 35%,rgba(124,58,237,.2),transparent 56%),#0b0718;color:#f5efff;text-align:center}
+#m-app .app-loading[hidden],#m-app .app-empty[hidden]{display:none!important}
+#m-app .app-loading small{color:#b8a8d5;font-size:12px}
+#m-app .app-spinner{width:38px;height:38px;border:3px solid rgba(183,156,255,.2);border-top-color:#b79cff;border-right-color:#8b5cf6;border-radius:50%;animation:appSpin .8s linear infinite}
+@keyframes appSpin{to{transform:rotate(360deg)}}
+#m-app .app-empty{position:absolute;inset:0;display:grid;place-items:center;padding:clamp(20px,5vw,56px);background:radial-gradient(ellipse at 50% 40%,rgba(124,58,237,.2),transparent 62%),#0b0718;color:#f5efff;text-align:center}
+#m-app .app-empty-inner{width:min(560px,100%);display:grid;justify-items:center;gap:14px;padding:clamp(22px,4vw,38px);border:1px solid rgba(183,156,255,.24);border-radius:22px;background:rgba(20,13,38,.82);box-shadow:0 24px 80px rgba(0,0,0,.28)}
+#m-app .app-empty-mark{width:58px;height:58px;display:grid;place-items:center;border-radius:18px;background:rgba(139,92,246,.18);color:#c8b3ff;font-size:27px}
+#m-app .app-empty p{max-width:46ch;color:#c4b7de;line-height:1.65}
+#m-app .app-empty .btn{margin-top:4px}
+@media(max-width:700px){
+  #m-app{align-items:flex-end;padding:0}
+  #m-app .modal-p{width:100%;height:calc(96dvh - env(safe-area-inset-top));max-height:calc(96dvh - env(safe-area-inset-top));border-radius:20px 20px 0 0}
+  #m-app .modal-h{padding:12px 13px;gap:8px}
+  #m-app .modal-h h3{font-size:16px}
+  #m-app .modal-h p{font-size:11px;line-height:1.35}
+  #m-app .modal-h #appExternal{font-size:10px;min-height:38px;padding:0 8px;white-space:nowrap}
+  #m-app .app-viewer,#m-app #appFrame{min-height:0;height:100%}
+  #m-app .app-empty-inner{padding:22px 18px;border-radius:18px}
+}
+
 </style>
 <noscript><style>.hi,.rv-in{opacity:1!important;transform:none!important}.w>span{transform:none!important}.curtain{display:none}</style></noscript>
 <style>
@@ -2121,6 +2151,206 @@ table.mx{min-width:680px} .mx thead th{background:#211536;color:#F2EAFF}.mx .pic
 }
 </style>
 
+
+<style id="galk-phone-showcase-refined">
+/* Refined device mockups only: clearer product UI, fuller screens, and no cramped labels. */
+@media (min-width:701px){
+  .hero-r{min-height:640px!important}
+  .hero .phone-wrap{padding:34px 8px 26px!important}
+  .hero .phone{width:min(276px,82%)!important}
+  .hero .fchip{display:none!important}
+  .hero .ph-cat{font-size:clamp(10px,4.25cqw,12px)!important}
+  .hero .pl .pc-h{top:3.25em!important}
+  .hero .pl .pvw{top:7.25em!important;left:.82em!important;right:.82em!important}
+  .hero .pl .pc-s{padding:.9em 1em!important;font-size:1em!important}
+  .hero .pl .pc-t{gap:.45em!important}
+  .hero .pl .pc-t span{padding:.58em .82em!important}
+  .hero .pl .pc-c{
+    grid-template-columns:4.3em minmax(0,1fr) 2.35em!important;
+    gap:.75em!important;padding:.72em!important;margin-bottom:.62em!important;
+    min-height:6.5em!important;
+  }
+  .hero .pl .pcd{width:4.3em!important;height:5.2em!important;border-radius:.8em!important}
+  .hero .pl .pc-c b{font-size:1.18em!important;line-height:1.25!important}
+  .hero .pl .pc-c small{font-size:1.02em!important;line-height:1.3!important}
+  .hero .pl .pc-c u{width:2.2em!important;height:2.2em!important}
+  .hero .pl .prw{font-size:1.05em!important;padding:.85em .9em!important}
+  .hero .pl .prw em{font-size:.96em!important}
+  .hero .pl .pord{font-size:1.05em!important;line-height:1.55!important}
+  .story-ph{min-height:600px!important}
+  .story-ph .phone{width:min(276px,84%)!important;max-height:calc(100svh - 132px)!important}
+}
+@media (max-width:980px) and (min-width:701px){
+  .hero-r{min-height:590px!important}
+  .hero .phone{width:min(258px,80%)!important}
+  .hero .fchip{display:none!important}
+  .story-ph{min-height:540px!important}
+  .story-ph .phone{width:min(258px,82%)!important}
+}
+@media (max-width:700px){
+  /* Hero device */
+  .hero-r{min-height:0!important}
+  .hero .phone-wrap{padding:18px 6px 16px!important}
+  .hero .phone{
+    width:min(226px,62vw)!important;height:auto!important;max-width:100%!important;
+    aspect-ratio:9/18.4!important;border-radius:34px!important;padding:7px!important;
+    transform:none!important;filter:none!important;
+  }
+  .hero .ph-screen{border-radius:27px!important}
+  .hero .ph-notch{width:62px!important;height:16px!important;top:7px!important}
+  .hero .ph-cat{font-size:clamp(10px,4.6cqw,11.5px)!important}
+  .hero .pl .pc-h{top:3.05em!important;left:.8em!important;right:.8em!important;gap:.55em!important}
+  .hero .pl .pc-h b{font-size:1.12em!important}
+  .hero .pl .pc-live{font-size:.82em!important}
+  .hero .pl .pvw{top:6.95em!important;left:.72em!important;right:.72em!important;bottom:.7em!important}
+  .hero .pl .pc-s{padding:.72em .85em!important;margin-bottom:.58em!important;font-size:.98em!important;line-height:1.35!important}
+  .hero .pl .pc-t{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:.38em!important;margin-bottom:.58em!important}
+  .hero .pl .pc-t span{min-width:0!important;padding:.55em .25em!important;text-align:center!important;font-size:.82em!important;overflow:hidden!important;text-overflow:ellipsis!important}
+  .hero .pl .pc-c{
+    display:grid!important;grid-template-columns:3.55em minmax(0,1fr) 2em!important;
+    gap:.55em!important;align-items:center!important;padding:.62em!important;
+    min-height:5.75em!important;height:auto!important;margin-bottom:.48em!important;
+    border-radius:.95em!important;
+  }
+  .hero .pl .pcd{width:3.55em!important;height:4.65em!important;border-radius:.72em!important}
+  .hero .pl .pc-c>div{min-width:0!important}
+  .hero .pl .pc-c b{font-size:1.02em!important;line-height:1.25!important;white-space:normal!important;overflow-wrap:anywhere!important}
+  .hero .pl .pc-c small{font-size:.9em!important;line-height:1.25!important;white-space:normal!important}
+  .hero .pl .pc-c u{display:grid!important;width:1.9em!important;height:1.9em!important;border-radius:.6em!important;font-size:.95em!important}
+  .hero .pl .rcard{padding:.8em .9em!important;margin-bottom:.52em!important}
+  .hero .pl .rcard b{font-size:3em!important}
+  .hero .pl .prange{height:1.65em!important;margin-bottom:.45em!important}
+  .hero .pl .prw{
+    position:relative!important;grid-template-columns:minmax(0,1fr) auto!important;
+    gap:.4em!important;padding:.62em .68em!important;margin-bottom:.48em!important;
+    font-size:.9em!important;line-height:1.25!important;min-height:3.4em!important;
+  }
+  .hero .pl .prw>span{min-width:0!important;overflow-wrap:anywhere!important}
+  .hero .pl .prw em{font-size:.82em!important;padding:.28em .42em!important;white-space:nowrap!important}
+  .hero .pl .prw .pq{display:none!important}
+  .hero .pl .pmodes{gap:.35em!important;margin-bottom:.58em!important}
+  .hero .pl .pmodes span{padding:.6em .18em!important;font-size:.84em!important}
+  .hero .pl .pcart{font-size:.84em!important;padding:.78em .86em!important;gap:.45em!important}
+  .hero .pl .pord{font-size:.88em!important;line-height:1.45!important;overflow-wrap:anywhere!important;padding:.9em!important}
+  .hero .pl .pok{font-size:.88em!important;padding:.75em!important}
+  .hero .pl .pok i{flex:none!important}
+
+  /* Story device: a complete messenger/shop UI instead of a small handset with a blank lower half. */
+  .story-ph{
+    position:sticky!important;top:66px!important;order:-1!important;
+    height:clamp(380px,48svh,430px)!important;min-height:clamp(380px,48svh,430px)!important;
+    max-height:calc(100svh - 120px)!important;
+    margin:0 -12px!important;padding:8px 0!important;
+    display:grid!important;place-items:center!important;z-index:28!important;overflow:visible!important;
+    background:linear-gradient(180deg,rgba(9,6,17,.98),rgba(9,6,17,.9) 78%,rgba(9,6,17,0))!important;
+    backdrop-filter:blur(12px)!important;
+  }
+  .story-ph .phone{
+    width:min(184px,51vw)!important;max-width:100%!important;height:auto!important;
+    max-height:calc(100svh - 205px)!important;aspect-ratio:9/18.4!important;
+    border-radius:31px!important;padding:6px!important;transform:none!important;margin:0!important;
+  }
+  .story-ph .ph-screen{border-radius:25px!important}
+  .story-ph .ph-notch{width:58px!important;height:15px!important;top:7px!important}
+  .story-ph .ph-bar{
+    gap:6px!important;padding:31px 10px 8px!important;
+    font-size:10.5px!important;line-height:1.2!important;
+  }
+  .story-ph .ph-bar small{font-size:8px!important}
+  .story-ph .scene{inset:59px 0 0!important;padding:9px!important;gap:7px!important}
+  .story-ph .scene.sc1{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:7px!important}
+  .story-ph .chat-date{font-size:7px!important;letter-spacing:.12em!important}
+  .story-ph .pm{
+    min-height:0!important;padding:8px 9px!important;font-size:9.5px!important;line-height:1.4!important;
+    white-space:normal!important;overflow-wrap:anywhere!important;border-radius:11px!important;
+  }
+  .story-ph .pm .ln{white-space:normal!important;overflow-wrap:anywhere!important}
+  .story-ph .q{
+    max-width:94%!important;width:fit-content!important;align-self:flex-start!important;
+    padding:7px 9px!important;font-size:9.5px!important;line-height:1.28!important;
+    white-space:normal!important;overflow-wrap:anywhere!important;border-radius:11px!important;
+  }
+  .story-ph .q.me{align-self:flex-end!important;margin-left:0!important}
+  .story-ph .chat-compose{
+    flex:none!important;margin-top:auto!important;min-height:31px!important;
+    display:flex!important;align-items:center!important;justify-content:space-between!important;
+    gap:8px!important;padding:5px 7px 5px 10px!important;border-radius:999px!important;
+    background:#171034!important;border:1px solid rgba(183,156,255,.18)!important;
+    color:#8F83A8!important;font-size:9px!important;
+  }
+  .story-ph .chat-compose b{width:21px!important;height:21px!important;display:grid!important;place-items:center!important;border-radius:50%!important;background:#8D5CF6!important;color:#fff!important}
+  .story-ph .badge-n{top:39px!important;right:9px!important;font-size:8px!important}
+  .story-ph .big-rate{padding:9px!important;border-radius:12px!important}
+  .story-ph .big-rate b{font-size:29px!important}
+  .story-ph .big-rate small{font-size:9px!important}
+  .story-ph .prow{grid-template-columns:minmax(0,1fr) auto auto!important;gap:4px!important;padding:7px!important;font-size:8.5px!important;line-height:1.2!important;min-width:0!important}
+  .story-ph .prow>span:first-child{min-width:0!important;overflow-wrap:anywhere!important}
+  .story-ph .prow .tag{font-size:7.8px!important;padding:3px 4px!important;white-space:nowrap!important}
+  .story-ph .pills{gap:4px!important}
+  .story-ph .pills span{font-size:8.5px!important;padding:6px 3px!important}
+  .story-ph .sync-note{
+    display:flex!important;align-items:center!important;gap:7px!important;
+    padding:7px 8px!important;border:1px solid rgba(87,220,169,.22)!important;
+    border-radius:10px!important;background:rgba(87,220,169,.08)!important;
+  }
+  .story-ph .sync-note>i{width:20px!important;height:20px!important;flex:none!important;display:grid!important;place-items:center!important;border-radius:50%!important;background:rgba(87,220,169,.18)!important;color:#7DE2B8!important;font-style:normal!important;font-size:11px!important}
+  .story-ph .sync-note span{display:grid!important;gap:1px!important;min-width:0!important}
+  .story-ph .sync-note b{font-size:8.5px!important;color:#DDF9EE!important}
+  .story-ph .sync-note small{font-size:7px!important;color:#92B9A9!important}
+  .story-ph .sync-note em{margin-left:auto!important;font-size:7px!important;color:#92B9A9!important;font-style:normal!important;white-space:nowrap!important}
+  .story-ph .pv{height:70px!important;padding:7px!important;border-radius:11px!important}
+  .story-ph .pv small{font-size:8px!important}
+  .story-ph .pv b{top:26px!important;font-size:20px!important}
+  .story-ph .deal-hint{
+    display:flex!important;align-items:center!important;gap:5px!important;padding:6px 7px!important;
+    border-radius:9px!important;background:rgba(87,220,169,.08)!important;
+    color:#9BE7C8!important;font-size:7.5px!important;line-height:1.3!important;
+  }
+  .story-ph .deal-hint i{font-style:normal!important;flex:none!important}
+  .story-ph .cartb{left:9px!important;right:9px!important;bottom:10px!important;padding:9px!important;font-size:9px!important}
+  .story-ph .ordb{min-height:0!important;padding:9px!important;font-size:8.6px!important;line-height:1.42!important;overflow-wrap:anywhere!important}
+  .story-ph .okc{font-size:8.5px!important;gap:6px!important;padding:7px!important}
+  .story-ph .okc i{width:19px!important;height:19px!important;flex:none!important}
+  .story-ph .sc4 .pm{font-size:9px!important}
+  .chap{min-height:0!important;padding:15px!important;gap:9px!important}
+  .chap h3{font-size:17px!important;line-height:1.25!important}
+  .chap p{font-size:12px!important;line-height:1.55!important}
+}
+@media(max-width:390px){
+  .hero .phone{width:min(216px,61vw)!important}
+  .story-ph{height:clamp(370px,47svh,410px)!important;min-height:clamp(370px,47svh,410px)!important}
+  .story-ph .phone{width:min(174px,50vw)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero .phone,.story-ph .phone,.story-ph .scene,.story-ph .q{transition:none!important;animation:none!important}
+}
+</style>
+
+
+<style id="galk-phone-fit-final">
+@media (max-width:700px){
+  /* Keep the price-update status inside the story phone instead of clipping it at the bottom. */
+  .story-ph .sync-note{
+    min-height:27px!important;height:27px!important;padding:4px 7px!important;gap:6px!important;
+    flex-wrap:nowrap!important;overflow:hidden!important;
+  }
+  .story-ph .sync-note>i{width:18px!important;height:18px!important}
+  .story-ph .sync-note span{display:block!important;white-space:nowrap!important}
+  .story-ph .sync-note b{font-size:7.8px!important;white-space:nowrap!important}
+  .story-ph .sync-note small,.story-ph .sync-note em{display:none!important}
+  /* The order/cart confirmation is already shown by the fixed cart bar; remove the extra line on tiny screens. */
+  .story-ph .deal-hint{display:none!important}
+  .story-ph .sc3 .prow{grid-template-columns:minmax(0,1fr) auto!important;min-height:36px!important}
+  .story-ph .sc3 .prow .qb{display:none!important}
+  /* Compact the order + assistant preview so the entire voice note remains visible. */
+  .story-ph .sc4 .ordb{padding:8px!important;font-size:8.1px!important;line-height:1.34!important}
+  .story-ph .sc4 .okc{padding:6px!important;font-size:8px!important}
+  .story-ph .sc4 .pm{padding:7px!important;font-size:8.1px!important;line-height:1.3!important}
+  .story-ph .sc4 .wave.sm{height:25px!important}
+  .story-ph .sc4 .pm>span:last-child{font-size:8px!important;white-space:nowrap!important}
+}
+</style>
+
 </head>
 <body>
 
@@ -2149,10 +2379,10 @@ table.mx{min-width:680px} .mx thead th{background:#211536;color:#F2EAFF}.mx .pic
       <h1 id="h1">Прайс из канала становится витриной с корзиной</h1>
       <p class="lede hi" style="--d:750ms">Меняете курс доллара один раз — цены пересчитываются во всех позициях. Клиент собирает заказ сам, менеджер получает готовый список.</p>
       <div class="cta-row hi" style="--d:900ms">
-        <button class="btn btn-main btn-lg" data-open="m-demo" data-mag><svg class="icon" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>Протестировать витрину</button>
+        <button class="btn btn-main btn-lg" data-app-open="electro" data-mag><svg class="icon" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>Открыть флагманскую витрину</button>
         <a class="btn btn-lg" href="#contact">Получить расчёт</a>
       </div>
-      <ul class="trust hi" style="--d:1050ms"><li><i class="ti"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></i><span><b data-count="9">9</b><small>действующих витрин</small></span></li><li><i class="ti">₽</i><span><b>от 9 900 ₽</b><small>1–4 дня на запуск</small></span></li></ul>
+      <ul class="trust hi" style="--d:1050ms"><li><i class="ti"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></i><span><b data-count="11">11</b><small>проектов в портфолио</small></span></li><li><i class="ti">₽</i><span><b>от 9 900 ₽</b><small>1–4 дня на запуск</small></span></li></ul>
       <div class="hs-ctl hi" style="--d:1200ms">
         <div class="hs-caption"><span class="live-dot"></span><span>Живая демонстрация</span><small>Переключайте сценарии</small></div>
         <div class="hs-nav-row">
@@ -2237,25 +2467,29 @@ table.mx{min-width:680px} .mx thead th{background:#211536;color:#F2EAFF}.mx .pic
             <div class="ph-bar"><i class="dot" style="margin:0"></i>Электроника оптом<small>Telegram</small></div>
             <span class="badge-n">4</span>
             <div class="scene sc1">
+              <div class="chat-date">СЕГОДНЯ · ПРАЙС ОБНОВЛЁН</div>
               <div class="pm" style="min-height:0;font-size:11.5px"><span class="ln">iPhone 15 128GB — 640$</span><span class="ln">AirPods Pro 2 — 195$</span><span class="ln">Apple Watch SE — 245$</span><span class="ln mu">…ещё 40 позиций</span></div>
-              <div class="q" style="--i:0">Сколько стоит 15 про?</div>
-              <div class="q" style="--i:1">Есть чёрный?</div>
-              <div class="q" style="--i:2">Прайс актуален?</div>
-              <div class="q me" style="--i:3">Сейчас отвечу…</div>
-              <div class="q" style="--i:4">А оптом сколько?</div>
+              <div class="q" style="--i:0">Здравствуйте! Есть iPhone 15?</div>
+              <div class="q" style="--i:1">Сколько будет оптом?</div>
+              <div class="q" style="--i:2">Прайс актуален на сегодня?</div>
+              <div class="q me" style="--i:3">Да, всё в наличии. Отправляю цены.</div>
+              <div class="q" style="--i:4">Отлично, соберу заказ</div>
+              <div class="chat-compose"><span>Сообщение…</span><b>➤</b></div>
             </div>
             <div class="scene sc2">
               <div class="big-rate"><small>Курс доллара</small><b id="spRate">92.5</b></div>
               <div class="prow" style="--i:0;opacity:1;transform:none"><span>iPhone 15 128GB</span><span class="tag" id="spT0"></span><span></span></div>
               <div class="prow" style="--i:1;opacity:1;transform:none"><span>AirPods Pro 2</span><span class="tag" id="spT1"></span><span></span></div>
               <div class="prow" style="--i:2;opacity:1;transform:none"><span>Apple Watch SE 2</span><span class="tag" id="spT2"></span><span></span></div>
-              <div class="pills"><span>₽</span><span>$</span><span>сум</span></div>
+              <div class="pills"><span>₽ Рубли</span><span>$ USD</span><span>сум</span></div>
+              <div class="sync-note"><i>✓</i><span><b>Цены обновлены</b><small>Все 43 позиции пересчитаны</small></span><em>сейчас</em></div>
             </div>
             <div class="scene sc3">
               <div class="pills"><span style="--i:0">Розница</span><span style="--i:1">Опт</span><span style="--i:2">От 5 шт.</span></div>
               <div class="pv"><small>iPhone 15 128GB</small><b style="--i:0">61 800 ₽</b><b style="--i:1;color:var(--amber)">59 200 ₽</b><b style="--i:2;color:var(--ok)">58 000 ₽</b></div>
               <div class="prow" style="opacity:1;transform:none"><span>AirPods Pro 2</span><span class="tag" style="--hole:#171034">18 040 ₽</span><span class="qb" style="transform:scale(1)">2</span></div>
               <div class="prow" style="opacity:1;transform:none"><span>Apple Watch SE 2</span><span class="tag" style="--hole:#171034">22 650 ₽</span><span class="qb" style="transform:scale(1)">1</span></div>
+              <div class="deal-hint"><i>✓</i>Оптовая цена применена · экономия 2 600 ₽</div>
               <div class="cartb on"><span>В корзине 3 шт.</span><span>58 730 ₽</span></div>
             </div>
             <div class="scene sc4">
@@ -2331,7 +2565,7 @@ table.mx{min-width:680px} .mx thead th{background:#211536;color:#F2EAFF}.mx .pic
     </div>
     <div style="display:grid;gap:14px">
       <div class="cnt" id="cnt2">
-        <div class="cn"><b data-count="9">9</b><span>действующих витрин в портфолио</span></div>
+        <div class="cn"><b data-count="11">11</b><span>проектов в портфолио</span></div>
         <div class="cn"><b>1–4</b><span>рабочих дня на запуск Mini App</span></div>
         <div class="cn"><b data-count="3500" data-sep="1">3 500</b><span>₽ в месяц за сервер и обслуживание</span></div>
         <div class="cn"><b data-count="100" data-suf="%">100%</b><span>расчётов в рублях, по договору или с чеком</span></div>
@@ -2377,7 +2611,7 @@ table.mx{min-width:680px} .mx thead th{background:#211536;color:#F2EAFF}.mx .pic
       <div class="steps"><span><b>1</b>Присылаете прайс</span><span><b>2</b>Согласуем тариф</span><span><b>3</b>Витрина в Telegram</span></div>
       <div class="cta-row">
         <a class="btn btn-main btn-lg shine" href="#contact">Получить расчёт</a>
-        <button class="btn btn-lg" data-open="m-demo">Сначала протестировать</button>
+        <button class="btn btn-lg" data-app-open="electro">Открыть флагманскую витрину</button>
         <button class="btn btn-lg" data-open="m-calc">Посчитать окупаемость</button>
       </div>
     </div>
@@ -2438,6 +2672,15 @@ table.mx{min-width:680px} .mx thead th{background:#211536;color:#F2EAFF}.mx .pic
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18.5v-13Z"/><path d="m7 8 5 4 5-4M7 16h10"/></svg><span>Заявка</span>
   </a>
 </nav>
+
+<div class="modal" id="m-app" role="dialog" aria-modal="true" aria-labelledby="app-title"><div class="modal-p">
+  <div class="modal-h"><div><span class="price-kicker">LIVE PROJECT</span><h3 id="app-title">ELECTRO</h3><p id="app-subtitle">Флагманская витрина GALK B2B</p></div><div style="display:flex;align-items:center;gap:8px;flex:none"><a class="btn btn-sm" id="appExternal" href="#" target="_blank" rel="noopener" hidden>Открыть отдельно ↗</a><button class="ib" type="button" data-close aria-label="Закрыть витрину"><svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>
+  <div class="modal-b"><div class="app-viewer" id="appViewer">
+    <div class="app-loading" id="appLoading" aria-live="polite"><span class="app-spinner" aria-hidden="true"></span><b>Загружаем живую витрину…</b><small>Первое открытие может занять несколько секунд</small></div>
+    <iframe id="appFrame" title="Живая витрина проекта" src="about:blank" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-read; clipboard-write"></iframe>
+    <div class="app-empty" id="appFallback" hidden></div>
+  </div></div>
+</div></div>
 
 <div class="modal" id="m-demo" role="dialog" aria-modal="true" aria-labelledby="t-demo"><div class="modal-p">
   <div class="modal-h"><div><h3 id="t-demo">Тест витрины</h3><p>Так видит ваш прайс клиент. Правьте текст слева, меняйте курс и режимы.</p></div><div style="display:flex;gap:8px"><button class="btn btn-sm" id="sweep">Показать пересчёт курса</button><button class="ib" data-close aria-label="Закрыть"><svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>
@@ -2528,8 +2771,7 @@ table.mx{min-width:680px} .mx thead th{background:#211536;color:#F2EAFF}.mx .pic
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-const D={"hero": [{"value": "от 9 900 ₽", "label": "Telegram Mini App витрина"}, {"value": "3 500 ₽/мес", "label": "Сервер и техподдержка"}, {"value": "Только в ₽", "label": "Официальные расчёты в рублях"}, {"value": "9 Mini App", "label": "Действующих витрин в портфолио"}], "stages": [{"days": "День 1", "title": "Аудит прайс-листа и согласование формата", "description": "Определяем оптимальный тариф (Mini App, B2B-сайт или ИИ-модуль), структуру каталога и логику оптовых цен в рублях. Фиксируем сроки и условия оплаты (возможна схема 50/50)."}, {"days": "Дни 1–2", "title": "Разработка витрины и импорт каталога", "description": "Загружаем прайс-лист в рублях, настраиваем категории, фильтры, переключение «Опт / Розница / От 5 шт.», калькулятор маржи WB/Ozon и корзину."}, {"days": "Дни 2–4", "title": "Интеграции, панель управления и тестирование", "description": "Подключаем мгновенную отправку заказов менеджеру в Telegram, автопарсинг канала, CRM или ИИ-разбор голосовых и текстовых заявок, проверяем каждый сценарий."}, {"days": "По готовности", "title": "Передача проекта и техническое сопровождение", "description": "Передаём готовый продукт, обучаем команду работе с каталогом, проводим финальный расчёт и обеспечиваем бесперебойную работу сервера (3 500 ₽/мес для Mini App)."}], "mini": [{"id": "miniapp-basic", "name": "Базовый", "description": "Готовая витрина в Telegram, загрузка прайс-листа в рублях, категории, корзина и мгновенная отправка заказов менеджеру в Telegram.", "note": null, "price": "9 900 ₽", "tariffOptionValue": "Telegram Mini App — Базовый (9 900 ₽)"}, {"id": "miniapp-opt-retail", "name": "Опт & Ритейл", "description": "Всё из тарифа «Базовый» + переключение режимов (Опт / Розница / От 5 шт.), мгновенный пересчёт цен в рублях и калькулятор маржи для WB/Ozon.", "note": null, "price": "19 900 ₽", "tariffOptionValue": "Telegram Mini App — Опт & Ритейл (19 900 ₽)"}, {"id": "miniapp-b2b-combine", "name": "B2B Комбайн", "description": "Всё из тарифа «Опт & Ритейл» + облачная панель управления с автопарсингом постов из канала, рассылка новых поступлений, клиентская база и индивидуальный дизайн.", "note": "Доступна поэтапная оплата 50/50", "price": "35 000 ₽", "tariffOptionValue": "Telegram Mini App — B2B Комбайн (35 000 ₽)"}], "sites": [{"id": "site-landing", "name": "Лендинг / Витрина", "description": "Адаптивный сайт под мобильные и ПК, структурированный каталог в рублях и приём заявок напрямую в Telegram.", "note": "Доступна поэтапная оплата 50/50", "price": "35 000 ₽", "tariffOptionValue": "Сайт под ключ — Лендинг / Витрина (35 000 ₽)"}, {"id": "site-b2b", "name": "Полноценный B2B-сайт", "description": "Личный кабинет партнёра, оптовые прайс-листы, расширенная фильтрация, интеграция с Telegram и CRM-системой.", "note": "Доступна поэтапная оплата 50/50", "price": "50 000 ₽", "tariffOptionValue": "Сайт под ключ — Полноценный B2B-сайт (50 000 ₽)"}], "addons": [{"id": "addon-ai-helper", "name": "ИИ-помощник менеджера", "description": "Автоматически разбирает текстовые и голосовые заказы клиентов, рассчитывает итоговые суммы в рублях и формирует готовую накладную.", "note": null, "price": "20 000 ₽", "tariffOptionValue": "Дополнительно — ИИ-помощник менеджера (20 000 ₽)"}], "projects": [{"id": "gstore", "title": "GStore", "url": "https://t.me/GStore_new_bot/Catalog", "handle": "t.me/GStore_new_bot/Catalog", "category": "smartphones", "categoryLabel": "Смартфоны и Apple", "tariff": "B2B Комбайн · 35 000 ₽", "launchTime": "4 рабочих дня", "summary": "Индивидуальная Telegram Mini App витрина электроники с категориями, корзиной и рассылкой привозов.", "challenge": "Крупный ассортимент техники терялся в ленте канала, клиенты не видели наличие и актуальные цены.", "solution": "Собрали брендированную витрину с облачной панелью управления, автопарсингом постов, корзиной и базой клиентов.", "metrics": "+42% заявок с канала в первый месяц работы", "features": ["Индивидуальный дизайн витрины под стиль бренда", "Облачная панель управления и автопарсинг постов из канала", "Корзина, фильтры и рассылка новых поступлений", "Моментальная передача заказа менеджеру в Telegram"], "products": [{"id": "gs-1", "name": "iPhone 16 Pro 256GB", "category": "iPhone", "spec": "Natural Titanium · Global", "retailRub": 107900, "wholesaleRub": 103200, "bulk5Rub": 100800, "wbSellRub": 129900, "stock": "В наличии"}, {"id": "gs-2", "name": "Samsung S24 Ultra 256GB", "category": "Samsung", "spec": "Titanium Gray · 12/256", "retailRub": 84500, "wholesaleRub": 79900, "bulk5Rub": 78100, "wbSellRub": 99900, "stock": "В наличии"}, {"id": "gs-3", "name": "Dyson Airwrap Long", "category": "Dyson", "spec": "Ceramic Pop · Оригинал", "retailRub": 47900, "wholesaleRub": 44600, "bulk5Rub": 43200, "wbSellRub": 58900, "stock": "В наличии"}, {"id": "gs-4", "name": "PlayStation 5 Slim 1TB", "category": "Консоли", "spec": "CFI-2000 · Дисковод", "retailRub": 51200, "wholesaleRub": 48500, "bulk5Rub": 47100, "wbSellRub": 61500, "stock": "В наличии"}]}, {"id": "acsmobile", "title": "AcsMobile", "url": "https://t.me/AcsMobile_bot/Shop", "handle": "t.me/AcsMobile_bot/Shop", "category": "accessories", "categoryLabel": "Аксессуары и сервис", "tariff": "Опт & Ритейл · 19 900 ₽", "launchTime": "2 рабочих дня", "summary": "Каталог мобильных аксессуаров с переключением розничных и оптовых цен и калькулятором маржи для WB/Ozon.", "challenge": "Сотни позиций чехлов, стёкол и зарядок было невозможно удобно просматривать в постах канала.", "solution": "Запустили Mini App с древовидными категориями, режимами Опт / Розница / От 5 шт. и корзиной допродаж.", "metrics": "+27% к среднему чеку за счёт удобной корзины", "features": ["Категории и быстрый поиск по моделям смартфонов", "Режимы цен: Розница, Опт и партии от 5 шт.", "Автоматический пересчёт корзины в рублях (₽)", "Калькулятор маржи для селлеров WB и Ozon"], "products": [{"id": "am-1", "name": "Pitaka MagEZ Case 5", "category": "Чехлы", "spec": "iPhone 16 Pro Max · 600D", "retailRub": 5490, "wholesaleRub": 4200, "bulk5Rub": 3850, "wbSellRub": 6990, "stock": "В наличии"}, {"id": "am-2", "name": "Стекло Remax 3D Full Glue", "category": "Стёкла", "spec": "Олеофобное · Антишпион", "retailRub": 890, "wholesaleRub": 460, "bulk5Rub": 380, "wbSellRub": 1290, "stock": "В наличии"}, {"id": "am-3", "name": "Anker GaN Prime 65W", "category": "Зарядки", "spec": "3 порта USB-C / USB-A", "retailRub": 4790, "wholesaleRub": 3950, "bulk5Rub": 3690, "wbSellRub": 6490, "stock": "В наличии"}, {"id": "am-4", "name": "Baseus MagSafe 10000mAh", "category": "PowerBank", "spec": "Беспроводная зарядка 15W", "retailRub": 3690, "wholesaleRub": 2950, "bulk5Rub": 2720, "wbSellRub": 4990, "stock": "В наличии"}]}, {"id": "whitebox-demo", "title": "WhiteBox Demo", "url": "https://t.me/WhiteBox_demo_bot/Catalog", "handle": "t.me/WhiteBox_demo_bot/Catalog", "category": "wholesale", "categoryLabel": "Опт и B2B", "tariff": "Демо-витрина · Тест-драйв", "launchTime": "Готовая база", "summary": "Открытая демонстрационная витрина GALK B2B: тест-драйв поиска, режимов опта, цен в рублях и корзины.", "challenge": "Заказчикам важно вживую оценить скорость Mini App и удобство оформления заказа до старта работ.", "solution": "Развернули эталонного демо-бота со всеми функциями тарифа «Опт & Ритейл», доступного 24/7.", "metrics": "Готовая архитектура — запуск под ваш бренд за 1–3 дня", "features": ["Полный цикл оформления тестовой заявки", "Режимы цен: Опт / Розница / От 5 шт.", "Автоматический расчёт корзины в рублях (₽)", "Калькулятор маржи под Wildberries и Ozon"], "products": [{"id": "wb-1", "name": "Смартфон Pro 256GB", "category": "Электроника", "spec": "Глобальная версия · Гарантия", "retailRub": 79900, "wholesaleRub": 74500, "bulk5Rub": 72400, "wbSellRub": 96900, "stock": "В наличии"}, {"id": "wb-2", "name": "Беспроводные наушники ANC", "category": "Аудио", "spec": "Шумоподавление · Type-C", "retailRub": 14900, "wholesaleRub": 12200, "bulk5Rub": 11400, "wbSellRub": 18900, "stock": "В наличии"}, {"id": "wb-3", "name": "Ноутбук Ultrabook 14\"", "category": "Ноутбуки", "spec": "16GB / 512GB SSD", "retailRub": 92000, "wholesaleRub": 86500, "bulk5Rub": 84200, "wbSellRub": 112000, "stock": "В наличии"}, {"id": "wb-4", "name": "Умные часы Titanium", "category": "Часы", "spec": "GPS · Сапфировое стекло", "retailRub": 28500, "wholesaleRub": 25900, "bulk5Rub": 24800, "wbSellRub": 35900, "stock": "В наличии"}]}, {"id": "opt-texstore", "title": "OPT TexStore", "url": "https://t.me/OPT_TEXSTORE_BOT/catalog", "handle": "t.me/OPT_TEXSTORE_BOT/catalog", "category": "wholesale", "categoryLabel": "Опт и B2B", "tariff": "Опт & Ритейл · 19 900 ₽", "launchTime": "3 рабочих дня", "summary": "Оптовый прайс-каталог электроники в рублях с автоматическим пересчётом партий от 5 шт.", "challenge": "Оптовые клиенты ежедневно просили актуальный прайс-лист и вручную пересчитывали суммы партий.", "solution": "Внедрили Mini App с переключением ценовых уровней в 1 клик, расчётом в рублях и мгновенной отправкой накладной.", "metrics": "Обновление 300+ оптовых позиций за 10 секунд", "features": ["Переключение Опт / Розница / От 5 шт. в шапке каталога", "Автоматический пересчёт итоговой суммы партии в рублях", "Калькулятор маржинальности для селлеров маркетплейсов", "Сборка корзины и отправка готовой заявки менеджеру"], "products": [{"id": "ot-1", "name": "iPhone 15 128GB Black", "category": "Apple Опт", "spec": "Global · Запечатанные", "retailRub": 63900, "wholesaleRub": 59800, "bulk5Rub": 58400, "wbSellRub": 76900, "stock": "42 шт."}, {"id": "ot-2", "name": "iPhone 13 128GB Midnight", "category": "Apple Опт", "spec": "Global · Партия на складе", "retailRub": 46500, "wholesaleRub": 43200, "bulk5Rub": 42100, "wbSellRub": 55900, "stock": "28 шт."}, {"id": "ot-3", "name": "iPad 10 64GB Wi-Fi", "category": "Планшеты", "spec": "Silver / Blue", "retailRub": 32500, "wholesaleRub": 29600, "bulk5Rub": 28900, "wbSellRub": 39900, "stock": "19 шт."}, {"id": "ot-4", "name": "Apple Watch SE 2 44mm", "category": "Часы", "spec": "Midnight Aluminum", "retailRub": 24200, "wholesaleRub": 21800, "bulk5Rub": 21100, "wbSellRub": 29900, "stock": "35 шт."}]}, {"id": "pskov-airpods", "title": "Pskov AirPods", "url": "https://t.me/pskov_airpods_bot/catalog", "handle": "t.me/pskov_airpods_bot/catalog", "category": "accessories", "categoryLabel": "Аксессуары и сервис", "tariff": "Базовый · 9 900 ₽", "launchTime": "1 рабочий день", "summary": "Быстрая Telegram-витрина беспроводных наушников и аудиогаджетов с передачей заявок менеджеру в Telegram.", "challenge": "Требовался оперативный запуск аккуратного каталога под трафик из региональных Telegram-каналов.", "solution": "За 1 рабочий день развернули витрину на тарифе «Базовый» с категориями, корзиной и мгновенным оформлением заказа.", "metrics": "Запуск под ключ за 1 рабочий день", "features": ["Чистые карточки товаров с ценой в рублях и наличием", "Удобные категории по линейкам AirPods и Watch", "Корзина и отправка заказа напрямую менеджеру в Telegram", "Оптимальный порог входа — 9 900 ₽"], "products": [{"id": "pa-1", "name": "AirPods Pro 2 USB-C", "category": "AirPods Pro", "spec": "Шумоподавление · MagSafe", "retailRub": 18900, "wholesaleRub": 17400, "bulk5Rub": 16800, "wbSellRub": 23900, "stock": "В наличии"}, {"id": "pa-2", "name": "AirPods 4 ANC", "category": "AirPods 4", "spec": "Активное шумоподавление", "retailRub": 16400, "wholesaleRub": 15100, "bulk5Rub": 14500, "wbSellRub": 20500, "stock": "В наличии"}, {"id": "pa-3", "name": "AirPods Max USB-C", "category": "AirPods Max", "spec": "Midnight / Starlight", "retailRub": 49900, "wholesaleRub": 47200, "bulk5Rub": 46000, "wbSellRub": 59900, "stock": "Под заказ"}, {"id": "pa-4", "name": "Чехол силиконовый Pro 2", "category": "Чехлы", "spec": "Карабин в комплекте", "retailRub": 650, "wholesaleRub": 390, "bulk5Rub": 310, "wbSellRub": 990, "stock": "В наличии"}]}, {"id": "izzopt", "title": "IzzOpt", "url": "https://t.me/izzopt_bot/catalog", "handle": "t.me/izzopt_bot/catalog", "category": "wholesale", "categoryLabel": "Опт и B2B", "tariff": "B2B Комбайн · 35 000 ₽", "launchTime": "4 рабочих дня", "summary": "Оптовая B2B-витрина с автопарсингом постов из канала, базой клиентов и расчётом маржи для маркетплейсов.", "challenge": "Селлеры WB/Ozon тратили время на ручной пересчёт закупки и переписку по минимальным партиям.", "solution": "Внедрили B2B Комбайн: автопарсинг прайсов из канала, режимы Опт / От 5 шт., калькулятор маржи и рассылки.", "metrics": "Автообновление каталога из постов канала без ручной работы", "features": ["Облачная панель управления с автопарсингом постов из канала", "Режимы цен Опт / Розница / От 5 шт.", "Калькулятор маржи под Wildberries и Ozon", "Рассылка новых поступлений по базе оптовых клиентов"], "products": [{"id": "iz-1", "name": "Адаптер 20W + кабель USB-C", "category": "Зарядки", "spec": "Опт от 2 шт. · Склад Москва", "retailRub": 1450, "wholesaleRub": 980, "bulk5Rub": 840, "wbSellRub": 1890, "stock": "180 шт."}, {"id": "iz-2", "name": "MagSafe Battery Pack", "category": "MagSafe", "spec": "Магнитная фиксация 15W", "retailRub": 3400, "wholesaleRub": 2490, "bulk5Rub": 2180, "wbSellRub": 4490, "stock": "64 шт."}, {"id": "iz-3", "name": "Чехол Silicone MagSafe", "category": "Чехлы", "spec": "Линейка iPhone 13–16", "retailRub": 1190, "wholesaleRub": 690, "bulk5Rub": 540, "wbSellRub": 1590, "stock": "310 шт."}, {"id": "iz-4", "name": "Стекло антишпион 3D", "category": "Стёкла", "spec": "Закалённое · Полный клей", "retailRub": 690, "wholesaleRub": 340, "bulk5Rub": 260, "wbSellRub": 950, "stock": "420 шт."}]}, {"id": "vsemsmart", "title": "VSEMSMART", "url": "https://t.me/vsemsmartbot/vsemsmartbot", "handle": "t.me/vsemsmartbot/vsemsmartbot", "category": "smartphones", "categoryLabel": "Смартфоны и Apple", "tariff": "Опт & Ритейл · 19 900 ₽", "launchTime": "3 рабочих дня", "summary": "Витрина смартфонов Apple iPhone, электроники и аксессуаров с фильтрами и синхронизацией прайса.", "challenge": "Менеджеры отвечали вручную на десятки однотипных сообщений по наличию памяти, цвета и актуальной цене.", "solution": "Запустили Telegram Mini App с фильтрами, корзиной, актуальным прайсом в рублях и мгновенной отправкой заказа в чат.", "metrics": "Сокращение времени обработки заявки в 4 раза", "features": ["Удобный поиск и фильтрация по категориям и модификациям", "Автообновление цен и наличия из прайс-таблицы", "Корзина с автопересчётом и передачей контактов клиента", "Быстрый запуск за 3 рабочих дня"], "products": [{"id": "vs-1", "name": "iPhone 16 Pro Max 256GB", "category": "iPhone 16", "spec": "Desert Titanium · SIM+eSIM", "retailRub": 124900, "wholesaleRub": 119800, "bulk5Rub": 117500, "wbSellRub": 148900, "stock": "В наличии"}, {"id": "vs-2", "name": "iPhone 16 Pro 256GB", "category": "iPhone 16", "spec": "Black Titanium · SIM+eSIM", "retailRub": 108500, "wholesaleRub": 104100, "bulk5Rub": 101900, "wbSellRub": 129900, "stock": "В наличии"}, {"id": "vs-3", "name": "MacBook Air 13 M3 16/256", "category": "MacBook", "spec": "Midnight · RU/US", "retailRub": 104900, "wholesaleRub": 99800, "bulk5Rub": 97600, "wbSellRub": 124900, "stock": "В наличии"}, {"id": "vs-4", "name": "AirPods Pro 2 USB-C", "category": "Аудио", "spec": "MagSafe Case · Оригинал", "retailRub": 19400, "wholesaleRub": 17900, "bulk5Rub": 17200, "wbSellRub": 24200, "stock": "В наличии"}]}, {"id": "xphones", "title": "X-Phones Market", "url": "https://t.me/x_phones_market_bot/xphones", "handle": "t.me/x_phones_market_bot/xphones", "category": "smartphones", "categoryLabel": "Смартфоны и Apple", "tariff": "Опт & Ритейл · 19 900 ₽", "launchTime": "2 рабочих дня", "summary": "Маркетплейс смартфонов внутри Telegram с быстрыми фильтрами, оптовыми уровнями цен в рублях и корзиной.", "challenge": "Высокий поток входящих вопросов по цвету и памяти тормозил работу менеджеров в пиковые часы.", "solution": "Развернули быстрый каталог в Telegram с переключением розницы/опта и готовой заявкой в 2 клика.", "metrics": "Запуск за 48 часов с полным переносом прайса", "features": ["Быстрая фильтрация по модели, памяти и цвету", "Переключение Опт / Розница / От 5 шт. в рублях в 1 клик", "Статусы наличия и оперативное обновление прайса", "Передача готового состава заказа менеджеру"], "products": [{"id": "xp-1", "name": "iPhone 15 Pro 256GB", "category": "iPhone 15", "spec": "Blue Titanium · eSIM+SIM", "retailRub": 89900, "wholesaleRub": 85600, "bulk5Rub": 83900, "wbSellRub": 109900, "stock": "В наличии"}, {"id": "xp-2", "name": "iPhone 15 128GB Pink", "category": "iPhone 15", "spec": "Новые запечатанные", "retailRub": 63500, "wholesaleRub": 59900, "bulk5Rub": 58500, "wbSellRub": 77900, "stock": "В наличии"}, {"id": "xp-3", "name": "iPhone 14 128GB Starlight", "category": "iPhone 14", "spec": "Гарантия магазина", "retailRub": 51900, "wholesaleRub": 48800, "bulk5Rub": 47400, "wbSellRub": 63900, "stock": "В наличии"}, {"id": "xp-4", "name": "Apple Watch Series 10 46mm", "category": "Часы", "spec": "Jet Black · GPS", "retailRub": 41400, "wholesaleRub": 38900, "bulk5Rub": 37600, "wbSellRub": 49900, "stock": "В наличии"}]}, {"id": "remont-uz", "title": "Remont.uz", "url": "https://t.me/remont_uz_Bot/catalog", "handle": "t.me/remont_uz_Bot/catalog", "category": "accessories", "categoryLabel": "Аксессуары и сервис", "tariff": "Опт & Ритейл · 19 900 ₽", "launchTime": "3 рабочих дня", "summary": "Каталог запчастей и услуг сервисного центра с оптовыми ценами для мастеров и удобным поиском по моделям.", "challenge": "Мастера и клиенты сервиса тратили много времени на уточнение наличия дисплеев и актуальной стоимости.", "solution": "Собрали структурированный Mini App каталог с поиском по модели, ценами в рублях и оптовыми условиями для сервисов.", "metrics": "Более 500 позиций запчастей и услуг в одном окне", "features": ["Актуальный прайс запчастей и услуг в рублях (₽)", "Отдельные режимы цен для мастеров (опт) и розницы", "Поиск дисплеев, АКБ и шлейфов по модели смартфона", "Отправка заказа на запчасть сразу менеджеру склада"], "products": [{"id": "ru-1", "name": "Дисплей iPhone 14 Pro OLED", "category": "Дисплеи", "spec": "120Hz · Перенос TrueTone", "retailRub": 21500, "wholesaleRub": 18400, "bulk5Rub": 17200, "wbSellRub": 27900, "stock": "В наличии"}, {"id": "ru-2", "name": "АКБ iPhone 13 Pro усиленный", "category": "АКБ", "spec": "Без ошибки · 100% ёмкость", "retailRub": 3800, "wholesaleRub": 2650, "bulk5Rub": 2300, "wbSellRub": 5200, "stock": "В наличии"}, {"id": "ru-3", "name": "Задняя крышка iPhone 15", "category": "Корпуса", "spec": "Оригинальное стекло", "retailRub": 5400, "wholesaleRub": 3900, "bulk5Rub": 3450, "wbSellRub": 7100, "stock": "В наличии"}, {"id": "ru-4", "name": "Разъём зарядки Type-C", "category": "Шлейфы", "spec": "Оригинальный шлейф", "retailRub": 2900, "wholesaleRub": 1950, "bulk5Rub": 1680, "wbSellRub": 3990, "stock": "В наличии"}]}], "reviews": [{"author": "Максим Ермаков", "role": "Основатель магазина", "company": "GStore", "projectId": "gstore", "serviceUsed": "Telegram Mini App · B2B Комбайн", "metric": "+42% заявок из Telegram-канала за первый месяц", "quote": "Заказывали B2B Комбайн с индивидуальным дизайном, автопарсингом постов из канала и рассылкой привозов. Всё сдали за 4 дня, оплатили 50/50. Конверсия из просмотров канала в реальные заказы заметно выросла."}, {"author": "Дмитрий Власов", "role": "Коммерческий директор", "company": "OPT TexStore", "projectId": "opt-texstore", "serviceUsed": "Telegram Mini App · Опт & Ритейл", "metric": "Переключение Опт / Розница / От 5 шт. в 1 клик", "quote": "Для оптовиков критично мгновенно видеть актуальную цену в рублях и понимать выгоду от объёма. Переключение Опт / Розница / От 5 шт. и калькулятор маржи для WB/Ozon сняли 80% рутинных вопросов с менеджеров."}, {"author": "Артём Соколов", "role": "Владелец канала", "company": "VSEMSMART", "projectId": "vsemsmart", "serviceUsed": "Telegram Mini App · Опт & Ритейл", "metric": "Обработка заявки сократилась с 14 до 2 минут", "quote": "Раньше клиенты писали по десять сообщений, уточняя наличие и цену. Теперь покупатели сами собирают корзину в Mini App, а менеджер получает готовую заявку без лишних переписок."}, {"author": "Илья Громов", "role": "Руководитель оптового отдела", "company": "IzzOpt", "projectId": "izzopt", "serviceUsed": "B2B Комбайн + ИИ-помощник менеджера", "metric": "Разбор голосовых и текстовых заказов без ошибок", "quote": "Подключили ИИ-помощника менеджера: клиенты часто надиктовывают оптовые заказы голосом или отправляют список текстом — модуль автоматически разбирает позиции, считает суммы в рублях и формирует накладную."}, {"author": "Елена Кравцова", "role": "Управляющая ассортиментом", "company": "AcsMobile", "projectId": "acsmobile", "serviceUsed": "Telegram Mini App · Опт & Ритейл", "metric": "+27% к среднему чеку за счёт корзины", "quote": "В аксессуарах сотни позиций, и раньше клиенты брали только товар из последнего поста. Теперь в витрине сразу добавляют стекло, кабель и блок питания в одну корзину."}, {"author": "Тимур Рахимов", "role": "Директор сервисного центра", "company": "Remont.uz", "projectId": "remont-uz", "serviceUsed": "Telegram Mini App · Опт & Ритейл", "metric": "500+ запчастей с быстрым подбором по модели", "quote": "Мастера за секунды находят нужный дисплей или аккумулятор в каталоге и сразу видят оптовую цену для сервисов в рублях без звонков на склад."}], "options": ["Telegram Mini App — Базовый (9 900 ₽)", "Telegram Mini App — Опт & Ритейл (19 900 ₽)", "Telegram Mini App — B2B Комбайн (35 000 ₽)", "Сайт под ключ — Лендинг / Витрина (35 000 ₽)", "Сайт под ключ — Полноценный B2B-сайт (50 000 ₽)", "Дополнительно — ИИ-помощник менеджера (20 000 ₽)", "Нужна консультация по выбору решения"]};
-const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const D={"hero":[{"value":"от 9 900 ₽","label":"Telegram Mini App витрина"},{"value":"3 500 ₽/мес","label":"Сервер и техподдержка"},{"value":"Только в ₽","label":"Официальные расчёты в рублях"},{"value":"11 проектов","label":"Действующих витрин и веб-кейсов"}],"stages":[{"days":"День 1","title":"Аудит прайс-листа и согласование формата","description":"Определяем оптимальный тариф (Mini App, B2B-сайт или ИИ-модуль), структуру каталога и логику оптовых цен в рублях. Фиксируем сроки и условия оплаты (возможна схема 50/50)."},{"days":"Дни 1–2","title":"Разработка витрины и импорт каталога","description":"Загружаем прайс-лист в рублях, настраиваем категории, фильтры, переключение «Опт / Розница / От 5 шт.», калькулятор маржи WB/Ozon и корзину."},{"days":"Дни 2–4","title":"Интеграции, панель управления и тестирование","description":"Подключаем мгновенную отправку заказов менеджеру в Telegram, автопарсинг канала, CRM или ИИ-разбор голосовых и текстовых заявок, проверяем каждый сценарий."},{"days":"По готовности","title":"Передача проекта и техническое сопровождение","description":"Передаём готовый продукт, обучаем команду работе с каталогом, проводим финальный расчёт и обеспечиваем бесперебойную работу сервера (3 500 ₽/мес для Mini App)."}],"mini":[{"id":"miniapp-basic","name":"Базовый","description":"Готовая витрина в Telegram, загрузка прайс-листа в рублях, категории, корзина и мгновенная отправка заказов менеджеру в Telegram.","note":null,"price":"9 900 ₽","tariffOptionValue":"Telegram Mini App — Базовый (9 900 ₽)"},{"id":"miniapp-opt-retail","name":"Опт & Ритейл","description":"Всё из тарифа «Базовый» + переключение режимов (Опт / Розница / От 5 шт.), мгновенный пересчёт цен в рублях и калькулятор маржи для WB/Ozon.","note":null,"price":"19 900 ₽","tariffOptionValue":"Telegram Mini App — Опт & Ритейл (19 900 ₽)"},{"id":"miniapp-b2b-combine","name":"B2B Комбайн","description":"Всё из тарифа «Опт & Ритейл» + облачная панель управления с автопарсингом постов из канала, рассылка новых поступлений, клиентская база и индивидуальный дизайн.","note":"Доступна поэтапная оплата 50/50","price":"35 000 ₽","tariffOptionValue":"Telegram Mini App — B2B Комбайн (35 000 ₽)"}],"sites":[{"id":"site-landing","name":"Лендинг / Витрина","description":"Адаптивный сайт под мобильные и ПК, структурированный каталог в рублях и приём заявок напрямую в Telegram.","note":"Доступна поэтапная оплата 50/50","price":"35 000 ₽","tariffOptionValue":"Сайт под ключ — Лендинг / Витрина (35 000 ₽)"},{"id":"site-b2b","name":"Полноценный B2B-сайт","description":"Личный кабинет партнёра, оптовые прайс-листы, расширенная фильтрация, интеграция с Telegram и CRM-системой.","note":"Доступна поэтапная оплата 50/50","price":"50 000 ₽","tariffOptionValue":"Сайт под ключ — Полноценный B2B-сайт (50 000 ₽)"}],"addons":[{"id":"addon-ai-helper","name":"ИИ-помощник менеджера","description":"Автоматически разбирает текстовые и голосовые заказы клиентов, рассчитывает итоговые суммы в рублях и формирует готовую накладную.","note":null,"price":"20 000 ₽","tariffOptionValue":"Дополнительно — ИИ-помощник менеджера (20 000 ₽)"}],"projects":[{"id":"electro","title":"ELECTRO","url":"","handle":"ELECTRO","webUrl":"https://rewortoo666-del.github.io/ELECTRO/","category":"smartphones","categoryLabel":"Электроника","tariff":"Флагманская веб-витрина","launchTime":"Действующая витрина","summary":"Действующая веб-витрина электроники. Её можно открыть прямо на сайте и посмотреть в реальном интерфейсе.","challenge":"Показать клиенту готовый пример витрины электроники до обсуждения собственного проекта.","solution":"Выделили ELECTRO в отдельный флагманский кейс с прямым просмотром действующей веб-витрины.","metrics":"Флагман · действующая веб-витрина","features":["Прямая ссылка на действующую витрину ELECTRO","Просмотр проекта внутри сайта без перехода в отдельный раздел","Возможность открыть витрину в отдельной вкладке"],"products":[]},{"id":"gstore","title":"GStore","url":"https://t.me/GStore_new_bot/Catalog","handle":"t.me/GStore_new_bot/Catalog","category":"smartphones","categoryLabel":"Смартфоны и Apple","tariff":"B2B Комбайн · 35 000 ₽","launchTime":"4 рабочих дня","summary":"Индивидуальная Telegram Mini App витрина электроники с категориями, корзиной и рассылкой привозов.","challenge":"Крупный ассортимент техники терялся в ленте канала, клиенты не видели наличие и актуальные цены.","solution":"Собрали брендированную витрину с облачной панелью управления, автопарсингом постов, корзиной и базой клиентов.","metrics":"+42% заявок с канала в первый месяц работы","features":["Индивидуальный дизайн витрины под стиль бренда","Облачная панель управления и автопарсинг постов из канала","Корзина, фильтры и рассылка новых поступлений","Моментальная передача заказа менеджеру в Telegram"],"products":[{"id":"gs-1","name":"iPhone 16 Pro 256GB","category":"iPhone","spec":"Natural Titanium · Global","retailRub":107900,"wholesaleRub":103200,"bulk5Rub":100800,"wbSellRub":129900,"stock":"В наличии"},{"id":"gs-2","name":"Samsung S24 Ultra 256GB","category":"Samsung","spec":"Titanium Gray · 12/256","retailRub":84500,"wholesaleRub":79900,"bulk5Rub":78100,"wbSellRub":99900,"stock":"В наличии"},{"id":"gs-3","name":"Dyson Airwrap Long","category":"Dyson","spec":"Ceramic Pop · Оригинал","retailRub":47900,"wholesaleRub":44600,"bulk5Rub":43200,"wbSellRub":58900,"stock":"В наличии"},{"id":"gs-4","name":"PlayStation 5 Slim 1TB","category":"Консоли","spec":"CFI-2000 · Дисковод","retailRub":51200,"wholesaleRub":48500,"bulk5Rub":47100,"wbSellRub":61500,"stock":"В наличии"}],"webUrl":"https://rewortoo666-del.github.io/GStore/"},{"id":"acsmobile","title":"AcsMobile","url":"https://t.me/AcsMobile_bot/Shop","handle":"t.me/AcsMobile_bot/Shop","category":"accessories","categoryLabel":"Аксессуары и сервис","tariff":"Опт & Ритейл · 19 900 ₽","launchTime":"2 рабочих дня","summary":"Каталог мобильных аксессуаров с переключением розничных и оптовых цен и калькулятором маржи для WB/Ozon.","challenge":"Сотни позиций чехлов, стёкол и зарядок было невозможно удобно просматривать в постах канала.","solution":"Запустили Mini App с древовидными категориями, режимами Опт / Розница / От 5 шт. и корзиной допродаж.","metrics":"+27% к среднему чеку за счёт удобной корзины","features":["Категории и быстрый поиск по моделям смартфонов","Режимы цен: Розница, Опт и партии от 5 шт.","Автоматический пересчёт корзины в рублях (₽)","Калькулятор маржи для селлеров WB и Ozon"],"products":[{"id":"am-1","name":"Pitaka MagEZ Case 5","category":"Чехлы","spec":"iPhone 16 Pro Max · 600D","retailRub":5490,"wholesaleRub":4200,"bulk5Rub":3850,"wbSellRub":6990,"stock":"В наличии"},{"id":"am-2","name":"Стекло Remax 3D Full Glue","category":"Стёкла","spec":"Олеофобное · Антишпион","retailRub":890,"wholesaleRub":460,"bulk5Rub":380,"wbSellRub":1290,"stock":"В наличии"},{"id":"am-3","name":"Anker GaN Prime 65W","category":"Зарядки","spec":"3 порта USB-C / USB-A","retailRub":4790,"wholesaleRub":3950,"bulk5Rub":3690,"wbSellRub":6490,"stock":"В наличии"},{"id":"am-4","name":"Baseus MagSafe 10000mAh","category":"PowerBank","spec":"Беспроводная зарядка 15W","retailRub":3690,"wholesaleRub":2950,"bulk5Rub":2720,"wbSellRub":4990,"stock":"В наличии"}],"webUrl":"https://rewortoo666-del.github.io/AcsMobile/"},{"id":"supglass","title":"SUPGLASS","url":"","handle":"SUPGLASS","webUrl":"https://rewortoo666-del.github.io/-42-44-SUPGLASS/","category":"accessories","categoryLabel":"Чехлы и стёкла","tariff":"Действующая веб-витрина","launchTime":"Действующая витрина","summary":"Веб-витрина SUPGLASS для направления чехлов и защитных стёкол.","challenge":"Наглядно представить ассортимент аксессуаров и дать клиенту возможность открыть готовый проект.","solution":"Добавили отдельный кейс SUPGLASS с прямым просмотром действующей витрины.","metrics":"Веб-кейс · чехлы и стёкла","features":["Отдельная витрина для чехлов и защитных стёкол","Прямой просмотр действующего проекта","Возможность открыть витрину в отдельной вкладке"],"products":[]},{"id":"whitebox-demo","title":"WhiteBox Demo","url":"https://t.me/WhiteBox_demo_bot/Catalog","handle":"t.me/WhiteBox_demo_bot/Catalog","category":"wholesale","categoryLabel":"Опт и B2B","tariff":"Демо-витрина · Тест-драйв","launchTime":"Готовая база","summary":"Открытая демонстрационная витрина GALK B2B: тест-драйв поиска, режимов опта, цен в рублях и корзины.","challenge":"Заказчикам важно вживую оценить скорость Mini App и удобство оформления заказа до старта работ.","solution":"Развернули эталонного демо-бота со всеми функциями тарифа «Опт & Ритейл», доступного 24/7.","metrics":"Готовая архитектура — запуск под ваш бренд за 1–3 дня","features":["Полный цикл оформления тестовой заявки","Режимы цен: Опт / Розница / От 5 шт.","Автоматический расчёт корзины в рублях (₽)","Калькулятор маржи под Wildberries и Ozon"],"products":[{"id":"wb-1","name":"Смартфон Pro 256GB","category":"Электроника","spec":"Глобальная версия · Гарантия","retailRub":79900,"wholesaleRub":74500,"bulk5Rub":72400,"wbSellRub":96900,"stock":"В наличии"},{"id":"wb-2","name":"Беспроводные наушники ANC","category":"Аудио","spec":"Шумоподавление · Type-C","retailRub":14900,"wholesaleRub":12200,"bulk5Rub":11400,"wbSellRub":18900,"stock":"В наличии"},{"id":"wb-3","name":"Ноутбук Ultrabook 14\"","category":"Ноутбуки","spec":"16GB / 512GB SSD","retailRub":92000,"wholesaleRub":86500,"bulk5Rub":84200,"wbSellRub":112000,"stock":"В наличии"},{"id":"wb-4","name":"Умные часы Titanium","category":"Часы","spec":"GPS · Сапфировое стекло","retailRub":28500,"wholesaleRub":25900,"bulk5Rub":24800,"wbSellRub":35900,"stock":"В наличии"}],"webUrl":""},{"id":"opt-texstore","title":"OPT TexStore","url":"https://t.me/OPT_TEXSTORE_BOT/catalog","handle":"t.me/OPT_TEXSTORE_BOT/catalog","category":"wholesale","categoryLabel":"Опт и B2B","tariff":"Опт & Ритейл · 19 900 ₽","launchTime":"3 рабочих дня","summary":"Оптовый прайс-каталог электроники в рублях с автоматическим пересчётом партий от 5 шт.","challenge":"Оптовые клиенты ежедневно просили актуальный прайс-лист и вручную пересчитывали суммы партий.","solution":"Внедрили Mini App с переключением ценовых уровней в 1 клик, расчётом в рублях и мгновенной отправкой накладной.","metrics":"Обновление 300+ оптовых позиций за 10 секунд","features":["Переключение Опт / Розница / От 5 шт. в шапке каталога","Автоматический пересчёт итоговой суммы партии в рублях","Калькулятор маржинальности для селлеров маркетплейсов","Сборка корзины и отправка готовой заявки менеджеру"],"products":[{"id":"ot-1","name":"iPhone 15 128GB Black","category":"Apple Опт","spec":"Global · Запечатанные","retailRub":63900,"wholesaleRub":59800,"bulk5Rub":58400,"wbSellRub":76900,"stock":"42 шт."},{"id":"ot-2","name":"iPhone 13 128GB Midnight","category":"Apple Опт","spec":"Global · Партия на складе","retailRub":46500,"wholesaleRub":43200,"bulk5Rub":42100,"wbSellRub":55900,"stock":"28 шт."},{"id":"ot-3","name":"iPad 10 64GB Wi-Fi","category":"Планшеты","spec":"Silver / Blue","retailRub":32500,"wholesaleRub":29600,"bulk5Rub":28900,"wbSellRub":39900,"stock":"19 шт."},{"id":"ot-4","name":"Apple Watch SE 2 44mm","category":"Часы","spec":"Midnight Aluminum","retailRub":24200,"wholesaleRub":21800,"bulk5Rub":21100,"wbSellRub":29900,"stock":"35 шт."}],"webUrl":""},{"id":"pskov-airpods","title":"Pskov AirPods","url":"https://t.me/pskov_airpods_bot/catalog","handle":"t.me/pskov_airpods_bot/catalog","category":"accessories","categoryLabel":"Аксессуары и сервис","tariff":"Базовый · 9 900 ₽","launchTime":"1 рабочий день","summary":"Быстрая Telegram-витрина беспроводных наушников и аудиогаджетов с передачей заявок менеджеру в Telegram.","challenge":"Требовался оперативный запуск аккуратного каталога под трафик из региональных Telegram-каналов.","solution":"За 1 рабочий день развернули витрину на тарифе «Базовый» с категориями, корзиной и мгновенным оформлением заказа.","metrics":"Запуск под ключ за 1 рабочий день","features":["Чистые карточки товаров с ценой в рублях и наличием","Удобные категории по линейкам AirPods и Watch","Корзина и отправка заказа напрямую менеджеру в Telegram","Оптимальный порог входа — 9 900 ₽"],"products":[{"id":"pa-1","name":"AirPods Pro 2 USB-C","category":"AirPods Pro","spec":"Шумоподавление · MagSafe","retailRub":18900,"wholesaleRub":17400,"bulk5Rub":16800,"wbSellRub":23900,"stock":"В наличии"},{"id":"pa-2","name":"AirPods 4 ANC","category":"AirPods 4","spec":"Активное шумоподавление","retailRub":16400,"wholesaleRub":15100,"bulk5Rub":14500,"wbSellRub":20500,"stock":"В наличии"},{"id":"pa-3","name":"AirPods Max USB-C","category":"AirPods Max","spec":"Midnight / Starlight","retailRub":49900,"wholesaleRub":47200,"bulk5Rub":46000,"wbSellRub":59900,"stock":"Под заказ"},{"id":"pa-4","name":"Чехол силиконовый Pro 2","category":"Чехлы","spec":"Карабин в комплекте","retailRub":650,"wholesaleRub":390,"bulk5Rub":310,"wbSellRub":990,"stock":"В наличии"}],"webUrl":""},{"id":"izzopt","title":"IzzOpt","url":"https://t.me/izzopt_bot/catalog","handle":"t.me/izzopt_bot/catalog","category":"wholesale","categoryLabel":"Опт и B2B","tariff":"B2B Комбайн · 35 000 ₽","launchTime":"4 рабочих дня","summary":"Оптовая B2B-витрина с автопарсингом постов из канала, базой клиентов и расчётом маржи для маркетплейсов.","challenge":"Селлеры WB/Ozon тратили время на ручной пересчёт закупки и переписку по минимальным партиям.","solution":"Внедрили B2B Комбайн: автопарсинг прайсов из канала, режимы Опт / От 5 шт., калькулятор маржи и рассылки.","metrics":"Автообновление каталога из постов канала без ручной работы","features":["Облачная панель управления с автопарсингом постов из канала","Режимы цен Опт / Розница / От 5 шт.","Калькулятор маржи под Wildberries и Ozon","Рассылка новых поступлений по базе оптовых клиентов"],"products":[{"id":"iz-1","name":"Адаптер 20W + кабель USB-C","category":"Зарядки","spec":"Опт от 2 шт. · Склад Москва","retailRub":1450,"wholesaleRub":980,"bulk5Rub":840,"wbSellRub":1890,"stock":"180 шт."},{"id":"iz-2","name":"MagSafe Battery Pack","category":"MagSafe","spec":"Магнитная фиксация 15W","retailRub":3400,"wholesaleRub":2490,"bulk5Rub":2180,"wbSellRub":4490,"stock":"64 шт."},{"id":"iz-3","name":"Чехол Silicone MagSafe","category":"Чехлы","spec":"Линейка iPhone 13–16","retailRub":1190,"wholesaleRub":690,"bulk5Rub":540,"wbSellRub":1590,"stock":"310 шт."},{"id":"iz-4","name":"Стекло антишпион 3D","category":"Стёкла","spec":"Закалённое · Полный клей","retailRub":690,"wholesaleRub":340,"bulk5Rub":260,"wbSellRub":950,"stock":"420 шт."}],"webUrl":""},{"id":"vsemsmart","title":"VSEMSMART","url":"https://t.me/vsemsmartbot/vsemsmartbot","handle":"t.me/vsemsmartbot/vsemsmartbot","category":"smartphones","categoryLabel":"Смартфоны и Apple","tariff":"Опт & Ритейл · 19 900 ₽","launchTime":"3 рабочих дня","summary":"Витрина смартфонов Apple iPhone, электроники и аксессуаров с фильтрами и синхронизацией прайса.","challenge":"Менеджеры отвечали вручную на десятки однотипных сообщений по наличию памяти, цвета и актуальной цене.","solution":"Запустили Telegram Mini App с фильтрами, корзиной, актуальным прайсом в рублях и мгновенной отправкой заказа в чат.","metrics":"Сокращение времени обработки заявки в 4 раза","features":["Удобный поиск и фильтрация по категориям и модификациям","Автообновление цен и наличия из прайс-таблицы","Корзина с автопересчётом и передачей контактов клиента","Быстрый запуск за 3 рабочих дня"],"products":[{"id":"vs-1","name":"iPhone 16 Pro Max 256GB","category":"iPhone 16","spec":"Desert Titanium · SIM+eSIM","retailRub":124900,"wholesaleRub":119800,"bulk5Rub":117500,"wbSellRub":148900,"stock":"В наличии"},{"id":"vs-2","name":"iPhone 16 Pro 256GB","category":"iPhone 16","spec":"Black Titanium · SIM+eSIM","retailRub":108500,"wholesaleRub":104100,"bulk5Rub":101900,"wbSellRub":129900,"stock":"В наличии"},{"id":"vs-3","name":"MacBook Air 13 M3 16/256","category":"MacBook","spec":"Midnight · RU/US","retailRub":104900,"wholesaleRub":99800,"bulk5Rub":97600,"wbSellRub":124900,"stock":"В наличии"},{"id":"vs-4","name":"AirPods Pro 2 USB-C","category":"Аудио","spec":"MagSafe Case · Оригинал","retailRub":19400,"wholesaleRub":17900,"bulk5Rub":17200,"wbSellRub":24200,"stock":"В наличии"}],"webUrl":""},{"id":"xphones","title":"X-Phones Market","url":"https://t.me/x_phones_market_bot/xphones","handle":"t.me/x_phones_market_bot/xphones","category":"smartphones","categoryLabel":"Смартфоны и Apple","tariff":"Опт & Ритейл · 19 900 ₽","launchTime":"2 рабочих дня","summary":"Маркетплейс смартфонов внутри Telegram с быстрыми фильтрами, оптовыми уровнями цен в рублях и корзиной.","challenge":"Высокий поток входящих вопросов по цвету и памяти тормозил работу менеджеров в пиковые часы.","solution":"Развернули быстрый каталог в Telegram с переключением розницы/опта и готовой заявкой в 2 клика.","metrics":"Запуск за 48 часов с полным переносом прайса","features":["Быстрая фильтрация по модели, памяти и цвету","Переключение Опт / Розница / От 5 шт. в рублях в 1 клик","Статусы наличия и оперативное обновление прайса","Передача готового состава заказа менеджеру"],"products":[{"id":"xp-1","name":"iPhone 15 Pro 256GB","category":"iPhone 15","spec":"Blue Titanium · eSIM+SIM","retailRub":89900,"wholesaleRub":85600,"bulk5Rub":83900,"wbSellRub":109900,"stock":"В наличии"},{"id":"xp-2","name":"iPhone 15 128GB Pink","category":"iPhone 15","spec":"Новые запечатанные","retailRub":63500,"wholesaleRub":59900,"bulk5Rub":58500,"wbSellRub":77900,"stock":"В наличии"},{"id":"xp-3","name":"iPhone 14 128GB Starlight","category":"iPhone 14","spec":"Гарантия магазина","retailRub":51900,"wholesaleRub":48800,"bulk5Rub":47400,"wbSellRub":63900,"stock":"В наличии"},{"id":"xp-4","name":"Apple Watch Series 10 46mm","category":"Часы","spec":"Jet Black · GPS","retailRub":41400,"wholesaleRub":38900,"bulk5Rub":37600,"wbSellRub":49900,"stock":"В наличии"}],"webUrl":""},{"id":"remont-uz","title":"Remont.uz","url":"https://t.me/remont_uz_Bot/catalog","handle":"t.me/remont_uz_Bot/catalog","category":"accessories","categoryLabel":"Аксессуары и сервис","tariff":"Опт & Ритейл · 19 900 ₽","launchTime":"3 рабочих дня","summary":"Каталог запчастей и услуг сервисного центра с оптовыми ценами для мастеров и удобным поиском по моделям.","challenge":"Мастера и клиенты сервиса тратили много времени на уточнение наличия дисплеев и актуальной стоимости.","solution":"Собрали структурированный Mini App каталог с поиском по модели, ценами в рублях и оптовыми условиями для сервисов.","metrics":"Более 500 позиций запчастей и услуг в одном окне","features":["Актуальный прайс запчастей и услуг в рублях (₽)","Отдельные режимы цен для мастеров (опт) и розницы","Поиск дисплеев, АКБ и шлейфов по модели смартфона","Отправка заказа на запчасть сразу менеджеру склада"],"products":[{"id":"ru-1","name":"Дисплей iPhone 14 Pro OLED","category":"Дисплеи","spec":"120Hz · Перенос TrueTone","retailRub":21500,"wholesaleRub":18400,"bulk5Rub":17200,"wbSellRub":27900,"stock":"В наличии"},{"id":"ru-2","name":"АКБ iPhone 13 Pro усиленный","category":"АКБ","spec":"Без ошибки · 100% ёмкость","retailRub":3800,"wholesaleRub":2650,"bulk5Rub":2300,"wbSellRub":5200,"stock":"В наличии"},{"id":"ru-3","name":"Задняя крышка iPhone 15","category":"Корпуса","spec":"Оригинальное стекло","retailRub":5400,"wholesaleRub":3900,"bulk5Rub":3450,"wbSellRub":7100,"stock":"В наличии"},{"id":"ru-4","name":"Разъём зарядки Type-C","category":"Шлейфы","spec":"Оригинальный шлейф","retailRub":2900,"wholesaleRub":1950,"bulk5Rub":1680,"wbSellRub":3990,"stock":"В наличии"}],"webUrl":""}],"reviews":[{"author":"Максим Ермаков","role":"Основатель магазина","company":"GStore","projectId":"gstore","serviceUsed":"Telegram Mini App · B2B Комбайн","metric":"+42% заявок из Telegram-канала за первый месяц","quote":"Заказывали B2B Комбайн с индивидуальным дизайном, автопарсингом постов из канала и рассылкой привозов. Всё сдали за 4 дня, оплатили 50/50. Конверсия из просмотров канала в реальные заказы заметно выросла."},{"author":"Дмитрий Власов","role":"Коммерческий директор","company":"OPT TexStore","projectId":"opt-texstore","serviceUsed":"Telegram Mini App · Опт & Ритейл","metric":"Переключение Опт / Розница / От 5 шт. в 1 клик","quote":"Для оптовиков критично мгновенно видеть актуальную цену в рублях и понимать выгоду от объёма. Переключение Опт / Розница / От 5 шт. и калькулятор маржи для WB/Ozon сняли 80% рутинных вопросов с менеджеров."},{"author":"Артём Соколов","role":"Владелец канала","company":"VSEMSMART","projectId":"vsemsmart","serviceUsed":"Telegram Mini App · Опт & Ритейл","metric":"Обработка заявки сократилась с 14 до 2 минут","quote":"Раньше клиенты писали по десять сообщений, уточняя наличие и цену. Теперь покупатели сами собирают корзину в Mini App, а менеджер получает готовую заявку без лишних переписок."},{"author":"Илья Громов","role":"Руководитель оптового отдела","company":"IzzOpt","projectId":"izzopt","serviceUsed":"B2B Комбайн + ИИ-помощник менеджера","metric":"Разбор голосовых и текстовых заказов без ошибок","quote":"Подключили ИИ-помощника менеджера: клиенты часто надиктовывают оптовые заказы голосом или отправляют список текстом — модуль автоматически разбирает позиции, считает суммы в рублях и формирует накладную."},{"author":"Елена Кравцова","role":"Управляющая ассортиментом","company":"AcsMobile","projectId":"acsmobile","serviceUsed":"Telegram Mini App · Опт & Ритейл","metric":"+27% к среднему чеку за счёт корзины","quote":"В аксессуарах сотни позиций, и раньше клиенты брали только товар из последнего поста. Теперь в витрине сразу добавляют стекло, кабель и блок питания в одну корзину."},{"author":"Тимур Рахимов","role":"Директор сервисного центра","company":"Remont.uz","projectId":"remont-uz","serviceUsed":"Telegram Mini App · Опт & Ритейл","metric":"500+ запчастей с быстрым подбором по модели","quote":"Мастера за секунды находят нужный дисплей или аккумулятор в каталоге и сразу видят оптовую цену для сервисов в рублях без звонков на склад."}],"options":["Telegram Mini App — Базовый (9 900 ₽)","Telegram Mini App — Опт & Ритейл (19 900 ₽)","Telegram Mini App — B2B Комбайн (35 000 ₽)","Сайт под ключ — Лендинг / Витрина (35 000 ₽)","Сайт под ключ — Полноценный B2B-сайт (50 000 ₽)","Дополнительно — ИИ-помощник менеджера (20 000 ₽)","Нужна консультация по выбору решения"]};const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nf=new Intl.NumberFormat('ru-RU');
 const rub=n=>nf.format(Math.round(n)).replace(/ /g,' ')+' ₽';
@@ -2804,7 +3046,8 @@ function renderRoi(){
 const CAT={all:'Все'};D.projects.forEach(p=>CAT[p.category]=p.categoryLabel);
 let fcat='all';
 function caseHtml(p){
-  return `<div class="case" id="case-${p.id}" data-id="${p.id}" data-open="false" data-cat="${p.category}"><button class="case-h" aria-expanded="false" aria-controls="cb-${p.id}"><span class="case-t">${esc(p.title)}</span><span class="case-m">${esc(p.metrics)}</span><span class="case-tar">${esc(p.tariff)}</span><span class="chev">${CHEV}</span></button><div class="case-b" id="cb-${p.id}"><div><div class="case-in"></div></div></div></div>`;
+  const flag=p.id==='electro'?'<span class="tag" style="margin-left:9px;font:600 10px var(--fb);letter-spacing:.08em;vertical-align:middle">ФЛАГМАН</span>':'';
+  return `<div class="case" id="case-${esc(p.id)}" data-id="${esc(p.id)}" data-open="false" data-cat="${esc(p.category)}"><button class="case-h" aria-expanded="false" aria-controls="cb-${esc(p.id)}"><span class="case-t">${esc(p.title)}${flag}</span><span class="case-m">${esc(p.metrics)}</span><span class="case-tar">${esc(p.tariff)}</span><span class="chev">${CHEV}</span></button><div class="case-b" id="cb-${esc(p.id)}"><div><div class="case-in"></div></div></div></div>`;
 }
 function projectArt(p){
   const q=(p.name+' '+p.category+' '+p.spec).toLowerCase();
@@ -2853,21 +3096,30 @@ function mountProjectStore(box,p){
 function fillCase(el){
   const p=D.projects.find(x=>x.id===el.dataset.id),box=$('.case-in',el);if(box.dataset.f)return;box.dataset.f=1;
   const rv=D.reviews.find(r=>r.projectId===p.id);
-  box.innerHTML=`<div class="blk"><p>${esc(p.summary)}</p><div><h4>Задача</h4><p>${esc(p.challenge)}</p></div><div><h4>Решение</h4><p>${esc(p.solution)}</p></div><div><h4>Что внутри</h4><ul>${p.features.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div><div class="mu">Запуск: ${esc(p.launchTime)}</div>${rv?`<q style="quotes:none" class="mu">${esc(rv.quote)}</q>`:''}<div class="cta-row"><a class="btn btn-main btn-sm" href="${esc(p.url)}" target="_blank" rel="noopener">Открыть в Telegram</a><button class="btn btn-sm" data-act="qr">QR для телефона</button><button class="btn btn-sm" data-act="same">Хочу такую же</button></div><div data-qr></div></div>
-  <div class="blk"><div class="mini-row"><div class="seg" data-seg role="group" aria-label="Режим цены"><button type="button" data-m="retailRub" aria-pressed="false">Розница</button><button type="button" data-m="wholesaleRub" aria-pressed="true">Опт</button><button type="button" data-m="bulk5Rub" aria-pressed="false">От 5 шт.</button></div><label class="lbl">Комиссия площадки, % <input class="in" data-com type="number" min="0" max="60" value="15" style="width:76px;height:34px;margin-left:6px"></label></div><div class="tw"><table><thead><tr><th>Позиция</th><th>Наличие</th><th class="r">Цена</th><th class="r">Продажа на WB/Ozon</th><th class="r">Маржа</th></tr></thead><tbody data-body></tbody></table></div><p class="note">Маржа считается как цена продажи на маркетплейсе минус комиссия и минус ваша закупка. Это калькулятор, который клиент получает в Mini App.</p></div>`;
-  mountProjectStore(box,p);
-  const draw=()=>{
-    const m=$('[data-seg] [aria-pressed=true]',box).dataset.m,c=(+$('[data-com]',box).value||0)/100;
-    $('[data-body]',box).innerHTML=p.products.map(x=>{const buy=x[m],net=x.wbSellRub*(1-c)-buy,pc=net/buy*100;return`<tr><td>${esc(x.name)}<div class="note">${esc(x.spec)}</div></td><td>${esc(x.stock)}</td><td class="r">${rub(buy)}</td><td class="r">${rub(x.wbSellRub)}</td><td class="r ${net>0?'good':'warn'}">${net>0?'+':''}${rub(net)}<div class="note">${pc.toFixed(0)}%</div></td></tr>`}).join('');
-  };
-  box.addEventListener('click',e=>{
-    const sb=e.target.closest('[data-seg] button');
-    if(sb){$$('[data-seg] button',box).forEach(x=>x.setAttribute('aria-pressed',x===sb));draw();return}
-    const a=e.target.closest('[data-act]');if(!a)return;
-    if(a.dataset.act==='same'){const t=p.tariff.includes('35 000')?D.options[2]:p.tariff.includes('9 900')?D.options[0]:D.options[1];selectTariff(t,`Хочу такую же витрину, как ${p.title} (${p.handle}).`)}
-    if(a.dataset.act==='qr')showQr(p,$('[data-qr]',box));
-  });
-  $('[data-com]',box).addEventListener('input',draw);draw();
+  const qrAction=p.url?`<button class=\"btn btn-sm\" data-act=\"qr\">QR для телефона</button>`:'';
+  const actions=p.webUrl
+    ? `<button type="button" class="btn btn-main btn-sm" data-app-open="${esc(p.id)}">Открыть живую витрину ↗</button><a class="btn btn-sm" href="${esc(p.webUrl)}" target="_blank" rel="noopener">Открыть отдельно ↗</a>${p.url?`<a class="btn btn-sm" href="${esc(p.url)}" target="_blank" rel="noopener">Открыть в Telegram</a>`:''}${qrAction}<button class="btn btn-sm" data-act="same">Заказать похожую</button>`
+    : `${p.url?`<a class="btn btn-main btn-sm" href="${esc(p.url)}" target="_blank" rel="noopener">Открыть в Telegram ↗</a>`:'<span class="note">Ссылка на Telegram для этого проекта пока не добавлена.</span>'}${qrAction}<button class="btn btn-sm" data-act="same">Заказать похожую</button>`;
+  const overview=`<div class="blk"><p>${esc(p.summary)}</p><div><h4>Задача</h4><p>${esc(p.challenge)}</p></div><div><h4>Решение</h4><p>${esc(p.solution)}</p></div><div><h4>Что внутри</h4><ul>${p.features.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div><div class="mu">Запуск: ${esc(p.launchTime)}</div>${rv?`<q style="quotes:none" class="mu">${esc(rv.quote)}</q>`:''}<div class="cta-row">${actions}</div><div data-qr></div></div>`;
+  const commerce=p.products&&p.products.length?`<div class="blk"><div class="mini-row"><div class="seg" data-seg role="group" aria-label="Режим цены"><button type="button" data-m="retailRub" aria-pressed="false">Розница</button><button type="button" data-m="wholesaleRub" aria-pressed="true">Опт</button><button type="button" data-m="bulk5Rub" aria-pressed="false">От 5 шт.</button></div><label class="lbl">Комиссия площадки, % <input class="in" data-com type="number" min="0" max="60" value="15" style="width:76px;height:34px;margin-left:6px"></label></div><div class="tw"><table><thead><tr><th>Позиция</th><th>Наличие</th><th class="r">Цена</th><th class="r">Продажа на WB/Ozon</th><th class="r">Маржа</th></tr></thead><tbody data-body></tbody></table></div><p class="note">Маржа считается как цена продажи на маркетплейсе минус комиссия и минус ваша закупка. Это калькулятор, который клиент получает в Mini App.</p></div>`:'';
+  box.innerHTML=overview+commerce;
+  if(p.products&&p.products.length){
+    mountProjectStore(box,p);
+    const draw=()=>{
+      const m=$('[data-seg] [aria-pressed=true]',box).dataset.m,c=(+$('[data-com]',box).value||0)/100;
+      $('[data-body]',box).innerHTML=p.products.map(x=>{const buy=x[m],net=x.wbSellRub*(1-c)-buy,pc=buy?net/buy*100:0;return`<tr><td>${esc(x.name)}<div class="note">${esc(x.spec)}</div></td><td>${esc(x.stock)}</td><td class="r">${rub(buy)}</td><td class="r">${rub(x.wbSellRub)}</td><td class="r ${net>0?'good':'warn'}">${net>0?'+':''}${rub(net)}<div class="note">${pc.toFixed(0)}%</div></td></tr>`}).join('');
+    };
+    box.addEventListener('click',e=>{
+      const sb=e.target.closest('[data-seg] button');
+      if(sb){$$('[data-seg] button',box).forEach(x=>x.setAttribute('aria-pressed',String(x===sb)));draw();return}
+      const a=e.target.closest('[data-act]');if(!a)return;
+      if(a.dataset.act==='same'){const t=p.tariff.includes('35 000')?D.options[2]:p.tariff.includes('9 900')?D.options[0]:D.options[1];selectTariff(t,`Хочу такую же витрину, как ${p.title}${p.handle?' ('+p.handle+')':''}.`)}
+      if(a.dataset.act==='qr'&&p.url)showQr(p,$('[data-qr]',box));
+    });
+    $('[data-com]',box).addEventListener('input',draw);draw();
+  }else{
+    box.addEventListener('click',e=>{const a=e.target.closest('[data-act="same"]');if(a){const t=p.tariff.includes('35 000')?D.options[2]:p.tariff.includes('9 900')?D.options[0]:D.options[1];selectTariff(t,`Хочу такую же витрину, как ${p.title}${p.handle?' ('+p.handle+')':''}.`)}});
+  }
 }
 function showQr(p,host){
   if(host.firstChild){host.innerHTML='';return}
@@ -3098,10 +3350,39 @@ async function hpLoop(){
   chs.forEach(c=>io.observe(c));
 })();
 
+/* ---------- live project viewer ---------- */
+let appLoadTimer=0,appLoadToken=0;
+function openProjectApp(projectId){
+  const p=D.projects.find(x=>x.id===projectId);if(!p)return;
+  const frame=$('#appFrame'),loading=$('#appLoading'),fallback=$('#appFallback'),external=$('#appExternal');
+  $('#app-title').textContent=p.title;
+  $('#app-subtitle').textContent=p.id==='electro'?'Флагманская витрина GALK B2B':p.categoryLabel+' · действующий проект';
+  external.hidden=!p.webUrl;
+  if(p.webUrl){external.href=p.webUrl;external.hidden=false}else{external.removeAttribute('href');external.hidden=true}
+  clearTimeout(appLoadTimer);appLoadToken++;
+  const token=appLoadToken;
+  frame.onload=null;frame.src='about:blank';
+  fallback.hidden=true;fallback.innerHTML='';
+  if(p.webUrl){
+    frame.hidden=false;loading.hidden=false;
+    frame.onload=()=>{if(token===appLoadToken)loading.hidden=true};
+    frame.src=p.webUrl;
+    appLoadTimer=setTimeout(()=>{if(token===appLoadToken&&!loading.hidden){loading.innerHTML='<b>Витрина загружается дольше обычного</b><small>Можно открыть её отдельно в новой вкладке.</small>'}},14000);
+  }else{
+    frame.hidden=true;loading.hidden=true;
+    const telegram=p.url?`<a class="btn btn-main" href="${esc(p.url)}" target="_blank" rel="noopener">Открыть в Telegram ↗</a>`:'';
+    fallback.innerHTML=`<div class="app-empty-inner"><div class="app-empty-mark">✦</div><h3>Веб-демо скоро появится</h3><p>Веб-демо этой витрины скоро появится на сайте — сейчас её можно протестировать напрямую в Telegram.</p>${telegram}</div>`;
+    fallback.hidden=false;
+  }
+  openModal('m-app');
+}
+
 /* ---------- modals ---------- */
 let openId=null,lastFocus=null;const firstOpen={};
 function closeModals(instant){
-  if(!openId)return;const m=document.getElementById(openId);openId=null;
+  if(!openId)return;
+  if(openId==='m-app'){clearTimeout(appLoadTimer);appLoadToken++;const frame=$('#appFrame');if(frame){frame.onload=null;frame.src='about:blank';frame.hidden=false}const loading=$('#appLoading');if(loading)loading.hidden=false;const fallback=$('#appFallback');if(fallback){fallback.hidden=true;fallback.innerHTML=''}}
+  const m=document.getElementById(openId);openId=null;
   const done=()=>{m.classList.remove('on','out');if(!openId)document.documentElement.classList.remove('lock')};
   if(instant||REDUCE)done();else{m.classList.add('out');setTimeout(done,250)}
   try{lastFocus&&lastFocus.focus()}catch{}
@@ -3127,6 +3408,7 @@ async function sweep(){
 }
 async function typeInto(el,text,ms){el.value='';for(let i=1;i<=text.length;i++){el.value=text.slice(0,i);await sleep(REDUCE?0:ms)}}
 document.addEventListener('click',e=>{
+  const app=e.target.closest('[data-app-open]');if(app){e.preventDefault();openProjectApp(app.dataset.appOpen);return}
   const o=e.target.closest('[data-open]');if(o){e.preventDefault();openModal(o.dataset.open);return}
   if(e.target.closest('[data-close]')||(e.target.classList&&e.target.classList.contains('modal')))closeModals();
 });
