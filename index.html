@@ -2795,7 +2795,7 @@ const TG='galk_b2b';
 const tgUrl=t=>`https://t.me/${TG}?text=${encodeURIComponent(t)}`;
 // Вставьте сюда URL опубликованного Cloudflare Worker (инструкция — BOT_SETUP.md).
 // Токен Telegram-бота хранится только в Worker Secrets и никогда не попадает в HTML.
-const LEAD_API_URL='https://YOUR-WORKER.workers.dev';
+const LEAD_API_URL='https://galk-leads.rewortoo666.workers.dev';
 const LEAD_API_CONFIGURED=/^https:\/\/[a-z0-9.-]+\.workers\.dev(?:\/.*)?$/i.test(LEAD_API_URL)&&!LEAD_API_URL.includes('YOUR-WORKER');
 async function sendLeadToBot(payload){
   if(!LEAD_API_CONFIGURED)throw new Error('lead-endpoint-not-configured');
