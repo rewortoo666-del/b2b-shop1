@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://galk-b2b.ru/sitemap.xml
