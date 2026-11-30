@@ -2356,6 +2356,14 @@ table.mx{min-width:680px} .mx thead th{background:#211536;color:#F2EAFF}.mx .pic
   <link rel="canonical" href="https://galk-b2b.ru/">
   <meta property="og:url" content="https://galk-b2b.ru/">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://galk-b2b.ru/#organization","name":"GALK B2B","url":"https://galk-b2b.ru/","description":"Агентство цифровой разработки: Telegram Mini App витрины, B2B-сайты, Telegram-боты и ИИ-помощники продаж для автоматизации оптовых продаж.","sameAs":["https://t.me/galk_b2b"],"knowsAbout":["Разработка Telegram Mini App витрин","Создание B2B-сайтов и интернет-магазинов","Разработка Telegram-ботов","ИИ-автоматизация продаж","Автоматизация оптовых продаж"],"contactPoint":{"@type":"ContactPoint","contactType":"sales","url":"https://t.me/galk_b2b","availableLanguage":["Russian"]},"hasOfferCatalog":{"@type":"OfferCatalog","name":"Услуги GALK B2B","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Разработка ТГ-витрин (Telegram Mini App)","serviceType":"Разработка Telegram Mini App","description":"Создание витрины каталога в Telegram с категориями, режимами цен, корзиной и отправкой заказов менеджеру."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Создание B2B-сайтов и интернет-магазинов","serviceType":"Разработка B2B-сайтов и интернет-магазинов","description":"Создание адаптивных сайтов и каталогов для оптовых продаж, с заявками и интеграцией с Telegram."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Разработка Telegram-ботов под ключ","serviceType":"Разработка Telegram-ботов","description":"Разработка Telegram-ботов для автоматизации общения с клиентами и обработки заявок бизнеса."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Создание и внедрение ИИ-менеджера продаж","serviceType":"Внедрение ИИ-помощника продаж","description":"Настройка ИИ-помощника для разбора текстовых и голосовых заказов, расчёта сумм и подготовки накладных."}}]}},{"@type":"FAQPage","@id":"https://galk-b2b.ru/#faq","url":"https://galk-b2b.ru/#faq","name":"Частые вопросы о разработке GALK B2B","mainEntity":[{"@type":"Question","name":"Сколько стоит запуск и что платить потом?","acceptedAnswer":{"@type":"Answer","text":"Mini App стоит от 9 900 ₽, сайт под ключ от 35 000 ₽, ИИ-помощник 20 000 ₽. Для любого тарифа Mini App дальше идёт подписка на сервер и обслуживание: 3 500 ₽ в месяц."}},{"@type":"Question","name":"За какое время запустите?","acceptedAnswer":{"@type":"Answer","text":"Витрина Mini App готова за 1–4 рабочих дня, сайт за 4–7. Срок зависит от тарифа и состояния вашего прайса."}},{"@type":"Question","name":"Можно платить частями?","acceptedAnswer":{"@type":"Answer","text":"Для тарифа B2B Комбайн и для сайтов под ключ доступна оплата 50/50."}},{"@type":"Question","name":"Как оформляем оплату?","acceptedAnswer":{"@type":"Answer","text":"Работаем официально: по договору или с чеком. Расчёты только в рублях."}},{"@type":"Question","name":"Как обновлять цены?","acceptedAnswer":{"@type":"Answer","text":"Загружаете прайс или подключаете канал. В тарифах «Опт & Ритейл» и выше цены пересчитываются по курсу в один клик. В «B2B Комбайне» посты из канала разбираются автоматически."}},{"@type":"Question","name":"Что получает менеджер?","acceptedAnswer":{"@type":"Answer","text":"Готовую заявку в личные сообщения Telegram: список позиций, количество и сумму. С ИИ-помощником он ещё и разбирает заказы, написанные текстом или голосом."}}]}]}</script>
+
+<style id="galk-telegram-lead-status">
+.lead-status{display:grid;gap:10px;font-size:14px;line-height:1.5;color:var(--mu)}
+.lead-status:empty{display:none}
+.lead-status.is-success{padding:13px 15px;border-radius:13px;border:1px solid rgba(61,220,151,.38);background:rgba(61,220,151,.08);color:var(--ok)}
+.lead-status.is-error{padding:13px 15px;border-radius:13px;border:1px solid rgba(255,123,123,.32);background:rgba(255,123,123,.06)}
+#form button[type=submit]:disabled{opacity:.72;cursor:wait;transform:none}
+</style>
 </head>
 <body>
 
@@ -2627,7 +2635,7 @@ table.mx{min-width:680px} .mx thead th{background:#211536;color:#F2EAFF}.mx .pic
   <div class="wrap two" style="gap:clamp(24px,5vw,64px)">
     <div class="ct-l">
       <h2>Расскажите про ваш прайс — вернёмся с расчётом</h2>
-      <p class="lede">Заявка откроется в Telegram с готовым текстом, останется нажать «Отправить».</p>
+      <p class="lede">После отправки формы заявка автоматически придёт менеджеру в Telegram. Мы свяжемся с вами по указанному контакту.</p>
       <a class="big" href="https://t.me/galk_b2b" target="_blank" rel="noopener">@galk_b2b</a>
       <span class="pill">Договор или чек. Оплата в рублях, 50/50 для крупных тарифов</span>
     </div>
@@ -2746,6 +2754,7 @@ table.mx{min-width:680px} .mx thead th{background:#211536;color:#F2EAFF}.mx .pic
       <form class="chat-in" id="aiForm" autocomplete="off"><input class="in" id="aiIn" placeholder="Напишите заказ, например: 5 айфонов 15 и 2 аирподс" aria-label="Сообщение"><button type="button" class="ib mic" id="aiMic" hidden aria-label="Надиктовать"><svg class="icon" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="btn btn-main send" aria-label="Отправить"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
     </div>
     <p class="note" style="margin-top:12px">Цены берутся из каталога, который вы собрали в тесте витрины. В демо разбор идёт по простым правилам прямо в браузере, а в проекте это нейросеть, настроенная на ваш прайс.</p>
+    <div class="cta-row" style="margin-top:14px"><button class="btn btn-main" id="aiLeadCta" type="button">Обсудить внедрение ИИ-помощника ↗</button></div>
   </div>
 </div></div>
 
@@ -2784,6 +2793,20 @@ const nf=new Intl.NumberFormat('ru-RU');
 const rub=n=>nf.format(Math.round(n)).replace(/ /g,' ')+' ₽';
 const TG='galk_b2b';
 const tgUrl=t=>`https://t.me/${TG}?text=${encodeURIComponent(t)}`;
+// Вставьте сюда URL опубликованного Cloudflare Worker (инструкция — BOT_SETUP.md).
+// Токен Telegram-бота хранится только в Worker Secrets и никогда не попадает в HTML.
+const LEAD_API_URL='https://YOUR-WORKER.workers.dev';
+const LEAD_API_CONFIGURED=/^https:\/\/[a-z0-9.-]+\.workers\.dev(?:\/.*)?$/i.test(LEAD_API_URL)&&!LEAD_API_URL.includes('YOUR-WORKER');
+async function sendLeadToBot(payload){
+  if(!LEAD_API_CONFIGURED)throw new Error('lead-endpoint-not-configured');
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+  try{
+    const res=await fetch(LEAD_API_URL,{method:'POST',mode:'cors',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,site:'GALK B2B',page:location.href,submittedAt:new Date().toISOString()}),signal:controller.signal});
+    const data=await res.json().catch(()=>({}));
+    if(!res.ok||!data.ok)throw new Error(data.error||'lead-send-failed');
+    return data;
+  }finally{clearTimeout(timer)}
+}
 const ico=(d)=>`<svg class="icon" viewBox="0 0 24 24">${d}</svg>`;
 const CHEV=ico('<path d="m6 9 6 6 6-6"/>');
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
@@ -2990,6 +3013,7 @@ function aiRun(){}
   feed.addEventListener('click',e=>{const b=e.target.closest('[data-ai]');if(!b)return;b.parentElement.querySelectorAll('button').forEach(x=>x.disabled=true);
     if(b.dataset.ai==='ok')send('Подтверждаю');else{inp.focus();say('Конечно, что ещё добавить?')}});
   $('#aiReset').onclick=()=>{chain=chain.then(async()=>{feed.innerHTML='';ord.clear();await say('Начнём заново. Что заказываем?',false,400)})};
+  $('#aiLeadCta').addEventListener('click',()=>selectTariff(D.addons[0].tariffOptionValue,'Хочу обсудить внедрение ИИ-помощника менеджера для моего бизнеса.'));
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(SR){const mic=$('#aiMic');mic.hidden=false;let rec;
     mic.onclick=()=>{if(rec){rec.stop();return}
@@ -3176,24 +3200,42 @@ const FAQ=[
 ];
 $('#faqL').innerHTML=FAQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 
-/* ---------- form ---------- */
+/* ---------- form -> protected Telegram bot endpoint ---------- */
 (function(){
+  const form=$('#form');
   $('#fSvc').innerHTML=SVC.map(o=>`<option>${esc(o)}</option>`).join('');$('#fSvc').value=SVC[1];
   const KEY='galk-draft';
   try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');if(d.n)$('#fName').value=d.n;if(d.c)$('#fContact').value=d.c;if(d.ch)$('#fCh').value=d.ch}catch{}
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({n:$('#fName').value,c:$('#fContact').value,ch:$('#fCh').value}))}catch{}};
   ['fName','fContact','fCh'].forEach(i=>$('#'+i).addEventListener('input',save));
-  $('#form').addEventListener('submit',e=>{
-    e.preventDefault();
+  // Honeypot для простых автоматических спам-ботов.
+  const hp=document.createElement('input');hp.type='text';hp.name='website';hp.id='fWebsite';hp.tabIndex=-1;hp.autocomplete='off';hp.setAttribute('aria-hidden','true');hp.style.cssText='position:absolute;left:-10000px;width:1px;height:1px;opacity:0';form.append(hp);
+  const submit=form.querySelector('[type="submit"]');
+  const status=document.createElement('div');status.className='lead-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');form.append(status);
+  let sending=false,sent=false;
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();if(sending||sent)return;
     const n=$('#fName').value.trim(),c=$('#fContact').value.trim();let bad=false;
-    const chk=(el,er,ok,msg)=>{el.setAttribute('aria-invalid',!ok);$(er).textContent=ok?'':msg;if(!ok)bad=true};
+    const chk=(el,er,ok,msg)=>{el.setAttribute('aria-invalid',String(!ok));$(er).textContent=ok?'':msg;if(!ok)bad=true};
     chk($('#fName'),'#eName',n.length>=2,'Напишите, как к вам обращаться');
-    chk($('#fContact'),'#eContact',/^@?[a-zA-Z0-9_]{4,}$/.test(c)||/t\.me\//.test(c)||c.replace(/\D/g,'').length>=10,'Укажите @username в Telegram или телефон с кодом');
+    chk($('#fContact'),'#eContact',/^@?[a-zA-Z0-9_]{4,}$/.test(c)||/t\.me\//i.test(c)||c.replace(/\D/g,'').length>=10,'Укажите @username в Telegram или телефон с кодом');
     if(bad)return;
     const id='GALK-'+Math.random().toString(36).slice(2,6).toUpperCase();
-    const txt=['Здравствуйте! Заявка '+id+' с сайта GALK B2B:','Имя: '+n,'Контакт: '+c,'Что нужно: '+$('#fSvc').value,$('#fCh').value.trim()&&'Канал или сайт: '+$('#fCh').value.trim(),$('#fCom').value.trim()&&'Комментарий: '+$('#fCom').value.trim()].filter(Boolean).join('\n');
-    $('#formCard').innerHTML=`<div class="ok-box"><h3>Заявка ${id} готова</h3><p class="mu">Нажмите кнопку, Telegram откроется с готовым текстом. Останется отправить сообщение.</p><div class="bubble">${esc(txt)}</div><div class="cta-row"><a class="btn btn-main" href="${tgUrl(txt)}" target="_blank" rel="noopener">Отправить в @${TG}</a><button class="btn" id="cpLead">Скопировать текст</button></div></div>`;
-    $('#cpLead').onclick=()=>copy(txt);
+    const service=$('#fSvc').value,channel=$('#fCh').value.trim(),comment=$('#fCom').value.trim();
+    const txt=['Здравствуйте! Заявка '+id+' с сайта GALK B2B:','Имя: '+n,'Контакт: '+c,'Что нужно: '+service,channel&&'Канал или сайт: '+channel,comment&&'Комментарий: '+comment].filter(Boolean).join('\n');
+    sending=true;submit.disabled=true;submit.textContent='Отправляем в Telegram…';status.className='lead-status';status.textContent='Передаём заявку защищённому обработчику…';
+    try{
+      await sendLeadToBot({type:'website-form',leadId:id,name:n,contact:c,service,channel,comment,website:hp.value});
+      sent=true;status.className='lead-status is-success';status.textContent=`Заявка ${id} отправлена. Уведомление уже доставлено менеджеру в Telegram — он свяжется с вами по указанному контакту.`;
+      submit.textContent='Заявка отправлена ✓';
+      try{localStorage.removeItem(KEY)}catch{}
+    }catch(err){
+      console.warn('GALK lead delivery:',err);
+      status.className='lead-status is-error';
+      const msg=document.createElement('span');msg.textContent=LEAD_API_CONFIGURED?'Не удалось доставить заявку автоматически. Отправьте её через Telegram — текст уже подготовлен.':'Автоотправка ещё не подключена. Пока можно отправить заявку менеджеру вручную через Telegram.';
+      const a=document.createElement('a');a.className='btn btn-main btn-sm';a.href=tgUrl(txt);a.target='_blank';a.rel='noopener';a.textContent='Отправить в @'+TG;
+      status.replaceChildren(msg,a);submit.disabled=false;submit.textContent='Повторить отправку';
+    }finally{sending=false}
   });
 })();
 
@@ -3240,8 +3282,15 @@ function closeChat(){$('#chat').classList.remove('on');$('#fab').setAttribute('a
   ];
   const msgs=$('#msgs');
   const add=(c,h)=>{const d=document.createElement('div');d.className='m '+c;d.innerHTML=h;msgs.append(d);msgs.scrollTop=msgs.scrollHeight};
-  const handoff=q=>`<br><a href="${tgUrl('Здравствуйте! Вопрос с сайта GALK B2B: '+q)}" target="_blank" rel="noopener">Передать вопрос менеджеру в Telegram</a>`;
+  const handoff=q=>`<br><a href="#contact" data-manager-handoff="${esc(String(q).replace(/\s+/g,' ').trim())}">Передать вопрос менеджеру</a>`;
   const ask=q=>{add('u',esc(q));const hit=KB.find(k=>k[0].test(q));setTimeout(()=>add('a',hit?esc(hit[1])+handoff(q):'Это лучше обсудить с менеджером, он ответит по вашему случаю.'+handoff(q)),350)};
+  $('#msgs').addEventListener('click',e=>{
+    const a=e.target.closest('[data-manager-handoff]');if(!a)return;e.preventDefault();
+    $('#fCom').value='Вопрос из онлайн-чата: '+(a.dataset.managerHandoff||'Нужна консультация менеджера');
+    closeChat();document.getElementById('contact').scrollIntoView({behavior:'smooth',block:'start'});
+    setTimeout(()=>$('#fName').focus({preventScroll:true}),500);
+    toast('Оставьте имя и контакт — заявка придёт менеджеру в Telegram');
+  });
   add('a','Здравствуйте! Отвечу на вопросы про тарифы, сроки и оплату.');
   const Q=['Какой тариф выбрать?','Сроки запуска','Как оплачивать?','Что делает ИИ-помощник?'];
   $('#chatQ').innerHTML=Q.map(q=>`<button class="chip" type="button">${q}</button>`).join('');
