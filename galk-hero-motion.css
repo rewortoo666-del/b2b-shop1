@@ -1,0 +1,48 @@
+/* FLOW motion: static original geometry + compositor-only movement. */
+#hero .phone-wrap,#hero .phone-wrap .phone,#hero .ec-signal{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important}
+#hero .phone-wrap{--mx:0;--my:0;transition:transform .32s cubic-bezier(.2,.7,.25,1)!important}
+#hero .phone-wrap .phone{transition:none!important}
+#hero .ec-signal{translate:0 0;rotate:0deg;animation:none!important;transition:none!important}
+#hero .phone-wrap,#hero .ec-signal,#hero .hq-item{will-change:auto!important}
+/* No animated shadows, blur, size, top/left or gradient. Individual translate/rotate
+   preserve the exact FLOW perspective transform. */
+@keyframes flow-float-panel{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes flow-float-rate{0%,100%{translate:0 0;rotate:-2deg}25%{translate:8px -13px;rotate:0deg}50%{translate:3px -22px;rotate:2deg}75%{translate:-6px -9px;rotate:0deg}}
+@keyframes flow-float-order{0%,100%{translate:0 0;rotate:2deg}25%{translate:-7px 10px;rotate:0deg}50%{translate:-3px 20px;rotate:-2deg}75%{translate:7px 8px;rotate:0deg}}
+@keyframes flow-float-soft{0%,100%{translate:0 -3px}50%{translate:0 7px}}
+@keyframes flow-float-quick{0%,100%{translate:0 0}50%{translate:0 -5px}}
+/* Motion in Auto remains visible even if the global adaptive mode chooses lite.
+   Explicit Lite, OS reduced motion, hidden tabs and open dialogs take priority. */
+@media (prefers-reduced-motion:no-preference){
+ html[data-hero-motion=full] #hero .phone-wrap{animation-name:flow-float-panel!important;animation-duration:6.4s!important;animation-timing-function:ease-in-out!important;animation-iteration-count:infinite!important}
+ html[data-hero-motion=full] #hero .ec-signal.a{animation-name:flow-float-rate!important;animation-duration:5.8s!important;animation-delay:-.7s!important;animation-timing-function:ease-in-out!important;animation-iteration-count:infinite!important}
+ html[data-hero-motion=full] #hero .ec-signal.b{animation-name:flow-float-order!important;animation-duration:6.7s!important;animation-delay:-2.1s!important;animation-timing-function:ease-in-out!important;animation-iteration-count:infinite!important}
+ html[data-hero-motion=soft] #hero .ec-signal{animation-name:flow-float-soft!important;animation-duration:5s!important;animation-timing-function:ease-in-out!important;animation-iteration-count:infinite!important}
+ html[data-hero-motion=soft] #hero .ec-signal.b{animation-delay:-2.5s!important}
+ html[data-hero-motion=full] #hero .hq-item{animation-name:flow-float-quick!important;animation-duration:6s!important;animation-timing-function:ease-in-out!important;animation-iteration-count:infinite!important}
+ html[data-hero-motion=full] #hero .hq-item:nth-child(2){animation-delay:-1s!important}
+ html[data-hero-motion=full] #hero .hq-item:nth-child(3){animation-delay:-2s!important}
+ html[data-hero-motion=full]:not(.fx-hidden):not(.galk-dialog-active):not(.lock) #hero:not(.off):not(.fx-off) :is(.phone-wrap,.ec-signal,.hq-item){will-change:translate!important}
+ html[data-hero-motion=soft]:not(.fx-hidden):not(.galk-dialog-active):not(.lock) #hero:not(.off):not(.fx-off) .ec-signal{will-change:translate!important}
+}
+/* Higher specificity prevents older animation shorthands from accidentally overriding pause. */
+html.fx-hidden #hero :is(.phone-wrap,.ec-signal,.hq-item),html.galk-dialog-active #hero :is(.phone-wrap,.ec-signal,.hq-item),html.lock #hero :is(.phone-wrap,.ec-signal,.hq-item),#hero.off :is(.phone-wrap,.ec-signal,.hq-item),#hero.fx-off :is(.phone-wrap,.ec-signal,.hq-item){animation-play-state:paused!important;will-change:auto!important}
+@media(max-width:850px){
+ #hero .phone-wrap,#hero .phone-wrap .phone{transform:none!important}
+ #hero .ec-signal{display:flex!important;scale:1!important;gap:6px;padding:7px 8px;border-radius:10px;z-index:7;transform:none!important;max-width:48%}
+ #hero .ec-signal i{width:24px;height:24px;font-size:13px;border-radius:7px;flex-shrink:0}
+ #hero .ec-signal b{font-size:9px}#hero .ec-signal small{font-size:8px}
+ #hero .ec-signal.a{right:7px;top:15%}#hero .ec-signal.b{left:7px;bottom:15%}
+ html[data-hero-motion] #hero .phone-wrap,html[data-hero-motion] #hero .hq-item{animation-name:none!important}
+ html[data-hero-motion=full] #hero .ec-signal{animation-name:flow-float-soft!important}
+}
+@media(max-width:420px){#hero .ec-signal.a{right:4px}#hero .ec-signal.b{left:4px}#hero .ec-signal{padding:5px;gap:4px}}
+@media(prefers-reduced-motion:reduce){#hero :is(.phone-wrap,.phone,.ec-signal,.hq-item){animation:none!important;translate:none!important;rotate:none!important;transition:none!important;will-change:auto!important}}
+/* On narrow screens the two floating callouts have their own lane, not over the shop UI. */
+@media(max-width:850px){
+ #hero .phone-wrap{height:auto!important;min-height:0!important;padding-top:42px!important;padding-bottom:82px!important}
+ #hero .ec-signal.a{top:auto;bottom:30px;right:9px}
+ #hero .ec-signal.b{top:auto;bottom:30px;left:9px}
+ #hero .ec-signal{max-width:48%;white-space:normal}
+ #hero .ec-signal span{white-space:normal}
+}

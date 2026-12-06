@@ -1,0 +1,68 @@
+/* Clean Chrome: one continuous bevel per card. No offset hard-outline shadows. */
+#try .d21-card,#features .f21-card{
+ box-shadow:inset 0 0 17px #9951e733,0 0 19px #7930c740,0 12px 24px #0009!important;
+}
+#cases .v8-case,#reviews .v9-e-card,#seo-services .seo-service-link,#about :is(.cn,.tm),#process :is(.tl,.st),#reviews .v8-proof,#faq .faq,#final .fin,#contact #formCard{
+ box-shadow:inset 0 1px 2px #eacbff65,inset 0 -3px 7px #ab60fa35,0 0 12px #7930c733,0 9px 23px #0007!important;
+}
+/* Matching clean depth on the smaller benefit cards; preserve the FLOW phone itself. */
+#hero .hq-item{
+ box-shadow:inset 0 2px 2px #efceff8c,inset 2px 0 8px #b47bff55,inset 0 -6px 9px #8b37e33a,0 9px 22px #0009,0 0 12px #a252ff33!important;
+}
+#story .s19-step{
+ box-shadow:inset 0 0 12px #9257e33a,inset 0 1px 2px #e4bcff36,0 8px 17px #0009!important;
+}
+#story .s19-step.active{
+ box-shadow:inset 0 0 18px #9f4dff40,inset 0 0 0 1px #e5c4ff95,0 0 19px #9c3dff7a,0 8px 17px #0009!important;
+}
+#ai-live .ultra-ai-points>div{
+ box-shadow:0 7px 17px #0009,inset 0 1px 5px #f0cbff30,inset 0 -3px 7px #8d36e64a,0 0 14px #9a36ff20!important;
+}
+#try .d21-display{
+ box-shadow:0 0 0 1px #b780ee36,inset 0 0 0 2px #150c23,0 5px 13px #0008!important;
+}
+
+/* HOVER EDITION: one compositor transition for the complete card, no idle floating.
+   The existing glass layers are untouched. The JS hit area stays fixed at rest. */
+html[data-card-motion] main :is(#hero,#try,#story,#ai-live,#features,#tariffs,#cases,#about,#process,#reviews,#faq,#final,#seo-services,#contact) .gm-lift,
+html[data-card-motion] main .v8-trust-strip .gm-lift{
+ --gm-rise:9px;
+ --gm-duration:270ms;
+ --gm-ease:cubic-bezier(.22,.75,.22,1);
+ animation:none!important;
+ translate:none!important;
+ transform:none!important;
+ filter:none!important;
+ will-change:auto!important;
+ transition:translate var(--gm-duration) var(--gm-ease)!important;
+}
+html[data-card-motion] main :is(#try,#cases) .gm-lift{--gm-rise:12px}
+html[data-card-motion] main :is(#story,#ai-live,#about,#process,#faq,#contact) .gm-lift,
+html[data-card-motion] main #cases .case.gm-lift,
+html[data-card-motion] main .v8-trust-strip .gm-lift{--gm-rise:5px}
+html[data-card-motion] main #tariffs .subscription-card.gm-lift{--gm-rise:6px}
+/* Positioning is only added to elements which were static. */
+.gm-position{position:relative}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ html[data-card-motion=on] main :is(#hero,#try,#story,#ai-live,#features,#tariffs,#cases,#about,#process,#reviews,#faq,#final,#seo-services,#contact) .gm-lift.gm-over,
+ html[data-card-motion=on] main .v8-trust-strip .gm-lift.gm-over{
+  translate:0 calc(-1 * var(--gm-rise))!important;
+  z-index:5;
+ }
+ html[data-card-motion=on] main .gm-lift.gm-moving{will-change:translate!important}
+}
+html[data-card-motion=on][data-fx=lite] main :is(#hero,#try,#story,#ai-live,#features,#tariffs,#cases,#about,#process,#reviews,#faq,#final,#seo-services,#contact) .gm-lift,
+html[data-card-motion=on][data-fx=lite] main .v8-trust-strip .gm-lift{--gm-rise:5px;--gm-duration:200ms}
+/* Remove old hover shadow/filter overrides where they painted an extra edge. */
+#try .d21-card.gm-lift:hover,#features .f21-card.gm-lift:hover{
+ box-shadow:inset 0 0 17px #9951e733,0 0 19px #7930c740,0 12px 24px #0009!important;
+}
+#ai-live .ultra-ai-points>div.gm-lift:hover{
+ box-shadow:0 7px 17px #0009,inset 0 1px 5px #f0cbff30,inset 0 -3px 7px #8d36e64a,0 0 14px #9a36ff20!important;
+}
+/* No sticky hover on touch, and no movement when system accessibility requests it. */
+@media(prefers-reduced-motion:reduce),(hover:none),(pointer:coarse){
+ html[data-card-motion] main .gm-lift{transition:none!important;translate:none!important;will-change:auto!important}
+}
+html[data-card-motion=off] main :is(#hero,#try,#story,#ai-live,#features,#tariffs,#cases,#about,#process,#reviews,#faq,#final,#seo-services,#contact) .gm-lift,
+html[data-card-motion=off] main .v8-trust-strip .gm-lift{transition:none!important;translate:none!important;will-change:auto!important}
