@@ -18,6 +18,8 @@
   document.addEventListener('click',e=>{
     const el=e.target instanceof Element?e.target.closest('a,button,[data-open],[data-t],[data-app-open]'):null;
     if(!el)return;
+    if(el.hash==='#electro'||el.id==='unlock'||el.id==='telegram'||el.dataset.action==='catalog')window.galkGoal('demo_catalog_open')
+    if(el.hash==='#ai-live'||el.dataset.action==='chat'||el.id==='manager')window.galkGoal('demo_ai_open')
     if(events[el.dataset.open])window.galkGoal(events[el.dataset.open]);
     if(el.hasAttribute('data-t'))window.galkGoal('tariff_select');
     if(el.hasAttribute('data-app-open'))window.galkGoal('portfolio_open');
