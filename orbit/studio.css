@@ -418,3 +418,13 @@ html body main>.sec{position:relative!important}
   html body #top{background:#080913!important;top:0!important;padding-top:4px!important;box-shadow:0 10px 24px #08091399!important}
  }
 }
+
+@media(min-width:761px){
+ #atmos canvas{animation:none}
+ #journey #pulse{pointer-events:none}
+ #journey .words{will-change:opacity}
+ #handset .trail{will-change:opacity,transform}
+ html.pc-compact #glints,html.pc-compact #handset .trail{display:none}
+ html.pc-compact #handset:before{content:none}
+ html.pc-compact #fab,html.pc-compact #top{backdrop-filter:none!important}
+}

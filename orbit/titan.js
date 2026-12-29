@@ -2,7 +2,15 @@ import pieces from './parts.js'
 import * as T from './three.module.min.js'
 export function build(canvas,refresh){
  const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'})
- renderer.setPixelRatio(Math.min(1.8,Math.max(1.3,devicePixelRatio*Math.min(1,innerHeight/1180))))
+ const gl=renderer.getContext()
+ const info=gl.getExtension('WEBGL_debug_renderer_info')
+ const driver=info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : ''
+ const software=/swiftshader|basic render|warp|llvmpipe|software/i.test(driver)
+ const desktop=innerWidth>760
+ const compact=desktop && (software || document.documentElement.dataset.fx==='lite')
+ const ratio=Math.min(1.8,Math.max(1.3,devicePixelRatio*Math.min(1,innerHeight/1180)))
+ renderer.setPixelRatio(compact ? .58 : desktop ? Math.min(1.4,devicePixelRatio) : ratio)
+ if(compact)document.documentElement.classList.add('pc-compact')
  renderer.setSize(1210,940,false)
  const world=new T.Scene(),camera=new T.PerspectiveCamera(Math.atan(470/1620)*360/Math.PI,1210/940,5,3200)
  camera.position.z=1620
@@ -43,7 +51,7 @@ export function build(canvas,refresh){
   s.lineTo(-a,-c+t);s.absarc(-a+t,-c+t,t,Math.PI,Math.PI*1.5)
   s.lineTo(a-t,-c);s.absarc(a-t,-c+t,t,Math.PI*1.5,Math.PI*2)
   s.lineTo(a,c-t);s.absarc(a-t,c-t,t,0,Math.PI/2)
-  return mesh(new T.ExtrudeGeometry(s,{depth:d-b*2,bevelEnabled:b>0,bevelThickness:b,bevelSize:b,bevelSegments:5,curveSegments:12}),m,x,y,z-d/2+b)
+  return mesh(new T.ExtrudeGeometry(s,{depth:d-b*2,bevelEnabled:b>0,bevelThickness:b,bevelSize:b,bevelSegments:compact?2:5,curveSegments:compact?5:12}),m,x,y,z-d/2+b)
  }
  slab(350,728,58,36,6,metal,0,0,0)
  const front=slab(344,722,55,4,1.9,ceramic,0,0,18)
@@ -96,7 +104,10 @@ export function build(canvas,refresh){
   }
   refresh()
  })
- return {color(c){panel.uniforms.tint.value.set(c).multiplyScalar(.53)},draw(y,z,x,parts){
+ return {economy(){
+   renderer.setPixelRatio(.58)
+   document.documentElement.classList.add('pc-compact')
+  },color(c){panel.uniforms.tint.value.set(c).multiplyScalar(.53)},draw(y,z,x,parts){
   glass.visible=support.visible=internals[0].visible=internals[1].visible=parts[0][0]<-1
   groups.forEach((g,i)=>{
    const [u,v,w,ry,rz]=parts[i]

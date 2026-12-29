@@ -1,5 +1,5 @@
-import {impulse} from './flux.js?v=spring'
-import {build} from './titan.js?v=inside'
+import {impulse} from './flux.js?v=pc2'
+import {build} from './titan.js?v=pc2'
 import path from './curves.js?v=inside'
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 const chapters=all('#journey .chapter'), docks=all('#journey .dock'), phone=$('#handset'), plane=$('#plane'), store=$('#store'), lock=$('#lock'),chat=$('#ultra-chat-stage'),progress=$('#position')
@@ -43,7 +43,7 @@ const stars=document.createElement('div')
 stars.id='glints'
 $('#atmos').append(stars)
 if(!reduced.matches){
- for(let i=0;i<64;i++){
+ for(let i=0;i<(mobile.matches?64:20);i++){
   const dot=document.createElement('i'),size=.7+Math.random()*1.7
   dot.style.cssText='left:'+Math.random()*100+'%;top:'+Math.random()*110+'%;width:'+size+'px;height:'+size+'px;--duration:'+(6+Math.random()*13)+'s;--phase:-'+Math.random()*15+'s'
   stars.append(dot)
@@ -57,7 +57,7 @@ addEventListener('pointermove',e=>{
  if(e.pointerType!=='mouse'||reduced.matches||scrollY>stop||e.target.closest?.('#handset'))return
  dx=e.clientX/innerWidth-.5;dy=e.clientY/innerHeight-.5;queue()
 },{passive:true})
-let past=false,arrival=null
+let past=false
 let torque=0,speed=0,previousPosition=null,grip=null,handAngle=0,inertia=0,ignoreClick=false
 let frame=0,model,dirty=true,coords=[],start=0,stop=0,last=0,scrollPos=scrollY,flip=0,flipTarget=0,drag=0,screen='',spin=null
 function queue(){if(!frame)frame=requestAnimationFrame(render)}
@@ -79,13 +79,22 @@ function measure(){
  invalidate()
 }
 const angles=[-27,-360,-720,-900,-1080,-1440,-1800],tilts=[10,0,0,-11,0,0,0],pitch=[-6,0,0,-6,0,0,0]
+let lag=0
+let lastPulse=0
+let pendingFrame=false
 function render(time){
+ const elapsed=time-last
+ if(pendingFrame && !mobile.matches && !document.hidden && elapsed<100 && !document.documentElement.classList.contains('pc-compact')){
+  lag=Math.max(0,lag+(elapsed>19 ? 1 : -.5))
+  if(lag>=8){
+   model?.economy()
+   dirty=true
+  }
+ }
+ pendingFrame=false
  frame=0
  const dt=Math.min(48,time-last||16);last=time
  const reduce=reduced.matches,small=mobile.matches
- if(arrival===null)arrival=time
- const enter=reduce||scrollY>35?0:Math.pow(1-clamp((time-arrival)/900),3)
- if(enter>.001)queue()
  if(spin){
   let k=clamp((time-spin.time)/spin.ms)
   window.scrollTo({top:mix(spin.from,spin.to,ease(k)),behavior:'instant'})
@@ -152,7 +161,7 @@ function render(time){
  const kick=torque*moving
  const thrust=reduce?0:Math.sin(t*2*Math.PI)*moving
  const dir=i%2?1:-1
- const x=enter*(small?21:48)+mix(a.x,b.x,t)+kick*dir*(small?.4:1.75)+thrust*dir*(small?12:innerWidth*.038)+(small?expansion*4:0)+(small?moving*innerWidth*.38*(i%2===0?1:-1):0)
+ const x=mix(a.x,b.x,t)+kick*dir*(small?.4:1.75)+thrust*dir*(small?12:innerWidth*.038)+(small?expansion*4:0)+(small?moving*innerWidth*.38*(i%2===0?1:-1):0)
  const y=small?mix(a.y,b.y,ease(clamp((phase-.12)/.76)))-scrollPos:mix(a.y-a.at,b.y-b.at,t)-Math.max(0,out)+moving*innerHeight*.008+thrust*innerHeight*.048
  const base=mix(a.h,b.h,t)/736
  const scale=mix(base,Math.min(base*.92,(small?innerWidth*.93:flowWidth)/1040),expansion)*(1-moving*(small?.56:.16)+Math.sin(t*2*Math.PI)*.042)
@@ -160,11 +169,11 @@ function render(time){
  const drift=reduce?0:mix(focus[i],focus[i+1],t)
  px+=(dx-px)*(1-Math.exp(-dt/130));py+=(dy-py)*(1-Math.exp(-dt/130))
  if(Math.abs(dx-px)+Math.abs(dy-py)>.006&&drift>.01)queue()
- const yaw=(-32*enter+kick*1.6+(i===0?handAngle*(1-t):0)+mix(angles[i],angles[i+1],t)+flip*(i===2?t:i===3?1-t:0)-drag*28+drift*px*14)*rad
- const roll=(8*enter+mix(tilts[i],tilts[i+1],t)+dir*thrust*14+kick*dir*.85)*rad
+ const yaw=(kick*1.6+(i===0?handAngle*(1-t):0)+mix(angles[i],angles[i+1],t)+flip*(i===2?t:i===3?1-t:0)-drag*28+drift*px*14)*rad
+ const roll=(mix(tilts[i],tilts[i+1],t)+dir*thrust*14+kick*dir*.85)*rad
  const tilt=(mix(pitch[i],pitch[i+1],t)+moving*14+thrust*12+drift*py*10)*rad
  stars.style.transform='translate3d('+px*18+'px,'+py*12+'px,0)'
- phone.style.setProperty('--energy',.53+moving*.46)
+ if(small)phone.style.setProperty('--energy',.53+moving*.46)
  trail.style.opacity=moving*.85
  trail.style.transform='translateX('+((a.x-b.x)*moving*.24)+'px) rotate(-12deg) scaleX('+(1+moving*.35)+')'
  phone.style.visibility=y+scale*440<0?'hidden':'visible'
@@ -172,7 +181,7 @@ function render(time){
  phone.style.transform='translate3d('+x+'px,'+y+'px,0) scale('+scale+')'
  plane.style.transform='rotateZ('+roll+'rad) rotateY('+yaw+'rad) rotateX('+(-tilt)+'rad)'
  const shown=split>.015
- phone.style.setProperty('--reveal',clamp((expansion-.45)/.45))
+ if(shown)plane.style.setProperty('--reveal',clamp((expansion-.45)/.45))
  const planeDepth=[20,31,3]
  layers.forEach((el,k)=>{
   const [u,v,w,ry,rz]=parts[k]
@@ -200,12 +209,16 @@ function render(time){
   }
   store.style.visibility=Math.cos(yaw)>0?'visible':'hidden'
  }
- impulse(x,y,scale,t,dir,small,reduce,timeRatio)
+ if(small || time-lastPulse>=15 || timeRatio<=0 || timeRatio>=1 || reduce){
+  impulse(x,y,scale,t,dir,small,reduce,timeRatio)
+  lastPulse=time
+ }
+ pendingFrame=Boolean(frame)
  $('#face').inert=!grip&&Math.cos(yaw)<0
  $('#backplate').inert=Math.cos(yaw)>=0
  progress.style.opacity=clamp(1-out/120)
  progress.style.setProperty('--p',((i+t+1)/7*100)+'%')
- progress.firstChild.textContent='0'+(j+1)
+ if(progress.firstChild.textContent!=='0'+(j+1))progress.firstChild.textContent='0'+(j+1)
  for(let n=0;n<chapters.length;n++){
   const w=words[n]
   const distance=Math.abs(i+t-n)
@@ -279,17 +292,12 @@ for(const event of ['touchstart','wheel','keydown'])addEventListener(event,()=>s
 addEventListener('resize',measure)
 const sizing=new ResizeObserver(measure)
 for(const el of [$('#journey'),...docks,...chapters])sizing.observe(el)
- document.fonts.ready.then(measure)
 measure()
-// Prime the embedded catalogue before the first turn. Keep it non-interactive until it faces the viewer.
-if(scrollY<20){
- store.inert=true
- store.classList.add('priming')
- requestAnimationFrame(()=>requestAnimationFrame(()=>{
-  if(screen==='lock')impulse(innerWidth*.78,innerHeight*.58,.5,.5,1,false,reduced.matches,.01)
-  setTimeout(()=>{store.classList.remove('priming');store.inert=screen!=='store';queue()},480)
- }))
-}
+// Recalculate the phone's position with the final font metrics before revealing the page.
+document.fonts.ready.then(() => {
+ measure()
+ requestAnimationFrame(() => window.dispatchEvent(new Event('galk-rendered')))
+})
 if(!reduced.matches){
  const ob=new IntersectionObserver(entries=>entries.forEach(e=>{
   if(e.isIntersecting){

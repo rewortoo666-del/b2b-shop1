@@ -3,7 +3,7 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)')
 const link=document.querySelector('#pulse'),g=link.getContext('2d')
 let density=1,clear=true
 function size(){
- density=min(devicePixelRatio,1.65)
+ density=innerWidth<=760 ? min(devicePixelRatio,1.65) : min(devicePixelRatio,1600/innerWidth,1000/innerHeight)
  link.width=Math.ceil(innerWidth*density);link.height=Math.ceil(innerHeight*density)
  g.setTransform(density,0,0,density,0,0)
 }
@@ -130,7 +130,7 @@ function draw(item,now){
 function tick(time){
  loop=0
  if(document.hidden)return
- if(time>previous||calm.matches){
+ if(time-previous>=15||calm.matches){
   const delta=min(50,time-previous)
   previous=time
   for(const el of active){
@@ -150,7 +150,7 @@ for(const [index,id] of ['try','features','tariffs','cases','process','faq','seo
  const head=document.querySelector('#'+id+' .sec-head')
  if(!head)continue
  const canvas=document.createElement('canvas')
- canvas.width=820;canvas.height=480;canvas.setAttribute('aria-hidden','true')
+ canvas.width=615;canvas.height=360;canvas.setAttribute('aria-hidden','true')
  canvas.className='flux-sculpture'
  head.classList.add('flux-heading')
  head.append(canvas)
