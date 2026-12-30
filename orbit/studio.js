@@ -1,4 +1,4 @@
-import {impulse} from './flux.js?v=ios4'
+import {impulse} from './flux.js?v=relay1'
 import {build} from './titan.js?v=ios4'
 import path from './curves.js?v=prism4'
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
@@ -58,7 +58,7 @@ addEventListener('pointermove',e=>{
  dx=e.clientX/innerWidth-.5;dy=e.clientY/innerHeight-.5;queue()
 },{passive:true})
 let past=false
-let torque=0,speed=0,previousPosition=null,grip=null,handAngle=0,inertia=0,ignoreClick=false
+let impact=0,torque=0,speed=0,previousPosition=null,grip=null,handAngle=0,inertia=0,ignoreClick=false
 let frame=0,model,dirty=true,coords=[],start=0,stop=0,last=0,scrollPos=scrollY,flip=0,flipTarget=0,drag=0,screen='',spin=null
 function queue(){if(!frame)frame=requestAnimationFrame(render)}
 function invalidate(){dirty=true;queue()}
@@ -140,8 +140,13 @@ function render(time){
  // A short impulse when the rim passes a node, followed by a damped rebound.
  const position=i+t
  if(previousPosition!==null&&!reduce&&Math.abs(position-previousPosition)<.48){
-  for(const node of [.075,.72]){
-   if((previousPosition-i-node)*(t-node)<0)speed+=Math.sign(position-previousPosition)*(node<.2?305:-175)
+  for(const node of [.12,.88]){
+   const before=previousPosition-i
+   const crossing=(before<node && t>=node)||(before>node && t<=node)
+   if(crossing){
+    impact=node<.5 ? -1 : 1
+    speed+=node<.5 ? 405 : -405
+   }
   }
  }
  previousPosition=position
@@ -161,10 +166,10 @@ function render(time){
   if(Math.abs(handAngle-goal)+Math.abs(inertia)<.18||reduce){handAngle=0;inertia=0}
   else queue()
  }
- const kick=torque*moving
+ const kick=torque*Math.min(1,moving*2.35)
  const thrust=reduce?0:Math.sin(t*2*Math.PI)*moving
  const dir=i%2?1:-1
- const x=mix(a.x,b.x,t)+kick*dir*(small?.4:1.75)+thrust*dir*(small?12:innerWidth*.038)+(small?expansion*4:0)+(small?moving*innerWidth*.204*(i%2===0?1:-1):0)
+ const x=mix(a.x,b.x,t)+kick*dir*(small?1.18:1.85)+thrust*dir*(small?12:innerWidth*.038)+(small?expansion*4:0)+(small?moving*innerWidth*.204*(i%2===0?1:-1):0)
  const y=-lift*(small?.4:Math.min(1,innerHeight/900))+(small?mix(a.y,b.y,ease(clamp((phase-.12)/.76)))-scrollPos:mix(a.y-a.at,b.y-b.at,t)-Math.max(0,out)+moving*innerHeight*.008+thrust*innerHeight*.032)
  const base=mix(a.h,b.h,t)/736
  const scale=mix(base,Math.min(base*.92,(small?innerWidth*.845:flowWidth)/1040),expansion)*(1-moving*(small?.39:.12)+Math.sin(t*2*Math.PI)*.042)
@@ -173,7 +178,7 @@ function render(time){
  px+=(dx-px)*(1-Math.exp(-dt/130));py+=(dy-py)*(1-Math.exp(-dt/130))
  if(Math.abs(dx-px)+Math.abs(dy-py)>.006&&drift>.01)queue()
  const yaw=(kick*1.6+(i===0?handAngle*(1-t):0)+mix(angles[i],angles[i+1],t)+flip*(i===2?t:i===3?1-t:0)-drag*28+drift*px*14)*rad
- const roll=(mix(tilts[i],tilts[i+1],t)+dir*(thrust*8+bank)+kick*dir*.58)*rad
+ const roll=(mix(tilts[i],tilts[i+1],t)+dir*(thrust*8+bank)+kick*dir*.82)*rad
  const tilt=(mix(pitch[i],pitch[i+1],t)+moving*11+thrust*8+drift*py*10)*rad
  stars.style.transform='translate3d('+px*18+'px,'+py*12+'px,0)'
  
@@ -184,6 +189,7 @@ function render(time){
  phone.style.transform='translate3d('+x+'px,'+y+'px,0) scale('+scale+')'
  plane.style.transform='rotateZ('+roll+'rad) rotateY('+yaw+'rad) rotateX('+(-tilt)+'rad)'
  const shown=split>.015
+ layers[0].style.visibility=!shown && Math.cos(yaw)<0 ? 'hidden' : 'visible'
  if(shown)plane.style.setProperty('--reveal',clamp((expansion-.45)/.45))
  const planeDepth=[20,31,3]
  layers.forEach((el,k)=>{
@@ -213,8 +219,11 @@ function render(time){
   $('#face').classList.toggle('catalog-pass',passing)
   store.style.visibility=!passing && Math.cos(yaw)>0?'visible':'hidden'
  }
- if(!(small && document.documentElement.classList.contains('pc-compact')) && (time-lastPulse>=(small?22:15) || timeRatio<=0 || timeRatio>=1 || reduce)){
-  impulse(x,y,scale,t,dir,small,reduce,timeRatio)
+ const compact=small && document.documentElement.classList.contains('pc-compact')
+ const pulsePeriod=compact ? 32 : small ? 22 : 15
+ if(time-lastPulse>=pulsePeriod || timeRatio<=0 || timeRatio>=1 || reduce || (torque===0 && impact!==0)){
+  impulse(x,y,scale,t,dir,small,reduce,timeRatio,impact,Math.min(1,Math.abs(kick)/7))
+  if(torque===0)impact=0
   lastPulse=time
  }
  pendingFrame=Boolean(frame)
@@ -421,3 +430,5 @@ const shipmentObserver = new IntersectionObserver(entries => {
  scanParcel()
 },{threshold:.35})
 shipmentObserver.observe(dispatchDemo)
+
+

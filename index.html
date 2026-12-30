@@ -4,7 +4,7 @@
 <meta charset="UTF-8"><style>@layer island;</style>
 <style>html{background:#07080d}</style>
 <link rel="preload" href="ultra-assets/brand.webp" as="image" fetchpriority="high">
-<link rel="modulepreload" href="orbit/studio.js?v=island">
+<link rel="modulepreload" href="orbit/studio.js?v=relay1">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Разработка Telegram Mini App и ТГ-витрин — GALK B2B</title>
 
@@ -120,7 +120,42 @@ html.galk-starting {overflow:hidden;scrollbar-gutter:auto}
 <noscript><style>#galk-start{display:none!important}</style></noscript>
 
 
-<link rel="stylesheet" href="orbit/lab.css?v=4"></head>
+<link rel="stylesheet" href="orbit/lab.css?v=relay1"><style>
+@layer island {
+  /* Keep the same sky visible through every chapter and the footer. */
+  html body main > section:is(#dispatch,#try,.sec,#solution-picker),html body > footer {
+    background:transparent!important;
+    box-shadow:none!important;
+    border-block:0!important;
+  }
+  html body main > section:is(#dispatch,#try,.sec,#solution-picker)::before,
+  html body main > section:is(#dispatch,#try,.sec,#solution-picker)::after {
+    content:none!important;
+  }
+  html body #try .lab-switch {margin-inline:auto!important}
+  html body #try .lab-story {
+    background:linear-gradient(125deg,#39365f99,#1d203ac9 65%,#21223bb5)!important;
+    border-color:#c8c2ff38!important;
+  }
+  html body main .sec :is(.f21-card,.price-card,.v8-case,.st,.tm,.faq details,.seo-service-link,.price-group,.ct-r,.rv-card,#formCard){
+    background:linear-gradient(125deg,#282945e6,#181a2dda)!important;
+    border-color:#cbc9ff36!important;
+    box-shadow:none!important;
+  }
+  html body main .sec :is(.price-card.featured,.price-card:hover,.v8-case:hover,.faq details[open],.seo-service-link:hover){
+    background:linear-gradient(130deg,#39385d,#22263e)!important;
+    border-color:#bdb2ff8a!important;
+  }
+  html body #contact :is(input,textarea,select){background-color:#17192b!important;border-color:#aaa8de55!important}
+  html body #contact :is(input,textarea,select):focus{border-color:#bcb0ff!important}
+  @media(max-width:760px){
+    html.pc-compact body #atmos{
+      background:radial-gradient(ellipse at 79% 50%,#322653,#161429 54%,#080911 94%)!important;
+    }
+  }
+}
+</style>
+</head>
 <body>
 <div id="galk-start" role="status" aria-label="Загружается GALK B2B">
   <div class="launch-mark" aria-hidden="true">
@@ -1423,5 +1458,5 @@ document.addEventListener('keydown',e=>{
 <script defer src="galk-dialogs.js"></script>
 <script defer src="galk-hero-motion.js"></script>
 <script defer src="galk-section-motion.js"></script>
-<script type="module" src="orbit/studio.js?v=island"></script><script defer src="orbit/chooser.js"></script><script defer src="orbit/lab.js?v=4"></script></body>
+<script type="module" src="orbit/studio.js?v=relay1"></script><script defer src="orbit/chooser.js"></script><script defer src="orbit/lab.js?v=4"></script></body>
 </html>

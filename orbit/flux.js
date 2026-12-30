@@ -53,7 +53,7 @@ function relay(points,row,progress,incoming,small){
  edge(a,[x,y],.82*strength)
  point(g,x,y,small?2.45:3.85,strength,incoming)
 }
-export function impulse(x,y,scale,t,dir,small,reduce,phase){
+export function impulse(x,y,scale,t,dir,small,reduce,phase,impact=0,strength=0){
  if(!clear){
   g.save()
   g.resetTransform()
@@ -64,13 +64,13 @@ export function impulse(x,y,scale,t,dir,small,reduce,phase){
  if(reduce||phase<=0||phase>=1||scale<.05)return
  clear=false
  const fade=sin(Math.PI*phase)**.65
- const width=min(innerWidth,1000)*(small?.58:.42)
+ const width=min(innerWidth,1000)*(small?.44:.42)
  const h=scale*330
  g.save();g.globalCompositeOperation='source-over'
  for(let side of [-1,1]){
-  const sign=dir*side, offset=sign*scale*123
+  const sign=dir*side, offset=sign*scale*158
   const incoming=side<0
-  const progress=(phase-(incoming?0:.46))/.54
+  const progress=incoming ? Math.min(1,phase/.27) : Math.max(0,(phase-.73)/.27)
   const head=incoming?max(0,1-progress):max(0,progress)
   g.strokeStyle=incoming?'#8cc6ff':'#9d87ff'
   g.lineWidth=.9
@@ -81,7 +81,7 @@ export function impulse(x,y,scale,t,dir,small,reduce,phase){
     const q=col/4,skew=(j-1.5)/1.5
     const px=x+offset+sign*width*(q*.95+.06*sin(j*14+col*1.6+t))
     const py=y+h*(skew*(.75+q*.5)+.28*sin(col*1.7+j*3+t*4)+side*.3*cos(t*5+col))
-    const intensity=(.18+.82*Math.exp(-((q-head)**2)*13))*fade
+    const intensity=(.28+.72*Math.exp(-((q-head)**2)*13))*fade
     row.push([px,py,intensity])
     const last=points[col-1],now=row[j]
     edge(row[j-1],now,.33*intensity)
@@ -90,6 +90,15 @@ export function impulse(x,y,scale,t,dir,small,reduce,phase){
    points.push(row)
   }
   for(const row of points)for(const [u,v,a] of row)point(g,u,v,(small?1.2:1.75)+1.55*a,a,side<0)
+  if(impact===side && strength>.025){
+   const contact=[x+offset,y]
+   g.strokeStyle=incoming?'#bceaff':'#dfceff'
+   g.lineWidth=small?1.5:2
+   for(const row of [1,2]){
+    edge(points[1][row],contact,.85*strength)
+   }
+   point(g,...contact,(small?3:4)+strength*3,strength,incoming)
+  }
   relay(points,1,progress,incoming,small)
   relay(points,2,(progress-.12)/.88,incoming,small)
  }
