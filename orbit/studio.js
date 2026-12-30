@@ -1,6 +1,6 @@
-import {impulse} from './flux.js?v=pc2'
-import {build} from './titan.js?v=pc2'
-import path from './curves.js?v=inside'
+import {impulse} from './flux.js?v=ios4'
+import {build} from './titan.js?v=ios4'
+import path from './curves.js?v=prism4'
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 const chapters=all('#journey .chapter'), docks=all('#journey .dock'), phone=$('#handset'), plane=$('#plane'), store=$('#store'), lock=$('#lock'),chat=$('#ultra-chat-stage'),progress=$('#position')
 const words=chapters.map(c=>c.querySelector('.words'))
@@ -15,7 +15,7 @@ function sample(u){
 const rad=Math.PI/180
 function waves(){
  const c=$('#atmos canvas'),ctx=c.getContext('2d')
- const resolution=Math.min(2,Math.max(1.35,innerWidth*devicePixelRatio/1720))
+ const resolution=mobile.matches ? .7 : Math.min(2,Math.max(1.35,innerWidth*devicePixelRatio/1720))
  c.width=2100*resolution;c.height=1240*resolution;ctx.scale(resolution,resolution)
  let seed=5
  const rand=()=>((seed=seed*16807%2147483647)/2147483647)
@@ -43,7 +43,7 @@ const stars=document.createElement('div')
 stars.id='glints'
 $('#atmos').append(stars)
 if(!reduced.matches){
- for(let i=0;i<(mobile.matches?64:20);i++){
+ for(let i=0;i<(mobile.matches?10:20);i++){
   const dot=document.createElement('i'),size=.7+Math.random()*1.7
   dot.style.cssText='left:'+Math.random()*100+'%;top:'+Math.random()*110+'%;width:'+size+'px;height:'+size+'px;--duration:'+(6+Math.random()*13)+'s;--phase:-'+Math.random()*15+'s'
   stars.append(dot)
@@ -70,8 +70,9 @@ function measure(){
   return {top:b.top+scrollY-70,x:r.x+r.width/2,h:r.height,y:r.top+scrollY+r.height/2,at:mobile.matches?r.top+scrollY+r.height/2-innerHeight*.51:b.top+scrollY-88}
  })
  flowWidth=flow.querySelector(".dock").clientWidth
- nativeW=Math.round(coords[1].h/736*328*1620/1600)
- nativeH=Math.round(coords[1].h/736*706*1620/1600)
+ // Keep the storefront on its original mobile layout at every phone angle.
+ nativeW=390
+ nativeH=Math.round(nativeW*706/328)
  store.style.width=nativeW+'px'
  store.style.height=nativeH+'px'
  start=coords[0].at
@@ -84,8 +85,8 @@ let lastPulse=0
 let pendingFrame=false
 function render(time){
  const elapsed=time-last
- if(pendingFrame && !mobile.matches && !document.hidden && elapsed<100 && !document.documentElement.classList.contains('pc-compact')){
-  lag=Math.max(0,lag+(elapsed>19 ? 1 : -.5))
+ if(pendingFrame && !document.hidden && elapsed<220 && !document.documentElement.classList.contains('pc-compact')){
+  lag=Math.max(0,lag+(elapsed>22 ? 1 : -.5))
   if(lag>=8){
    model?.economy()
    dirty=true
@@ -93,7 +94,7 @@ function render(time){
  }
  pendingFrame=false
  frame=0
- const dt=Math.min(48,time-last||16);last=time
+ const dt=Math.min(85,time-last||16);last=time
  const reduce=reduced.matches,small=mobile.matches
  if(spin){
   let k=clamp((time-spin.time)/spin.ms)
@@ -102,7 +103,7 @@ function render(time){
  }
  if(scrollY>stop+innerHeight*1.25&&!spin){
   if(!past){
-   phone.style.visibility='hidden';store.hidden=true;progress.style.opacity='0'
+   phone.style.visibility='hidden';store.classList.remove('priming');store.hidden=true;progress.style.opacity='0'
    impulse(0,0,0,0,1,small,true,0)
    words.forEach(w=>w.style.opacity='1')
    screen='';past=true
@@ -111,7 +112,7 @@ function render(time){
   return
  }
  past=false
- const factor=reduce?1:1-Math.exp(-dt/57)
+ const factor=reduce?1:1-Math.exp(-dt/72)
  scrollPos+= (scrollY-scrollPos)*factor
  if(Math.abs(scrollPos-scrollY)<.18||Math.abs(scrollPos-scrollY)>innerHeight*2.4)scrollPos=scrollY;else queue()
  flip+= (flipTarget-flip)*(reduce?1:1-Math.exp(-dt/145))
@@ -119,10 +120,12 @@ function render(time){
  let i=0
  while(i<5&&scrollPos>=coords[i+1].at)i++
  const a=coords[i],b=coords[i+1],f=clamp((scrollPos-a.at)/(b.at-a.at))
- const mobilePhase=clamp((scrollPos-a.at-innerHeight*.09)/Math.max(1,b.top-a.at-innerHeight*.09))
+ const mobilePhase=clamp((f-.045)/.91)
  const phase=small?mobilePhase:f
  const timeRatio=i===3?(phase-.08)/.51:i===4?(phase-.41)/.51:(phase-.115)/.77
- const t=reduce?Math.round(phase):sample(timeRatio)[0]
+ const flight=sample(timeRatio)
+ const t=reduce?Math.round(phase):flight[0]
+ const [bank,lift]=reduce ? [0,0] : flight[4]
  const j=i+(t>=.5?1:0)
  scene=j
  const goal=collapsed?0:1
@@ -130,7 +133,7 @@ function render(time){
  if(Math.abs(fold-goal)>.002)queue();else fold=goal
  const open=fold*(i===3?clamp((phase-.51)/.385):i===4?clamp((.49-phase)/.385):0)
  const split=reduce?(j===4?goal:0):open
- const data=sample(split),parts=data.slice(1)
+ const data=sample(split),parts=data.slice(1,4)
  const expansion=data[0]
  const out=scrollPos-stop
  const moving=t===1||t===0?0:Math.sin(t*Math.PI)
@@ -138,7 +141,7 @@ function render(time){
  const position=i+t
  if(previousPosition!==null&&!reduce&&Math.abs(position-previousPosition)<.48){
   for(const node of [.075,.72]){
-   if((previousPosition-i-node)*(t-node)<0)speed+=Math.sign(position-previousPosition)*(node<.2?410:-245)
+   if((previousPosition-i-node)*(t-node)<0)speed+=Math.sign(position-previousPosition)*(node<.2?305:-175)
   }
  }
  previousPosition=position
@@ -161,19 +164,19 @@ function render(time){
  const kick=torque*moving
  const thrust=reduce?0:Math.sin(t*2*Math.PI)*moving
  const dir=i%2?1:-1
- const x=mix(a.x,b.x,t)+kick*dir*(small?.4:1.75)+thrust*dir*(small?12:innerWidth*.038)+(small?expansion*4:0)+(small?moving*innerWidth*.38*(i%2===0?1:-1):0)
- const y=small?mix(a.y,b.y,ease(clamp((phase-.12)/.76)))-scrollPos:mix(a.y-a.at,b.y-b.at,t)-Math.max(0,out)+moving*innerHeight*.008+thrust*innerHeight*.048
+ const x=mix(a.x,b.x,t)+kick*dir*(small?.4:1.75)+thrust*dir*(small?12:innerWidth*.038)+(small?expansion*4:0)+(small?moving*innerWidth*.204*(i%2===0?1:-1):0)
+ const y=-lift*(small?.4:Math.min(1,innerHeight/900))+(small?mix(a.y,b.y,ease(clamp((phase-.12)/.76)))-scrollPos:mix(a.y-a.at,b.y-b.at,t)-Math.max(0,out)+moving*innerHeight*.008+thrust*innerHeight*.032)
  const base=mix(a.h,b.h,t)/736
- const scale=mix(base,Math.min(base*.92,(small?innerWidth*.93:flowWidth)/1040),expansion)*(1-moving*(small?.56:.16)+Math.sin(t*2*Math.PI)*.042)
+ const scale=mix(base,Math.min(base*.92,(small?innerWidth*.845:flowWidth)/1040),expansion)*(1-moving*(small?.39:.12)+Math.sin(t*2*Math.PI)*.042)
  const focus=[1,0,0,1,0,0,0]
  const drift=reduce?0:mix(focus[i],focus[i+1],t)
  px+=(dx-px)*(1-Math.exp(-dt/130));py+=(dy-py)*(1-Math.exp(-dt/130))
  if(Math.abs(dx-px)+Math.abs(dy-py)>.006&&drift>.01)queue()
  const yaw=(kick*1.6+(i===0?handAngle*(1-t):0)+mix(angles[i],angles[i+1],t)+flip*(i===2?t:i===3?1-t:0)-drag*28+drift*px*14)*rad
- const roll=(mix(tilts[i],tilts[i+1],t)+dir*thrust*14+kick*dir*.85)*rad
- const tilt=(mix(pitch[i],pitch[i+1],t)+moving*14+thrust*12+drift*py*10)*rad
+ const roll=(mix(tilts[i],tilts[i+1],t)+dir*(thrust*8+bank)+kick*dir*.58)*rad
+ const tilt=(mix(pitch[i],pitch[i+1],t)+moving*11+thrust*8+drift*py*10)*rad
  stars.style.transform='translate3d('+px*18+'px,'+py*12+'px,0)'
- if(small)phone.style.setProperty('--energy',.53+moving*.46)
+ 
  trail.style.opacity=moving*.85
  trail.style.transform='translateX('+((a.x-b.x)*moving*.24)+'px) rotate(-12deg) scaleX('+(1+moving*.35)+')'
  phone.style.visibility=y+scale*440<0?'hidden':'visible'
@@ -195,21 +198,22 @@ function render(time){
  }
  const next=j===0?'lock':shown?'flow':j===5?'chat':j===6?'price':'store'
  if(screen!==next){
-  screen=next;$('#telegram').hidden=!shown;$('#order-screen').hidden=j!==6;lock.hidden=screen!=='lock';chat.hidden=screen!=='chat';store.hidden=screen!=='store';store.inert=store.hidden;if(!store.hidden)store.classList.remove('priming');$('#sensor').hidden=screen!=='lock'
+  $('#face').classList.remove('catalog-pass')
+  screen=next;$('#telegram').hidden=!shown;$('#order-screen').hidden=j!==6;lock.hidden=screen!=='lock';chat.hidden=screen!=='chat';store.hidden=screen!=='store';store.inert=store.hidden;store.classList.toggle('priming',screen==='lock');$('#sensor').hidden=screen!=='lock'
  }
  if(next==='store'){
-  const parked=roll===0&&tilt===0&&Math.cos(yaw)>.999999&&Math.abs(scale*332-nativeW)<1.5
-  const w=nativeW,h=nativeH
-  if(parked){
-   store.style.left=Math.round(x-w/2)+'px';store.style.top=Math.round(y-h/2)+'px'
-   store.style.transform='none'
+  const screenScale=328/nativeW
+  const transform='translate3d('+(x-nativeW/2)+'px,'+(y-nativeH/2)+'px,0)'
+  if(roll===0 && tilt===0 && Math.cos(yaw)>.999999){
+   store.style.transform=transform+' scale('+(scale*screenScale*1620/1600)+')'
   }else{
-   store.style.left='0px';store.style.top='0px'
-   store.style.transform='translate3d('+(x-w/2)+'px,'+(y-h/2)+'px,0) scale('+scale+') perspective(1620px) '+plane.style.transform+' translateZ(20px) scale('+(328/w)+','+(706/h)+')'
+   store.style.transform=transform+' scale('+scale+') perspective(1620px) '+plane.style.transform+' translateZ(20px) scale('+screenScale+')'
   }
-  store.style.visibility=Math.cos(yaw)>0?'visible':'hidden'
+  const passing=small && document.body.classList.contains('fast-scroll') && !document.documentElement.classList.contains('electro-full')
+  $('#face').classList.toggle('catalog-pass',passing)
+  store.style.visibility=!passing && Math.cos(yaw)>0?'visible':'hidden'
  }
- if(small || time-lastPulse>=15 || timeRatio<=0 || timeRatio>=1 || reduce){
+ if(!(small && document.documentElement.classList.contains('pc-compact')) && (time-lastPulse>=(small?22:15) || timeRatio<=0 || timeRatio>=1 || reduce)){
   impulse(x,y,scale,t,dir,small,reduce,timeRatio)
   lastPulse=time
  }
@@ -226,7 +230,7 @@ function render(time){
  }
 }
 function travel(i){
- const to=mobile.matches?Math.max(0,coords[i].y-innerHeight*.51):coords[i].at
+ const to=Math.max(0,coords[i].at-(mobile.matches && i===1 ? 24 : 0))
  if(reduced.matches||Math.abs(scrollY-to)>innerHeight*1.6){
   scrollTo({top:to,behavior:reduced.matches?'instant':'smooth'});return
  }
@@ -287,7 +291,17 @@ all('a[href="#electro"],a[href="#catalog"],a[href="#design"],a[href="#ai-live"]'
  if(e.ctrlKey||e.metaKey)return
  e.preventDefault();travel(chapters.findIndex(c=>'#'+c.id===a.hash))
 }))
-addEventListener('scroll',queue,{passive:true})
+let scrollEnd
+addEventListener('scroll',()=>{
+ queue()
+ if(!mobile.matches || !document.documentElement.classList.contains('pc-compact') || scrollY>stop+innerHeight || document.documentElement.classList.contains('electro-full'))return
+ document.body.classList.add('fast-scroll')
+ clearTimeout(scrollEnd)
+ scrollEnd=setTimeout(()=>{
+  document.body.classList.remove('fast-scroll')
+  queue()
+ },165)
+},{passive:true})
 for(const event of ['touchstart','wheel','keydown'])addEventListener(event,()=>spin=null,{passive:true})
 addEventListener('resize',measure)
 const sizing=new ResizeObserver(measure)
@@ -310,3 +324,100 @@ if(!reduced.matches){
 
 
 all('[data-open-part]').forEach(button=>button.onclick=()=>document.getElementById(button.dataset.openPart).click())
+
+;
+// Keep the light attached to the card, independent of the page scroll position.
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  const touch = matchMedia('(hover: none)')
+  const reveal = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) continue
+      reveal.unobserve(target)
+      if (touch.matches && !reduced.matches) target.classList.add('light-entry')
+    }
+  }, {threshold: .4})
+
+  for (const card of document.querySelectorAll('#cases .v8-case, #cases .v9-e-card')) {
+    const light = document.createElement('span')
+    light.setAttribute('aria-hidden', 'true')
+    light.className = 'case-light'
+    card.append(light)
+    if (touch.matches) reveal.observe(card)
+
+    let frame = 0
+    let pointer
+    card.addEventListener('pointermove', event => {
+      if (event.pointerType === 'touch' || reduced.matches) return
+      pointer = event
+      if (frame) return
+      frame = requestAnimationFrame(() => {
+        frame = 0
+        const bounds = card.getBoundingClientRect()
+        light.style.setProperty('--beam-x', (pointer.clientX - bounds.left) + 'px')
+        light.style.setProperty('--beam-y', (pointer.clientY - bounds.top) + 'px')
+      })
+    }, {passive: true})
+    card.addEventListener('pointerleave', () => {
+      cancelAnimationFrame(frame)
+      frame = 0
+      light.style.removeProperty('--beam-x')
+      light.style.removeProperty('--beam-y')
+    })
+  }
+})()
+
+;
+const dispatchDemo = document.querySelector('#dispatch')
+const quantity = dispatchDemo.querySelector('input')
+const [minus, plus, pack] = dispatchDemo.querySelectorAll('button')
+const receipt = dispatchDemo.querySelector('.receipt')
+const rubles = value => value.toLocaleString('ru-RU') + ' ₽'
+const stock = 24
+const laser = dispatchDemo.querySelector('.laser')
+function scanParcel() {
+ if (reduced.matches) return
+ laser.getAnimations().forEach(animation => animation.cancel())
+ laser.animate([
+  {opacity:0,transform:'translateY(0)'},
+  {opacity:1,offset:.22},
+  {opacity:1,offset:.76},
+  {opacity:0,transform:'translateY(' + laser.parentElement.clientHeight*.69 + 'px)'}
+ ],{duration:880,easing:'ease-in-out'})
+}
+function updateOrder() {
+ const count = quantity.valueAsNumber
+ const valid = quantity.validity.valid && Number.isInteger(count)
+ const total = dispatchDemo.querySelector('output')
+ const status = dispatchDemo.querySelector('.stock-info')
+ minus.disabled = valid && count<=1
+ plus.disabled = valid && count>=30
+ pack.disabled = !valid || count>stock
+ pack.hidden = false
+ receipt.hidden = true
+ dispatchDemo.classList.remove('packed')
+ dispatchDemo.style.setProperty('--fill', valid ? Math.min(1,count/stock) : 0)
+ total.textContent = valid ? rubles(count*(count>=10 ? 3600 : 4000)) : '—'
+ if (!valid) status.textContent = 'Укажите целое число от 1 до 30.'
+ else if (count>stock) status.textContent = 'Не хватает ' + (count-stock) + ' шт. Уменьшите партию.'
+ else status.textContent = 'Останется ' + (stock-count) + ' шт.' + (count>=10 ? ' · Экономия ' + rubles(count*400) : ' · До скидки ' + (10-count) + ' шт.')
+}
+quantity.addEventListener('input',updateOrder)
+minus.onclick = () => { quantity.stepDown(); updateOrder() }
+plus.onclick = () => { quantity.stepUp(); updateOrder() }
+pack.onclick = () => {
+ dispatchDemo.classList.add('packed')
+ scanParcel()
+ receipt.textContent = 'Демозаявка собрана · ' + quantity.valueAsNumber + ' шт. × ' + rubles(quantity.valueAsNumber>=10 ? 3600 : 4000) + ' = ' + dispatchDemo.querySelector('output').textContent
+ pack.hidden = true
+ receipt.hidden = false
+}
+updateOrder()
+const shipmentObserver = new IntersectionObserver(entries => {
+ if (!entries.some(entry => entry.isIntersecting)) return
+ shipmentObserver.disconnect()
+ if (reduced.matches) return
+ dispatchDemo.querySelector('.parcel').animate([{opacity:0,transform:'translateY(-42px)'},{opacity:1,transform:'none'}],{duration:730,easing:'cubic-bezier(.16,.76,.32,1)'})
+ scanParcel()
+},{threshold:.35})
+shipmentObserver.observe(dispatchDemo)

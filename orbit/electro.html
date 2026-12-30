@@ -3843,112 +3843,11 @@ else if(location.protocol==='https:'&&location.hash.includes('tgWebAppVersion=')
  const sdk=document.createElement('script');sdk.src='https://telegram.org/js/telegram-web-app.js';sdk.onload=attachTelegram;document.head.append(sdk)
 }
 </script><script>if(self!==top)document.documentElement.classList.add("embedded")</script>
-<style id="compactStore">
-html.embedded #volt{display:none!important}
-@media(max-width:365px){
- html.embedded{--r:16px;--cut:13px}
- html.embedded #app{padding-inline:clamp(7px,3vw,11px);padding-top:13px}
- html.embedded .storeHead{gap:5px;margin-bottom:10px}
- html.embedded .storeHead .grow strong{font-size:clamp(11px,4.35vw,15px)!important;letter-spacing:-.4px}
- html.embedded .storeHead .grow small{font-size:9px!important;letter-spacing:0;padding-top:1px}
- html.embedded .storeHead .tile{width:clamp(26px,11vw,36px);height:clamp(26px,11vw,36px)}
- html.embedded .mode{padding:3px;gap:0}
- html.embedded .mode button{font-size:11px!important;padding:5px 6px!important}
- html.embedded .searchbar{margin-bottom:10px;gap:6px}
- html.embedded .search{padding-inline:9px 5px;gap:4px;height:34px}
- html.embedded .search input{font-size:12px!important}
- html.embedded .searchbar .askInline{font-size:11px!important;padding:5px 7px}
- html.embedded .searchbar .filterBtn{width:34px;height:34px}
- html.embedded .quick{padding:7px 1px;min-height:60px}
- html.embedded .quick b{font-size:clamp(9px,3.55vw,11px)!important;letter-spacing:-.25px}
- html.embedded .toolArt{width:clamp(28px,10.3vw,36px)}
- html.embedded .stat.slab{min-height:58px;padding:5px 0;gap:1px}
- html.embedded .stat strong{font-size:16px}
- html.embedded .stat span:last-of-type{font-size:clamp(8px,3.35vw,10.5px)!important}
- html.embedded .stat svg{height:15px;width:15px}
- html.embedded .billboard{--hh:clamp(110px,40vw,137px)!important}
- html.embedded .billboard .copy{min-height:var(--hh);padding:10px 12px 15px;gap:6px}
- html.embedded .billboard .litTitle{font-size:clamp(15px,5.4vw,20px)}
- html.embedded nav{width:calc(100% - 14px)!important;left:7px!important;right:7px!important;transform:none!important;padding:4px;gap:0}
- html.embedded nav button{font-size:clamp(8px,3.2vw,10px)!important;padding:6px 0;gap:3px;white-space:nowrap;letter-spacing:-.3px}
- html.embedded nav button svg{width:18px;height:18px}
- html.embedded .grid{gap:12px 7px}
-}
-@media(max-width:260px){
- html.embedded .storeHead .logo{display:none}
- html.embedded .storeHead{padding-inline:7px}
- html.embedded .mode button{font-size:10px!important;padding-inline:4px!important}
-}
-@media(max-width:365px){
- html.embedded .pane header:not(.storeHead) .logo{display:none}
- html.embedded .pane header h2{font-size:clamp(14px,5.7vw,18px)}
- html.embedded .pane header .tile{width:32px;height:32px}
- html.embedded .pane header{gap:5px}
- html.embedded #sections{gap:10px}
- html.embedded #hero .copy{padding:10px 0 16px 10px!important;gap:5px!important}
- html.embedded #hero .copy h1{font-size:clamp(12px,4.6vw,16px)!important;width:54%;max-width:54%;line-height:1.13}
- html.embedded #hero .copy h1 .litTitle{font-size:clamp(14px,5.25vw,19px)!important}
- html.embedded #hero .copy .go{font-size:11px;min-height:24px;padding:4px 10px}
- html.embedded .line.stripHeading{min-height:32px}
- html.embedded .line h2{font-size:clamp(13px,5vw,17px)}
- html.embedded .storyRow{gap:7px}
- html.embedded .storyRow .stories{padding-block:3px 4px}
- html.embedded .stories{gap:5px!important}
- html.embedded .story{gap:4px;padding:2px 2px 7px;letter-spacing:-.4px;font-size:clamp(8px,3.3vw,11px)!important}
- html.embedded .gridPicker button{width:37px;min-height:29px;font-size:11px}
- html.embedded .grid .card .info h3{font-size:clamp(11px,4.4vw,14px);line-height:1.24;min-height:0}
- html.embedded .grid .card .price{font:750 clamp(11.5px,4.6vw,15px)/1.25 var(--font);white-space:nowrap;letter-spacing:-.45px}
- html.embedded .grid .card .bottom{gap:2px}
- html.embedded .grid .card .add{width:28px;height:28px}
- html.embedded .grid .card .tag{font-size:9px}
- html.embedded .grid .card .tags{gap:2px}
- html.embedded .grid .card .tag svg{display:none}
- html.embedded .grid .card .info small{font-size:10px}
- html.embedded .pane .toolArt,html.embedded .pane .tilt,html.embedded .pane .hero .visual img{animation:none!important;transform:none!important}
-}
-@media(max-width:260px){
- html.embedded .story{font-size:8px!important;letter-spacing:-.5px}
- html.embedded .grid .card .add{width:24px;height:24px}
- html.embedded .quick{min-height:51px;gap:3px;padding-block:5px}
- html.embedded .stat.slab{min-height:50px;padding:3px 0}
- html.embedded .stat svg{height:13px;width:13px}
- html.embedded .stat strong{font-size:14px}
- html.embedded #sections{gap:8px}
- html.embedded #hero .kicker{display:none}
- html.embedded .billboard{--hh:97px!important}
- html.embedded .grid .card .info{padding-inline:0}
-}
-@media(max-width:365px){
- html.embedded .story .storyName{font:650 clamp(8px,3.3vw,11px)/1.2 var(--font)!important;letter-spacing:-.3px!important;white-space:nowrap;max-width:100%}
- html.embedded .grid .card .info h3{text-wrap:balance}
- html.embedded .storeHead .tile.logo{background:none;box-shadow:none}
-}
-@media(max-width:260px){
- html.embedded .story .storyName{font-size:8px!important;letter-spacing:-.4px!important}
- html.embedded .grid .card .info h3{font-size:10.8px;letter-spacing:-.35px}
- html.embedded .pane header h2{font-size:13px}
-}
-
-</style></body></html><style id="store-flat">
-html.embedded *,html.embedded *::before,html.embedded *::after{backdrop-filter:none!important;box-shadow:none!important;text-shadow:none!important;filter:none!important;animation:none!important;transition:none!important;background-image:none!important;mask-image:none!important}
-html.embedded .litTitle,html.embedded .stat strong{color:var(--fg)!important;-webkit-text-fill-color:currentColor!important}
-html.embedded .stat strong{color:#52e2ff!important}
-html.embedded .litTitle{color:white!important}
-html.embedded .pane .billboard #hero .copy{background:linear-gradient(90deg,#031730 5%,#06234d 48%,transparent 56%)!important}
-html.embedded .billboard .go,html.embedded .mode .on,html.embedded nav .on,html.embedded .pane .add{background:#1465e5!important;color:white!important}
-html.embedded.dark :is(.slab,.toolStrip,.panel,.tile,.mode),html.embedded.dark .pane nav{background:#0d1e3c!important;border-color:#1d4167!important}
-html.embedded.dark #app nav{background:#0a1a34!important}
-html.embedded .toolStrip .tIcon{background:#148bfb!important;color:white!important;font-size:12px!important;letter-spacing:-.3px!important}
-html.embedded .toolStrip .quick:first-child .tIcon{background:#cc31ad!important}
-html.embedded .toolStrip .quick:nth-child(3) .tIcon{background:#00a797!important}
-html.embedded .toolStrip .quick:nth-child(4) .tIcon{background:#8050ee!important}
-html.embedded .toolStrip .tIcon span{font-size:11px!important;white-space:nowrap!important;color:white!important}
-html.embedded .toolStrip .quick:nth-child(2) .tIcon span{font-size:8px!important}
-html.embedded .stat strong,html.embedded .storeHead strong,html.embedded .litTitle{letter-spacing:-.025em!important}
-</style>
 <style>
-html.embedded.dark .dock,html.embedded.dark .pd-dock{background:#0b1c34!important}
-html.embedded .storeHead .grow strong{font-weight:750!important}
-html.embedded .hero .copy{color:#fff}
-html.embedded.dark .panel,html.embedded.dark .slab{border:1px solid #224063!important}
+html.embedded * { -webkit-backdrop-filter:none!important;backdrop-filter:none!important }
+
+</style></body></html><style>
+html.embedded *:not(#volt):not(.hero):not(.billboard){filter:none!important;text-shadow:none!important}
+html.embedded .panel,html.embedded .slab,html.embedded .tile,html.embedded nav{box-shadow:inset 0 0 0 1px #98caff29!important}
+html.embedded *::before,html.embedded *::after{filter:none!important;backdrop-filter:none!important}
 </style>

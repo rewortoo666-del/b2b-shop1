@@ -7,9 +7,9 @@ export function build(canvas,refresh){
  const driver=info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : ''
  const software=/swiftshader|basic render|warp|llvmpipe|software/i.test(driver)
  const desktop=innerWidth>760
- const compact=desktop && (software || document.documentElement.dataset.fx==='lite')
- const ratio=Math.min(1.8,Math.max(1.3,devicePixelRatio*Math.min(1,innerHeight/1180)))
- renderer.setPixelRatio(compact ? .58 : desktop ? Math.min(1.4,devicePixelRatio) : ratio)
+ const compact=software || (desktop && document.documentElement.dataset.fx==='lite')
+ const ratio=Math.min(1.25,Math.max(.84,devicePixelRatio*innerWidth/960))
+ renderer.setPixelRatio(compact ? (desktop ? .58 : .86) : desktop ? Math.min(1.4,devicePixelRatio) : ratio)
  if(compact)document.documentElement.classList.add('pc-compact')
  renderer.setSize(1210,940,false)
  const world=new T.Scene(),camera=new T.PerspectiveCamera(Math.atan(470/1620)*360/Math.PI,1210/940,5,3200)
@@ -17,10 +17,22 @@ export function build(canvas,refresh){
  const body=new T.Group()
  world.add(body)
  // Studio strip lights reflected by a machined edge and a satin back.
- function finish(color,gloss=1){
-  return new T.ShaderMaterial({uniforms:{tint:{value:new T.Color(color)},gloss:{value:gloss}},
-  vertexShader:`varying vec3 N,P;void main(){N=normalMatrix*normal;vec4 p=modelViewMatrix*vec4(position,1.);P=p.xyz;gl_Position=projectionMatrix*p;}`,
-  fragmentShader:`varying vec3 N,P;uniform vec3 tint;uniform float gloss;
+ function finish(color,gloss=1,defines={}){
+  return new T.ShaderMaterial({defines,uniforms:{tint:{value:new T.Color(color)},gloss:{value:gloss}},
+  vertexShader:`varying vec3 N,P;
+  varying vec2 surface;
+  void main(){
+   N=normalMatrix*normal;
+   vec4 p=modelViewMatrix*vec4(position,1.);
+   P=p.xyz;
+   #ifdef OPTICAL_GLASS
+    surface=position.xz/26.;
+   #else
+    surface=position.xy/vec2(171.,360.);
+   #endif
+   gl_Position=projectionMatrix*p;
+  }`,
+  fragmentShader:`varying vec3 N,P;varying vec2 surface;uniform vec3 tint;uniform float gloss;
   float bar(float d,float w){return exp(-d*d/w);}
   void main(){
    vec3 n=normalize(N),v=normalize(-P),r=reflect(-v,n);
@@ -31,17 +43,36 @@ export function build(canvas,refresh){
    float g=bar(r.y+r.x*.6+.22,.06);
    vec3 col=tint*(light+g*.35)+gloss*(s*vec3(1.,.945,1.1)+g*vec3(.11,.055,.23)+rim*vec3(.44,.36,.65));
    col+=vec3(.028,.014,.076)*bar(h+.03,.05);
-   if(gloss>.18 && gloss<.2){
-    vec2 uv=P.xy/vec2(180.,360.);
-    float k=uv.y+.42*uv.x;
-    col*=.32+.54*bar(k+.18,.18)+.9*bar(k-.93,.12);
-    col+=vec3(.21,.105,.36)*bar(k+.77,.045)+vec3(.012)*fract(sin(dot(P.xy,vec2(43.11,18.43)))*21757.);
-   }
+   #ifdef SATIN_BACK
+    // Anchor the finish to the machined surface. Only the softbox follows the viewer.
+    float k=surface.y-.35*surface.x;
+    float softbox=k+.63+.52*r.x;
+    col=tint*(.27+.38*bar(k-.55,.42)+.61*bar(softbox,.21));
+    col+=vec3(.085,.044,.18)*bar(softbox,.068);
+    col+=vec3(.055,.058,.094)*bar(k-.96+.45*r.x,.05);
+    col+=vec3(.29,.26,.45)*rim+gloss*s*.33;
+   #endif
+   #ifdef OPTICAL_GLASS
+    float radius=length(surface);
+    vec2 glint=surface+vec2(.31,-.34)-.28*r.xy;
+    float reflection=dot(glint,glint);
+    col=tint*(.14+.88*bar(radius-.62,.018));
+    col+=vec3(.11,.063,.22)*bar(radius-.85,.002);
+    col+=vec3(.022,.115,.22)*bar(radius-.4,.006)*max(0.,-surface.y);
+    col+=vec3(.29,.39,.82)*exp(-reflection*18.)+vec3(.78,.89,1.)*exp(-reflection*125.);
+    col+=vec3(.038,.049,.12)*bar(surface.y+.44*surface.x+.43-.34*r.y,.07);
+   #endif
    gl_FragColor=vec4(col,1.);
    #include <colorspace_fragment>
   }`})
  }
- const metal=finish('#a49ebc',.91),ceramic=finish('#110f1b',.09),panel=finish('#76659c',.19),black=finish('#080811',.03),lens=finish('#131732',.25)
+ const metal=finish('#a49ebc',.91),ceramic=finish('#110f1b',.09),black=finish('#080811',.03)
+ const panel=finish('#a393e1',.19,{SATIN_BACK:1})
+ const tint=panel.uniforms.tint.value.multiplyScalar(.53)
+ const original=tint.clone(),target=tint.clone()
+ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)')
+ let transitionStart=null
+ const lens=finish('#222451',.25,{OPTICAL_GLASS:1})
  function mesh(geometry,material,x,y,z){
   const o=new T.Mesh(geometry,material);o.position.set(x,y,z);body.add(o);return o
  }
@@ -70,12 +101,8 @@ export function build(canvas,refresh){
  for(const [x,y] of [[104,288],[104,216],[33,252]]){
   disk(x,y,-44,35,15,metal)
   disk(x,y,-52,32,3,black)
-  disk(x,y,-54,26,2,ceramic)
-  disk(x,y,-55,22,2,lens)
-  disk(x,y,-56,13,2,black)
-  disk(x,y,-57,8,2,lens)
-  mesh(new T.TorusGeometry(32,1.6,8,64),metal,x,y,-53)
-  disk(x+6,y+7,-58,2,1,new T.MeshBasicMaterial({color:0xaba9e2}))
+  disk(x,y,-54,26,2,lens)
+  mesh(new T.TorusGeometry(32,1.6,compact?5:8,compact?36:64),metal,x,y,-53)
  }
  disk(-104,290,-39,13,4,new T.MeshBasicMaterial({color:0xffe6c6}))
  disk(-104,214,-39,12,4,black)
@@ -107,7 +134,18 @@ export function build(canvas,refresh){
  return {economy(){
    renderer.setPixelRatio(.58)
    document.documentElement.classList.add('pc-compact')
-  },color(c){panel.uniforms.tint.value.set(c).multiplyScalar(.53)},draw(y,z,x,parts){
+  },color(c){
+   original.copy(tint)
+   target.set(c).multiplyScalar(.53)
+   transitionStart=performance.now()
+  },draw(y,z,x,parts){
+  if(transitionStart!==null){
+   const fraction=reducedMotion.matches ? 1 : Math.min(1,(performance.now()-transitionStart)/480)
+   tint.lerpColors(original,target,fraction*fraction*(3-2*fraction))
+   // Studio clears its dirty flag after draw returns.
+   if(fraction<1)queueMicrotask(refresh)
+   else transitionStart=null
+  }
   glass.visible=support.visible=internals[0].visible=internals[1].visible=parts[0][0]<-1
   groups.forEach((g,i)=>{
    const [u,v,w,ry,rz]=parts[i]

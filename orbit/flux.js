@@ -3,22 +3,63 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)')
 const link=document.querySelector('#pulse'),g=link.getContext('2d')
 let density=1,clear=true
 function size(){
- density=innerWidth<=760 ? min(devicePixelRatio,1.65) : min(devicePixelRatio,1600/innerWidth,1000/innerHeight)
+ density=innerWidth<=760 ? min(devicePixelRatio,1.25) : min(devicePixelRatio,1600/innerWidth,1000/innerHeight)
  link.width=Math.ceil(innerWidth*density);link.height=Math.ceil(innerHeight*density)
- g.setTransform(density,0,0,density,0,0)
+ // Match the rounded bitmap dimensions even at fractional device scales.
+ g.setTransform(link.width/innerWidth,0,0,link.height/innerHeight,0,0)
 }
 size()
 addEventListener('resize',size)
-function point(ctx,x,y,r,alpha,blue=false){
- const tint=blue?'113,203,255':'174,141,255'
- ctx.globalAlpha=alpha
- const glow=ctx.createRadialGradient(x,y,0,x,y,6*r)
+// Reuse two soft lights for all nodes, gliding pulses and section sculptures.
+function makeLight(tint){
+ const sprite=document.createElement('canvas')
+ sprite.width=sprite.height=96
+ const ctx=sprite.getContext('2d')
+ const glow=ctx.createRadialGradient(48,48,0,48,48,48)
  glow.addColorStop(0,'rgba('+tint+',.92)');glow.addColorStop(1,'rgba('+tint+',0)')
- ctx.fillStyle=glow;ctx.fillRect(x-6*r,y-6*r,12*r,12*r)
- ctx.fillStyle='#efeaff';ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill()
+ ctx.fillStyle=glow;ctx.fillRect(0,0,96,96)
+ ctx.fillStyle='#efeaff';ctx.beginPath();ctx.arc(48,48,8,0,TAU);ctx.fill()
+ return sprite
+}
+const blueLight=makeLight('113,203,255'),violetLight=makeLight('174,141,255')
+function point(ctx,x,y,r,alpha,blue=false){
+ ctx.globalAlpha=alpha
+ ctx.drawImage(blue?blueLight:violetLight,x-6*r,y-6*r,12*r,12*r)
+}
+function edge(a,b,opacity){
+ if(!a)return
+ g.globalAlpha=opacity
+ g.beginPath()
+ g.moveTo(a[0],a[1])
+ g.lineTo(b[0],b[1])
+ g.stroke()
+}
+// Scroll determines both position and direction, including when reversing mid-turn.
+function relay(points,row,progress,incoming,small){
+ if(progress<=0||progress>=1)return
+ const strength=min(1,progress*7,(1-progress)*7)
+ const position=progress*4
+ const segment=Math.floor(position)
+ const fraction=position-segment
+ const start=incoming?4-segment:segment
+ const step=incoming?-1:1
+ const a=points[start][row]
+ const b=points[start+step][row]
+ const x=a[0]+(b[0]-a[0])*fraction
+ const y=a[1]+(b[1]-a[1])*fraction
+ g.strokeStyle=incoming?'#bceaff':'#dfceff'
+ g.lineWidth=small?1.35:1.9
+ if(segment>0)edge(points[start-step][row],a,.74*(1-fraction)*strength)
+ edge(a,[x,y],.82*strength)
+ point(g,x,y,small?2.45:3.85,strength,incoming)
 }
 export function impulse(x,y,scale,t,dir,small,reduce,phase){
- if(!clear)g.clearRect(0,0,innerWidth,innerHeight)
+ if(!clear){
+  g.save()
+  g.resetTransform()
+  g.clearRect(0,0,link.width,link.height)
+  g.restore()
+ }
  clear=true
  if(reduce||phase<=0||phase>=1||scale<.05)return
  clear=false
@@ -28,7 +69,11 @@ export function impulse(x,y,scale,t,dir,small,reduce,phase){
  g.save();g.globalCompositeOperation='source-over'
  for(let side of [-1,1]){
   const sign=dir*side, offset=sign*scale*123
-  const head=side===1?phase:1-phase
+  const incoming=side<0
+  const progress=(phase-(incoming?0:.46))/.54
+  const head=incoming?max(0,1-progress):max(0,progress)
+  g.strokeStyle=incoming?'#8cc6ff':'#9d87ff'
+  g.lineWidth=.9
   const points=[]
   for(let col=0;col<5;col++){
    let row=[]
@@ -38,19 +83,15 @@ export function impulse(x,y,scale,t,dir,small,reduce,phase){
     const py=y+h*(skew*(.75+q*.5)+.28*sin(col*1.7+j*3+t*4)+side*.3*cos(t*5+col))
     const intensity=(.18+.82*Math.exp(-((q-head)**2)*13))*fade
     row.push([px,py,intensity])
-    const edge=(a,b,power)=>{
-     if(!a||!b)return
-     g.globalAlpha=power*intensity
-     g.strokeStyle=side>0?'#9d87ff':'#8cc6ff';g.lineWidth=.9
-     g.beginPath();g.moveTo(...a.slice(0,2));g.lineTo(...b.slice(0,2));g.stroke()
-    }
     const last=points[col-1],now=row[j]
-    edge(row[j-1],now,.33)
-    if(last){edge(last[j],now,.57);edge(last[j+(col%2?-1:1)],now,.34)}
+    edge(row[j-1],now,.33*intensity)
+    if(last){edge(last[j],now,.57*intensity);edge(last[j+(col%2?-1:1)],now,.34*intensity)}
    }
    points.push(row)
   }
   for(const row of points)for(const [u,v,a] of row)point(g,u,v,(small?1.2:1.75)+1.55*a,a,side<0)
+  relay(points,1,progress,incoming,small)
+  relay(points,2,(progress-.12)/.88,incoming,small)
  }
  g.restore()
 }
